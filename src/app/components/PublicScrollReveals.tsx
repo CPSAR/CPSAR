@@ -36,10 +36,11 @@ export function PublicScrollReveals() {
 
         const articles = Array.from(section.querySelectorAll<HTMLElement>("article"))
           .filter((article) => article.closest("section") === section);
-        const listCards = Array.from(section.querySelectorAll<HTMLElement>("ul > li"))
+        const listCards = Array.from(section.querySelectorAll<HTMLElement>("ul > li, ol > li"))
           .filter((item) => item.closest("section") === section);
         const cards = Array.from(new Set([...articles, ...listCards]));
         const aboutPage = pathname === "/about";
+        const leadershipCards = pathname === "/leadership" && section.getAttribute("aria-label") === "CPSAR leadership team";
         const homePathways = pathname === "/" && section.getAttribute("aria-labelledby") === "home-paths-title";
         const sectionHeader = section.querySelector<HTMLElement>("header");
         if (sectionHeader) {
@@ -75,6 +76,15 @@ export function PublicScrollReveals() {
           cards.forEach((card, index) => {
             card.dataset.revealDirection = "pathway";
             card.style.setProperty("--cpsar-reveal-delay", `${index * 150}ms`);
+            targets.add(card);
+          });
+          continue;
+        }
+
+        if (leadershipCards) {
+          cards.forEach((card, index) => {
+            card.dataset.revealDirection = "pathway";
+            card.style.setProperty("--cpsar-reveal-delay", `${index * 130}ms`);
             targets.add(card);
           });
           continue;

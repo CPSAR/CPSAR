@@ -26,14 +26,14 @@ export default async function NewsArticlePage({ params }: Props) {
   const image = text("image_url");
 
   return (
-    <main className="bg-white">
-      <PublicPageHeader eyebrow={text("category") || "CPSAR news"} title={text("title")} description={text("summary")} compact>
-        {(date || text("author")) && <p className="text-sm font-semibold text-[#24578E]">{[date, text("author") ? `By ${text("author")}` : ""].filter(Boolean).join(" · ")}</p>}
-        <Link href="/news" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#24578E] underline-offset-4 hover:text-[#173a60] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24578E]"><ArrowLeft aria-hidden="true" className="size-4" />All news</Link>
+    <main className="bg-[#eaf4f9] text-[#173a60]">
+      <PublicPageHeader tone="dark" eyebrow={text("category") || "CPSAR news"} title={text("title")} description={text("summary")} compact>
+        {(date || text("author")) && <p className="text-sm font-semibold text-blue-100">{[date, text("author") ? `By ${text("author")}` : ""].filter(Boolean).join(" · ")}</p>}
+        <Link href="/news" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-md border border-white/35 px-4 text-sm font-bold text-white underline-offset-4 transition-colors hover:border-white hover:bg-white/10 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"><ArrowLeft aria-hidden="true" className="size-4" />All news</Link>
       </PublicPageHeader>
       <article className="mx-auto max-w-[980px] px-5 py-14 sm:px-8 sm:py-20">
-        {image && <figure className="mb-12 overflow-hidden rounded-xl border border-slate-200 bg-slate-100 sm:mb-16"><Image src={image} alt={text("title")} width={1500} height={900} unoptimized className="max-h-[34rem] w-full object-cover" /></figure>}
-        {text("body") && <div className="mx-auto max-w-3xl whitespace-pre-wrap text-base leading-8 text-slate-700 sm:text-lg sm:leading-9">{text("body")}</div>}
+        {image && <figure className="mb-10 overflow-hidden rounded-2xl border border-[#c7dce9] bg-white p-3 shadow-[0_12px_34px_rgba(18,44,75,0.07)] sm:mb-14 sm:rounded-3xl sm:p-5"><Image src={image} alt={text("title")} width={1500} height={900} unoptimized className="max-h-[34rem] w-full rounded-xl object-cover sm:rounded-2xl" /></figure>}
+        {text("body") && <div className="mx-auto max-w-3xl whitespace-pre-wrap rounded-2xl border border-[#c7dce9] bg-white px-6 py-7 text-base leading-8 text-slate-700 shadow-[0_10px_28px_rgba(18,44,75,0.06)] sm:px-9 sm:py-9 sm:text-lg sm:leading-9">{text("body")}</div>}
       </article>
       <AssociationCTA
         eyebrow="Keep learning with CPSAR"
