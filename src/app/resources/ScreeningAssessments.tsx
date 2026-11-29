@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { useEffect } from "react";
-import { Activity, AlertTriangle, ArrowDown, ArrowLeft, ArrowRight, Check, ClipboardList, ExternalLink, HeartHandshake, Mail, Phone, RotateCcw, ShieldCheck, Wine } from "lucide-react";
+import { Activity, AlertTriangle, ArrowLeft, ArrowRight, Check, ClipboardList, ExternalLink, HeartHandshake, Mail, Phone, RotateCcw, ShieldCheck, Wine } from "lucide-react";
 
 type AnswerOption = { label: string; value: number };
 type Assessment = {
@@ -130,9 +130,9 @@ const assessments: Assessment[] = [
 ];
 
 const cards = [
-  { id: "gad7" as const, icon: Activity, tint: "from-sky-100 to-cyan-50", iconColor: "text-sky-800" },
-  { id: "phq9" as const, icon: HeartHandshake, tint: "from-indigo-100 to-blue-50", iconColor: "text-indigo-800" },
-  { id: "audit" as const, icon: Wine, tint: "from-teal-100 to-emerald-50", iconColor: "text-teal-800" },
+  { id: "gad7" as const, icon: Activity, accent: "border-t-[#5BC0DE]", iconColor: "text-[#1c6795]", number: "01" },
+  { id: "phq9" as const, icon: HeartHandshake, accent: "border-t-[#24578E]", iconColor: "text-[#24578E]", number: "02" },
+  { id: "audit" as const, icon: Wine, accent: "border-t-[#bd8b36]", iconColor: "text-[#8b651f]", number: "03" },
 ];
 
 export default function ScreeningAssessments() {
@@ -189,59 +189,66 @@ export default function ScreeningAssessments() {
   }
 
   return (
-    <section aria-labelledby="screening-title" className="mt-16 overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_30px_90px_-60px_rgba(20,54,95,0.5)] sm:mt-20">
-      <div className="relative isolate overflow-hidden bg-[#14365F] px-6 py-9 text-white sm:px-10 sm:py-12">
-        <div aria-hidden="true" className="absolute -right-20 -top-32 -z-10 h-80 w-80 rounded-full border border-white/10 sm:h-[28rem] sm:w-[28rem]" />
-        <div aria-hidden="true" className="absolute -right-6 -top-16 -z-10 h-64 w-64 rounded-full border border-white/10 sm:h-96 sm:w-96" />
-        <div className="flex max-w-3xl items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#83dcf1]"><span className="h-px w-8 bg-[#5BC0DE]" />CPSAR self-check tools</div>
-        <h2 id="screening-title" className="mt-4 max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl">A private moment to check in.</h2>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-blue-100 sm:text-base">Choose a short questionnaire. Your answers are scored in this browser and are not saved or sent to CPSAR.</p>
-        <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-blue-100 sm:text-sm">
-          <span className="inline-flex items-center gap-2"><ShieldCheck size={16} aria-hidden="true" />Private by design</span>
-          <span className="inline-flex items-center gap-2"><ClipboardList size={16} aria-hidden="true" />About 2–4 minutes each</span>
+    <section aria-labelledby="screening-title" className="mt-16 overflow-hidden border-y border-[#d5e0e8] bg-[#f3f7f9] sm:mt-20">
+      <div className="grid bg-[#14365F] text-white lg:grid-cols-[1.45fr_0.75fr]">
+        <div className="border-b border-white/15 px-6 py-9 sm:px-10 sm:py-12 lg:border-b-0 lg:border-r lg:border-white/20 lg:px-12">
+          <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#83dcf1]"><span aria-hidden="true" className="h-2 w-2 bg-[#5BC0DE]" />CPSAR · Self-check tools</div>
+          <h2 id="screening-title" className="mt-5 max-w-2xl text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.035em]">A private moment to check in.</h2>
+          <p className="mt-4 max-w-xl text-sm leading-7 text-[#e2edf5] sm:text-base">Choose a short questionnaire. Your answers are scored in this browser and are not saved or sent to CPSAR.</p>
         </div>
+        <aside className="flex flex-col justify-center px-6 py-7 sm:px-10 lg:px-9">
+          <div className="flex items-center gap-3 text-[#83dcf1]"><ShieldCheck size={19} aria-hidden="true" /><span className="text-xs font-bold uppercase tracking-[0.16em]">Your privacy comes first</span></div>
+          <p className="mt-3 max-w-sm text-sm leading-6 text-white/90">No account is needed. Your responses stay on this device, and you can leave at any time.</p>
+          <div className="mt-5 flex items-center gap-2 border-t border-white/20 pt-4 text-xs font-medium text-[#d4e3ef] sm:text-sm"><ClipboardList size={16} aria-hidden="true" className="text-[#83dcf1]" />About 2–4 minutes each</div>
+        </aside>
       </div>
 
-      <div className="p-5 sm:p-8 lg:p-10">
+      <div className="px-5 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12">
         {!active ? (
           <>
-            <div className="mb-6 flex items-end justify-between gap-4">
-              <div><p className="text-sm font-semibold text-[#2877a7]">Start where you are</p><h3 className="mt-1 text-2xl font-bold tracking-tight text-[#14365F]">Choose a check-in</h3></div>
-              <ArrowDown className="mb-1 hidden text-slate-400 sm:block" size={20} aria-hidden="true" />
+            <div className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-[#d7e1e8] pb-5">
+              <div><p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2877a7]">Begin with what feels relevant</p><h3 className="mt-2 text-2xl font-bold tracking-tight text-[#14365F] sm:text-[1.75rem]">Choose a check-in</h3></div>
+              <p className="max-w-sm text-sm leading-6 text-slate-600">Each tool gives a starting point for reflection, not a diagnosis.</p>
             </div>
-            <div className="grid gap-4 lg:grid-cols-3">
+            <div className="grid items-stretch gap-4 lg:grid-cols-3 lg:gap-5">
               {assessments.map((assessment) => {
                 const card = cards.find(({ id }) => id === assessment.id)!;
                 const Icon = card.icon;
-                return <article key={assessment.id} className="group flex min-h-64 flex-col rounded-2xl border border-slate-200 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-sky-300 hover:shadow-[0_18px_45px_-28px_rgba(20,54,95,0.45)] sm:p-6">
-                  <div className="flex items-start justify-between"><span className={`grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br ${card.tint} ${card.iconColor}`}><Icon size={22} aria-hidden="true" /></span><span className="rounded-full border border-slate-200 px-3 py-1 text-xs font-bold tracking-wide text-slate-500">{assessment.shortName}</span></div>
-                  <h4 className="mt-5 text-lg font-bold text-[#14365F]">{assessment.name}</h4>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{assessment.description}</p>
-                  <p className="mt-2 text-xs leading-5 text-slate-500">{assessment.timeframe}</p>
-                  <button type="button" onClick={() => start(assessment.id)} className="mt-auto inline-flex min-h-11 items-center justify-between gap-3 pt-6 text-left font-bold text-[#1c6795] transition hover:text-[#14365F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1c6795]">
-                    Start check-in <span className="grid h-8 w-8 place-items-center rounded-full bg-sky-50 transition group-hover:translate-x-1 group-hover:bg-sky-100"><ArrowRight size={16} aria-hidden="true" /></span>
+                return <article key={assessment.id} className={`group flex min-h-[19rem] flex-col border border-slate-200 border-t-[3px] bg-white p-5 transition duration-200 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_14px_34px_-26px_rgba(20,54,95,0.55)] focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#5BC0DE] sm:p-6 ${card.accent}`}>
+                  <div className="flex items-center justify-between">
+                    <span className={`flex size-10 items-center justify-center border border-slate-200 ${card.iconColor}`}><Icon size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+                    <span className="font-mono text-xs font-semibold tracking-[0.14em] text-slate-500">{card.number} <span aria-hidden="true">/</span> {assessment.shortName}</span>
+                  </div>
+                  <h4 className="mt-7 text-xl font-bold leading-tight tracking-[-0.02em] text-[#14365F]">{assessment.name}</h4>
+                  <p className="mt-2 min-h-12 text-sm leading-6 text-slate-600">{assessment.description}</p>
+                  <div className="mt-5 border-t border-slate-200 pt-3">
+                    <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-slate-500">Timeframe</p>
+                    <p className="mt-1 text-xs leading-5 text-slate-700">{assessment.timeframe}</p>
+                  </div>
+                  <button type="button" onClick={() => start(assessment.id)} className="mt-auto flex min-h-11 items-center justify-between gap-3 border-t border-slate-200 pt-4 text-left text-sm font-bold text-[#1c6795] transition-colors hover:text-[#14365F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c6795]">
+                    Start check-in <span className="transition-transform group-hover:translate-x-1"><ArrowRight size={17} aria-hidden="true" /></span>
                   </button>
                 </article>;
               })}
             </div>
-            <div className="mt-6 rounded-2xl border border-sky-100 bg-sky-50/70 p-4 text-sm leading-6 text-slate-600 sm:p-5"><strong className="text-[#14365F]">A note before you begin:</strong> these questionnaires help you reflect on symptoms; they do not diagnose a condition or replace care from a qualified health professional.</div>
+            <div className="mt-7 grid gap-3 border-l-[3px] border-[#5BC0DE] bg-white px-4 py-4 text-sm leading-6 text-slate-600 sm:grid-cols-[10rem_1fr] sm:gap-6 sm:px-5"><strong className="text-[#14365F]">Before you begin</strong><p>These questionnaires can help you reflect on symptoms. They do not diagnose a condition or replace care from a qualified health professional.</p></div>
           </>
         ) : (
           <div>
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <button type="button" onClick={() => setActiveId(null)} className="inline-flex min-h-11 items-center gap-2 rounded-lg pr-3 font-semibold text-slate-600 hover:text-[#14365F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c6795]"><ArrowLeft size={17} aria-hidden="true" />All check-ins</button>
-              <span className="rounded-full bg-sky-50 px-3 py-1.5 text-xs font-bold tracking-wide text-[#1c6795]">{active.shortName}</span>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d7e1e8] pb-4">
+              <button type="button" onClick={() => setActiveId(null)} className="inline-flex min-h-11 items-center gap-2 font-semibold text-slate-600 transition-colors hover:text-[#14365F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c6795]"><ArrowLeft size={17} aria-hidden="true" />All check-ins</button>
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#1c6795]">{active.shortName} · CPSAR self-check</span>
             </div>
-            <div className="mt-4 flex flex-wrap items-end justify-between gap-3"><div><p className="text-sm font-semibold text-[#2877a7]">{active.timeframe}</p><h3 className="mt-1 text-2xl font-bold text-[#14365F]">{active.name}</h3></div><p className="text-sm font-semibold text-slate-500">{complete ? "Complete" : `Question ${questionIndex + 1} of ${stepCount}`}</p></div>
-            <div className="mt-5 h-2 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-label="Questionnaire progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={complete ? 100 : progress}><div className="h-full rounded-full bg-gradient-to-r from-[#2877a7] to-[#5BC0DE] transition-all duration-500" style={{ width: `${complete ? 100 : progress}%` }} /></div>
+            <div className="mt-5 flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#2877a7]">{active.timeframe}</p><h3 className="mt-2 text-2xl font-bold tracking-tight text-[#14365F] sm:text-3xl">{active.name}</h3></div><p className="text-sm font-semibold tabular-nums text-slate-500">{complete ? "Complete" : `Question ${questionIndex + 1} of ${stepCount}`}</p></div>
+            <div className="mt-5 h-1.5 overflow-hidden bg-[#dce6ed]" role="progressbar" aria-label="Questionnaire progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={complete ? 100 : progress}><div className="h-full bg-[#5BC0DE] transition-all duration-500" style={{ width: `${complete ? 100 : progress}%` }} /></div>
 
             {!complete ? <div className="mt-7">
-              {isImpactStep ? <fieldset className="rounded-2xl border border-slate-200 p-5 sm:p-7"><legend className="max-w-full px-1 text-base font-semibold leading-7 text-slate-800 sm:text-lg">How difficult have these problems made it for you to do your work, take care of things at home, or get along with other people?</legend><div className="mt-5 grid gap-3 sm:grid-cols-2">{["Not difficult at all", "Somewhat difficult", "Very difficult", "Extremely difficult"].map((option) => <label key={option} className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm transition focus-within:outline focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-[#2877a7] ${difficulty === option ? "border-[#2877a7] bg-sky-50 text-[#14365F]" : "border-slate-200 text-slate-700 hover:border-sky-300"}`}><input type="radio" name="phq9-difficulty" value={option} checked={difficulty === option} onChange={() => setDifficulty(option)} className="h-4 w-4 accent-[#1c6795]" /><span>{option}</span></label>)}</div><p className="mt-3 text-xs text-slate-500">Optional. This question is not included in the PHQ-9 score.</p></fieldset> : <fieldset key={`${active.id}-${questionIndex}`} className="rounded-2xl border border-slate-200 p-5 sm:p-7">
-                <legend className="max-w-full px-1 text-base font-semibold leading-7 text-slate-800 sm:text-lg"><span className="mr-2 inline-grid h-8 min-w-8 place-items-center rounded-full bg-[#14365F] px-2 text-xs font-bold text-white">{questionIndex + 1}</span>{active.questions[questionIndex]}</legend>
+              {isImpactStep ? <fieldset className="border border-slate-200 border-l-[3px] border-l-[#5BC0DE] bg-white p-5 sm:p-8"><legend className="max-w-full px-2 text-base font-semibold leading-7 text-slate-800 sm:text-lg">How difficult have these problems made it for you to do your work, take care of things at home, or get along with other people?</legend><div className="mt-5 grid gap-3 sm:grid-cols-2">{["Not difficult at all", "Somewhat difficult", "Very difficult", "Extremely difficult"].map((option) => <label key={option} className={`flex min-h-12 cursor-pointer items-center gap-3 border px-4 py-3 text-sm transition focus-within:outline focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-[#2877a7] ${difficulty === option ? "border-[#2877a7] border-l-4 bg-[#eff8fc] text-[#14365F]" : "border-slate-200 text-slate-700 hover:border-sky-300 hover:bg-slate-50"}`}><input type="radio" name="phq9-difficulty" value={option} checked={difficulty === option} onChange={() => setDifficulty(option)} className="h-4 w-4 accent-[#1c6795]" /><span>{option}</span></label>)}</div><p className="mt-3 text-xs text-slate-500">Optional. This question is not included in the PHQ-9 score.</p></fieldset> : <fieldset key={`${active.id}-${questionIndex}`} className="border border-slate-200 border-l-[3px] border-l-[#5BC0DE] bg-white p-5 sm:p-8">
+                <legend className="max-w-full px-2 text-base font-semibold leading-7 text-slate-800 sm:text-lg"><span className="mb-3 block font-mono text-xs font-semibold uppercase tracking-[0.15em] text-[#2877a7]">Question {String(questionIndex + 1).padStart(2, "0")}</span>{active.questions[questionIndex]}</legend>
                 <div className={`mt-5 grid gap-3 ${active.id === "audit" ? "sm:grid-cols-2" : "sm:grid-cols-2"}`}>
                   {active.options[questionIndex].map((option) => {
                     const selected = currentAnswers[questionIndex] === option.value;
-                    return <label key={`${option.label}-${option.value}`} className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm transition focus-within:outline focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-[#2877a7] ${selected ? "border-[#2877a7] bg-sky-50 text-[#14365F] shadow-sm" : "border-slate-200 text-slate-700 hover:border-sky-300 hover:bg-slate-50"}`}>
+                    return <label key={`${option.label}-${option.value}`} className={`flex min-h-12 cursor-pointer items-center gap-3 border px-4 py-3 text-sm transition focus-within:outline focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-[#2877a7] ${selected ? "border-[#2877a7] border-l-4 bg-[#eff8fc] text-[#14365F]" : "border-slate-200 text-slate-700 hover:border-sky-300 hover:bg-slate-50"}`}>
                       <input type="radio" name={`${active.id}-q${questionIndex}`} value={option.value} checked={selected} onChange={() => setAnswer(questionIndex, option.value)} className="h-4 w-4 shrink-0 accent-[#1c6795]" />
                       <span className="leading-5">{option.label}</span>
                     </label>;
@@ -250,15 +257,23 @@ export default function ScreeningAssessments() {
                 {active.id === "phq9" && questionIndex === 8 && <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950"><strong>Please take this question seriously.</strong> Any answer other than “Not at all” will show a reminder to seek support. If you feel in immediate danger, contact local emergency services or go to the nearest emergency department.</div>}
               </fieldset>}
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3"><button type="button" onClick={() => setQuestionIndex((index) => Math.max(0, index - 1))} disabled={questionIndex === 0} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 px-4 font-semibold text-[#14365F] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"><ArrowLeft size={16} aria-hidden="true" />Back</button>{questionIndex < stepCount - 1 ? <button type="button" onClick={() => setQuestionIndex((index) => index + 1)} disabled={!hasCurrentAnswer} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#14365F] px-5 font-semibold text-white transition hover:bg-[#1e4e7e] disabled:cursor-not-allowed disabled:opacity-45">Next<ArrowRight size={16} aria-hidden="true" /></button> : <button type="button" onClick={() => setSubmitted(true)} disabled={!hasCurrentAnswer} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#14365F] px-5 font-semibold text-white transition hover:bg-[#1e4e7e] disabled:cursor-not-allowed disabled:opacity-45"><Check size={16} aria-hidden="true" />Submit and see results</button>}</div>
-            </div> : <section ref={resultRef} aria-live="polite" className={`mt-7 rounded-3xl border p-5 shadow-sm sm:p-8 ${clinicReferral ? "border-rose-300 bg-gradient-to-br from-rose-50 via-white to-red-50" : "border-slate-200 bg-gradient-to-br from-[#f5faff] via-white to-[#eff9fc]"}`}>
-              <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-                <div className={`grid h-32 w-32 shrink-0 place-items-center rounded-full border-[10px] bg-white shadow-inner sm:h-40 sm:w-40 ${clinicReferral ? "border-rose-200" : "border-sky-100"}`}><div className="text-center"><p className={`text-4xl font-bold tracking-tight ${clinicReferral ? "text-rose-800" : "text-[#14365F]"}`}>{score}</p><p className="text-xs font-semibold text-slate-500">out of {active.id === "gad7" ? 21 : active.id === "phq9" ? 27 : 40}</p></div></div>
-                <div className="flex-1"><p className={`text-xs font-bold uppercase tracking-[0.18em] ${clinicReferral ? "text-rose-800" : "text-[#2877a7]"}`}>Your screening result</p><h4 className={`mt-2 flex items-center gap-2 text-2xl font-bold ${clinicReferral ? "text-rose-800" : "text-[#14365F]"}`}>{clinicReferral && <AlertTriangle size={23} aria-hidden="true" />}{result?.label}</h4><p className="mt-2 max-w-2xl leading-7 text-slate-600">{result?.detail}</p><div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-slate-500"><span className="rounded-full bg-white px-3 py-1.5">{active.shortName}</span><span className="rounded-full bg-white px-3 py-1.5">Responses stay on this device</span></div></div>
+            </div> : <section ref={resultRef} aria-live="polite" className={`mt-7 border p-5 sm:p-8 ${clinicReferral ? "border-rose-300 border-t-4 bg-[#fffafa]" : "border-slate-200 border-t-4 border-t-[#5BC0DE] bg-white"}`}>
+              <div className="grid gap-6 sm:grid-cols-[11rem_1fr] sm:gap-8">
+                <div className={`border-l-[3px] bg-[#f3f7f9] p-5 ${clinicReferral ? "border-l-rose-600" : "border-l-[#5BC0DE]"}`}>
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">Your score</p>
+                  <div className="mt-3 flex items-baseline gap-2"><p className={`text-5xl font-bold leading-none tracking-[-0.04em] tabular-nums ${clinicReferral ? "text-rose-800" : "text-[#14365F]"}`}>{score}</p><p className="text-sm font-medium text-slate-500">/ {active.id === "gad7" ? 21 : active.id === "phq9" ? 27 : 40}</p></div>
+                </div>
+                <div className="self-center">
+                  <p className={`text-xs font-bold uppercase tracking-[0.16em] ${clinicReferral ? "text-rose-800" : "text-[#2877a7]"}`}>{active.shortName} · Screening result</p>
+                  <h4 className={`mt-2 flex items-center gap-2 text-2xl font-bold leading-tight ${clinicReferral ? "text-rose-800" : "text-[#14365F]"}`}>{clinicReferral && <AlertTriangle size={22} aria-hidden="true" />}{result?.label}</h4>
+                  <p className="mt-3 max-w-2xl leading-7 text-slate-600">{result?.detail}</p>
+                  <p className="mt-3 text-xs font-medium text-slate-500">Your responses stay on this device.</p>
+                </div>
               </div>
-              <div className="mt-6 h-2 overflow-hidden rounded-full bg-white"><div className="h-full rounded-full bg-gradient-to-r from-[#2877a7] to-[#5BC0DE]" style={{ width: `${Math.max(3, (score / (active.id === "gad7" ? 21 : active.id === "phq9" ? 27 : 40)) * 100)}%` }} /></div>
-              {clinicReferral && <div className="mt-6 rounded-2xl border border-[#b9dff0] bg-white p-5 shadow-sm sm:p-6"><p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2877a7]">More support is available</p><h5 className="mt-2 text-lg font-bold text-[#14365F]">Consider contacting Solid Minds Clinic</h5><p className="mt-2 text-sm leading-6 text-slate-600">Your result is in a higher-concern range. A qualified professional can talk through what you’re experiencing and help you decide on next steps.</p><div className="mt-4 flex flex-wrap gap-3"><a href="tel:+250788503528" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#14365F] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1e4e7e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2877a7]"><Phone size={16} aria-hidden="true" />Call +250 788 503 528</a><a href="mailto:info@solidminds.rw" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#14365F] transition hover:border-[#2877a7] hover:bg-sky-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2877a7]"><Mail size={16} aria-hidden="true" />Email Solid Minds</a><a href="https://solidminds.rw/contact/" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#14365F] transition hover:border-[#2877a7] hover:bg-sky-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2877a7]">Visit contact page<ExternalLink size={15} aria-hidden="true" /></a></div></div>}
+              <div className="mt-7 h-1.5 overflow-hidden bg-slate-200" aria-hidden="true"><div className={`h-full ${clinicReferral ? "bg-rose-600" : "bg-[#5BC0DE]"}`} style={{ width: `${Math.max(3, (score / (active.id === "gad7" ? 21 : active.id === "phq9" ? 27 : 40)) * 100)}%` }} /></div>
+              {clinicReferral && <div className="mt-7 border-l-[3px] border-[#5BC0DE] bg-[#f2f7fa] p-5 sm:p-6"><p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2877a7]">More support is available</p><h5 className="mt-2 text-lg font-bold text-[#14365F]">Consider contacting Solid Minds Clinic</h5><p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">Your result is in a higher-concern range. A qualified professional can talk through what you’re experiencing and help you decide on next steps.</p><div className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3"><a href="tel:+250788503528" className="inline-flex min-h-11 items-center justify-between gap-2 bg-[#14365F] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1e4e7e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2877a7]"><span className="inline-flex items-center gap-2"><Phone size={16} aria-hidden="true" />Call +250 788 503 528</span><ArrowRight size={15} aria-hidden="true" /></a><a href="mailto:info@solidminds.rw" className="inline-flex min-h-11 items-center justify-between gap-2 border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#14365F] transition hover:border-[#2877a7] hover:bg-sky-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2877a7]"><span className="inline-flex items-center gap-2"><Mail size={16} aria-hidden="true" />Email Solid Minds</span><ArrowRight size={15} aria-hidden="true" /></a><a href="https://solidminds.rw/contact/" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-between gap-2 border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#14365F] transition hover:border-[#2877a7] hover:bg-sky-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2877a7]">Visit contact page<ExternalLink size={15} aria-hidden="true" /></a></div></div>}
               {phqSafetyFlag && <div role="alert" className="mt-6 rounded-2xl border border-rose-200 bg-rose-50 p-5 text-sm leading-6 text-rose-950"><strong className="block text-base">Your answer to question 9 matters, whatever your total score.</strong><span className="mt-1 block">Please contact someone you trust and a qualified mental health professional as soon as possible. If you may act on these thoughts or cannot stay safe, contact local emergency services or go to the nearest emergency department now. You do not have to manage this alone.</span></div>}
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5"><p className="max-w-2xl text-xs leading-5 text-slate-500">This is a screening result, not a diagnosis. A qualified professional can interpret it in context. Your answers have not been stored.</p><button type="button" onClick={reset} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 font-semibold text-[#14365F] transition hover:border-[#2877a7] hover:bg-sky-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2877a7]"><RotateCcw size={16} aria-hidden="true" />Retake</button></div>
+              <div className="mt-6 flex flex-col gap-4 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between"><p className="max-w-2xl text-xs leading-5 text-slate-500">This is a screening result, not a diagnosis. A qualified professional can interpret it in context. Your answers have not been stored.</p><button type="button" onClick={reset} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 border border-slate-300 bg-white px-4 font-semibold text-[#14365F] transition hover:border-[#2877a7] hover:bg-sky-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2877a7]"><RotateCcw size={16} aria-hidden="true" />Retake</button></div>
             </section>}
           </div>
         )}

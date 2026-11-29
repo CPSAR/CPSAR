@@ -61,8 +61,8 @@ export function AudiencePaths() {
     <section aria-labelledby="home-paths-title" className="relative overflow-hidden bg-[#14365F] py-12 sm:py-16 lg:py-20">
       <div aria-hidden="true" className="absolute -right-28 -top-40 size-[28rem] rounded-full border border-white/[0.08]" />
       <div aria-hidden="true" className="absolute -right-12 -top-24 size-[22rem] rounded-full border border-white/[0.08]" />
-      <div className="relative mx-auto max-w-[1800px] px-5 sm:px-8 lg:px-10">
-        <header className="mb-9 flex flex-col gap-4 border-b border-white/20 pb-7 sm:mb-12 xl:flex-row xl:items-end xl:justify-between">
+      <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+        <header className="mb-9 flex flex-col gap-4 border-b border-white/20 pb-7 sm:mb-12 min-[1200px]:flex-row min-[1200px]:items-end min-[1200px]:justify-between">
           <div>
             <h2 id="home-paths-title" className="max-w-4xl text-[clamp(2.5rem,4.1vw,4rem)] font-bold leading-[1.04] tracking-[-0.045em] text-white [text-wrap:balance]">
               Find what you came for.
@@ -73,11 +73,11 @@ export function AudiencePaths() {
           </p>
         </header>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:gap-5">
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {pathways.map(({ number, icon: Icon, title, description, links }, index) => (
             <article
               key={number}
-              className={`group relative flex min-h-[23rem] flex-col overflow-hidden rounded-[1.4rem] border p-5 shadow-[0_8px_30px_rgba(18,44,75,0.08)] sm:p-7 lg:p-4 xl:min-h-[27rem] xl:p-8 ${cardTones[index]}`}
+              className={`group relative flex min-h-[24rem] flex-col overflow-hidden rounded-xl border p-6 shadow-[0_12px_34px_rgba(18,44,75,0.12)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(8,32,58,0.2)] motion-reduce:transform-none motion-reduce:transition-none sm:min-h-[25rem] sm:p-7 lg:min-h-[27rem] lg:p-5 xl:p-7 ${cardTones[index]}`}
             >
               <span aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 size-48 rounded-full bg-[#5BC0DE]/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none" />
               <div className="flex items-center justify-between">
@@ -86,9 +86,9 @@ export function AudiencePaths() {
                   <Icon aria-hidden="true" className="size-6" />
                 </span>
               </div>
-              <h3 className="relative mt-8 text-xl font-bold tracking-tight text-white sm:text-2xl lg:text-lg xl:text-2xl">{title}</h3>
-              <p className="mt-3 min-h-14 text-base leading-7 text-[#E7F3FA]">{description}</p>
-              <ul className="mt-auto grid grid-cols-2 gap-x-3 gap-y-3 border-t border-white/20 pt-6 lg:grid-cols-1 xl:grid-cols-2">
+              <h3 className="relative mt-8 text-xl font-bold leading-tight tracking-tight text-white sm:text-2xl lg:text-xl xl:text-2xl">{title}</h3>
+              <p className="mt-3 min-h-14 text-base leading-7 text-[#E7F3FA] lg:text-[0.94rem] xl:text-base">{description}</p>
+              <ul className="mt-auto grid min-h-36 grid-cols-2 content-start gap-x-3 gap-y-3 border-t border-white/20 pt-6">
                 {links.map((link) => (
                   <li key={link.href}>
                     <Link href={link.href} className="inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-white underline-offset-4 hover:text-[#CFE8F7] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-base">

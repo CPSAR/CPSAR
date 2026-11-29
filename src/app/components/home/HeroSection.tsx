@@ -12,10 +12,10 @@ const photoStrip = [
   "/images/HagyImagesStudio0782569627(2).jpg",
   "/images/HagyImagesStudio0782569627(22).jpg",
   "/images/HagyImagesStudio0782569627(90).jpg",
-  "/images/cpsar-outdoor-conversation.webp",
+  "/images/cpsar-outdoor-conversation.jpg",
   "/images/cpsar-workshop-audience.webp",
   "/images/cpsar-workshop-speaker.webp",
-  "/images/cpsar-outdoor-discussion.webp",
+  "/images/cpsar-outdoor-discussion.jpg",
   "/images/cpsar-conference-panel.webp",
   "/images/cpsar-delegates-session.webp",
   "/images/cpsar-campus-group.webp",
@@ -39,7 +39,7 @@ export function HeroSection() {
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 items-center justify-center px-5 pb-12 pt-28 sm:px-8 sm:pt-32 lg:px-12 lg:pb-16 lg:pt-32 xl:px-20">
         <div className="mx-auto w-full max-w-3xl text-center">
-          <p className="mb-6 inline-flex items-center justify-center gap-2 whitespace-nowrap text-[clamp(0.4375rem,2.2vw,0.85rem)] font-bold uppercase leading-none tracking-[0.15em] text-[var(--cpsar-light-blue)] sm:gap-3 sm:text-[0.85rem]">
+          <p className="mb-6 inline-flex items-center justify-center gap-2 whitespace-nowrap text-[clamp(0.75rem,2.2vw,0.85rem)] font-bold uppercase leading-none tracking-[0.15em] text-[var(--cpsar-light-blue)] sm:gap-3 sm:text-[0.85rem]">
             <span aria-hidden="true" className="h-px w-3 shrink-0 bg-[var(--cpsar-light-blue)] sm:w-8" />
             CLINICAL PSYCHOLOGY STUDENTS ASSOCIATION
             <span aria-hidden="true" className="h-px w-3 shrink-0 bg-[var(--cpsar-light-blue)] sm:w-8" />

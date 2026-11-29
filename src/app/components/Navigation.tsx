@@ -114,8 +114,10 @@ export function Navigation() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
+  const isHomePage = pathname === "/";
   const homeAtTop = pathname === "/" && !isScrolled;
 
   useEffect(() => {
@@ -123,11 +125,26 @@ export function Navigation() {
   }, [pathname]);
 
   useEffect(() => {
-    const updateScrollState = () => setIsScrolled(window.scrollY > 24);
+    let previousY = window.scrollY;
+    const updateScrollState = () => {
+      const currentY = window.scrollY;
+      setIsScrolled(currentY > 24);
+
+      if (isHomePage || isMobileOpen || currentY <= 96) {
+        setIsHidden(false);
+      } else if (currentY > previousY + 4) {
+        setIsHidden(true);
+      } else if (currentY < previousY - 4) {
+        setIsHidden(false);
+      }
+
+      previousY = currentY;
+    };
+
     updateScrollState();
     window.addEventListener("scroll", updateScrollState, { passive: true });
     return () => window.removeEventListener("scroll", updateScrollState);
-  }, []);
+  }, [isHomePage, isMobileOpen]);
 
   useEffect(() => {
     if (!isMobileOpen) return;
@@ -153,12 +170,12 @@ export function Navigation() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className={`${pathname === "/" ? "hidden" : "hidden min-[1200px]:block"} border-b border-white/10 bg-[#173a60]`}>
-        <div className="mx-auto flex h-11 max-w-[1440px] items-center justify-between px-5 sm:px-8">
-          <p className="text-[11px] font-medium tracking-[0.12em] text-white/80">
+      <div className={`${isHomePage ? "hidden" : "block"} border-b border-white/10 bg-[#173a60]`}>
+        <div className="mx-auto flex h-11 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-8">
+          <p className="min-w-0 flex-1 truncate text-[9px] font-medium tracking-[0.06em] text-white/80 sm:text-[11px] sm:tracking-[0.12em]">
             CLINICAL PSYCHOLOGY STUDENTS ASSOCIATION OF RWANDA
           </p>
-          <div className="flex items-center gap-0.5" role="group" aria-label="Search and social media">
+          <div className="flex shrink-0 items-center gap-0 sm:gap-0.5" role="group" aria-label="Search and social media">
             <SearchToggle variant="dark" />
             {socialLinks.map(({ label, href, icon: Icon }) => (
               <a
@@ -176,7 +193,8 @@ export function Navigation() {
         </div>
       </div>
 
-      <div className={`transition-[background-color,box-shadow,border-color] duration-200 ${homeAtTop ? "border-b border-white/15 bg-[linear-gradient(180deg,rgba(16,43,75,0.78)_0%,rgba(16,43,75,0.42)_66%,rgba(16,43,75,0)_100%)] shadow-none" : "border-b border-slate-200/90 bg-white/95 shadow-[0_8px_30px_rgba(16,43,75,0.08)] backdrop-blur-lg"}`}>
+      <div className={isHomePage || !isHidden || isMobileOpen ? "overflow-visible" : "overflow-hidden"}>
+        <div className={`transition-[transform,background-color,box-shadow,border-color] duration-300 ease-out motion-reduce:transition-none ${!isHomePage && isHidden && !isMobileOpen ? "-translate-y-full" : "translate-y-0"} ${homeAtTop ? "border-b border-white/15 bg-[linear-gradient(180deg,rgba(16,43,75,0.78)_0%,rgba(16,43,75,0.42)_66%,rgba(16,43,75,0)_100%)] shadow-none" : "border-b border-slate-200/90 bg-white/95 shadow-[0_8px_30px_rgba(16,43,75,0.08)] backdrop-blur-lg"}`}>
         <nav aria-label="Main navigation" className="mx-auto max-w-[1440px] px-5 sm:px-8">
           <div className="flex h-16 items-center justify-between min-[1200px]:h-[68px]">
             <Link
@@ -216,7 +234,7 @@ export function Navigation() {
                         aria-current={active ? "page" : undefined}
                         onFocus={() => setActiveDropdown(link.name)}
                         onClick={() => setActiveDropdown(open ? null : link.name)}
-                        className={`group relative flex min-h-11 items-center gap-1 whitespace-nowrap rounded-md px-2 py-2 text-[12px] font-semibold uppercase tracking-[0.025em] transition-colors after:absolute after:bottom-0 after:left-2 after:right-2 after:h-0.5 after:rounded-full after:transition-transform after:content-[''] 2xl:px-2.5 2xl:text-[13px] ${homeAtTop ? "after:bg-[#5BC0DE] focus-visible:outline-white" : "after:bg-[#14365F] focus-visible:outline-[#24578E]"} ${
+                        className={`group relative flex min-h-11 items-center gap-1 whitespace-nowrap rounded-md px-2 py-2 text-[13px] font-semibold uppercase tracking-[0.015em] transition-colors after:absolute after:bottom-0 after:left-2 after:right-2 after:h-0.5 after:rounded-full after:transition-transform after:content-[''] 2xl:px-2.5 2xl:text-[14px] ${homeAtTop ? "after:bg-[#5BC0DE] focus-visible:outline-white" : "after:bg-[#14365F] focus-visible:outline-[#24578E]"} ${
                           active
                             ? homeAtTop ? "text-white after:scale-x-100" : "text-[#14365F] after:scale-x-100"
                             : homeAtTop ? "text-white/90 after:scale-x-0 hover:bg-white/10 hover:text-white hover:after:scale-x-100" : "text-slate-700 after:scale-x-0 hover:bg-[#f2f7fa] hover:text-[#173a60] hover:after:scale-x-100"
@@ -229,7 +247,7 @@ export function Navigation() {
                       <Link
                         href={link.path}
                         aria-current={active ? "page" : undefined}
-                        className={`relative flex min-h-11 items-center whitespace-nowrap rounded-md px-2 py-2 text-[12px] font-semibold uppercase tracking-[0.025em] transition-colors after:absolute after:bottom-0 after:left-2 after:right-2 after:h-0.5 after:rounded-full after:transition-transform after:content-[''] 2xl:px-2.5 2xl:text-[13px] ${homeAtTop ? "after:bg-[#5BC0DE] focus-visible:outline-white" : "after:bg-[#14365F] focus-visible:outline-[#24578E]"} ${
+                        className={`relative flex min-h-11 items-center whitespace-nowrap rounded-md px-2 py-2 text-[13px] font-semibold uppercase tracking-[0.015em] transition-colors after:absolute after:bottom-0 after:left-2 after:right-2 after:h-0.5 after:rounded-full after:transition-transform after:content-[''] 2xl:px-2.5 2xl:text-[14px] ${homeAtTop ? "after:bg-[#5BC0DE] focus-visible:outline-white" : "after:bg-[#14365F] focus-visible:outline-[#24578E]"} ${
                           active
                             ? homeAtTop ? "text-white after:scale-x-100" : "text-[#14365F] after:scale-x-100"
                             : homeAtTop ? "text-white/90 after:scale-x-0 hover:bg-white/10 hover:text-white hover:after:scale-x-100" : "text-slate-700 after:scale-x-0 hover:bg-[#f2f7fa] hover:text-[#173a60] hover:after:scale-x-100"
@@ -316,6 +334,7 @@ export function Navigation() {
             </button>
           </div>
         </nav>
+        </div>
       </div>
 
       <AnimatePresence>

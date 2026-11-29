@@ -29,7 +29,7 @@ const priorities = [
 export default function DonatePage() {
   return (
     <main className="bg-white">
-      <section className="bg-[#f3f7fb] pt-32 sm:pt-36">
+      <section className="bg-[#f3f7fb] pt-14 sm:pt-16">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-14 sm:px-8 sm:pb-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pb-20">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#24578E]">Support CPSAR</p>

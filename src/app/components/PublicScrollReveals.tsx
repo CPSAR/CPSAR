@@ -19,6 +19,14 @@ export function PublicScrollReveals() {
       const main = document.querySelector<HTMLElement>("#maincontent main");
       if (!main) return;
 
+      if (pathname === "/about") {
+        const pageHeader = main.querySelector<HTMLElement>(":scope > header");
+        if (pageHeader) {
+          pageHeader.dataset.revealDirection = "down";
+          targets.add(pageHeader);
+        }
+      }
+
       const sections = Array.from(main.querySelectorAll<HTMLElement>("section"))
         .filter((section) => !section.parentElement?.closest("section"));
       const firstSection = pathname === "/" ? sections[0] : null;
@@ -28,6 +36,11 @@ export function PublicScrollReveals() {
 
         const articles = Array.from(section.querySelectorAll<HTMLElement>("article"))
           .filter((article) => article.closest("section") === section);
+        const listCards = Array.from(section.querySelectorAll<HTMLElement>("ul > li"))
+          .filter((item) => item.closest("section") === section);
+        const cards = Array.from(new Set([...articles, ...listCards]));
+        const aboutPage = pathname === "/about";
+        const homePathways = pathname === "/" && section.getAttribute("aria-labelledby") === "home-paths-title";
         const sectionHeader = section.querySelector<HTMLElement>("header");
         if (sectionHeader) {
           sectionHeader.dataset.revealDirection = "down";
@@ -40,11 +53,47 @@ export function PublicScrollReveals() {
           }
         });
 
-        if (articles.length) {
-          articles.forEach((article, index) => {
-            article.style.setProperty("--cpsar-reveal-delay", `${Math.min(index * 110, 440)}ms`);
-            targets.add(article);
+        if (aboutPage && section.getAttribute("aria-label") === "CPSAR in focus") {
+          Array.from(section.querySelectorAll<HTMLElement>("[data-about-impact]")).forEach((item, index) => {
+            item.style.setProperty("--cpsar-reveal-delay", `${index * 100}ms`);
+            targets.add(item);
           });
+          continue;
+        }
+
+        if (aboutPage && section.getAttribute("aria-labelledby") === "about-story-title") {
+          const columns = Array.from(section.querySelector<HTMLElement>(".grid")?.children ?? [])
+            .filter((child): child is HTMLElement => child instanceof HTMLElement);
+          columns.forEach((column, index) => {
+            column.dataset.revealDirection = index === 0 ? "left" : "right";
+            targets.add(column);
+          });
+          continue;
+        }
+
+        if (homePathways) {
+          cards.forEach((card, index) => {
+            card.dataset.revealDirection = "pathway";
+            card.style.setProperty("--cpsar-reveal-delay", `${index * 150}ms`);
+            targets.add(card);
+          });
+          continue;
+        }
+
+        if (cards.length) {
+          cards.forEach((card, index) => {
+            if (aboutPage) card.dataset.revealDirection = "pathway";
+            card.style.setProperty("--cpsar-reveal-delay", `${Math.min(index * (aboutPage ? 150 : 110), aboutPage ? 750 : 440)}ms`);
+            targets.add(card);
+          });
+          if (aboutPage) {
+            section.querySelectorAll<HTMLElement>("h2").forEach((heading) => {
+              if (!heading.closest("article") && !heading.closest("header")) {
+                heading.dataset.revealDirection = "down";
+                targets.add(heading);
+              }
+            });
+          }
           continue;
         }
 

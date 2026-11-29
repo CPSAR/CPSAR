@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookOpen, HeartHandshake, Users, Check } from "lucide-react";
+import { ArrowRight, BookOpen, HeartHandshake, Users, Check, MessageCircleMore, ClipboardCheck, Sparkles } from "lucide-react";
 export const metadata: Metadata = { title: "Membership" };
 const benefits = [
   { icon: Users, title: "A connected community", description: "Connect with fellow psychology students and professionals." },
@@ -10,7 +10,7 @@ const benefits = [
 
 export default function Page() {
   return (
-    <main className="pt-[60px] lg:pt-[92px] text-slate-900">
+    <main className="text-slate-900">
       <section className="border-b border-slate-200 bg-[#f4f8fb]">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1fr_auto] lg:gap-16 lg:py-20">
           <header className="max-w-3xl">
@@ -27,6 +27,30 @@ export default function Page() {
             <p className="mt-4 text-2xl font-bold leading-snug" style={{ fontFamily: "var(--font-display)" }}>Connect, learn, and contribute.</p>
             <p className="mt-3 text-sm leading-6 text-blue-100">Reach out to the CPSAR team for current eligibility and application details.</p>
           </aside>
+        </div>
+      </section>
+
+      <section aria-labelledby="membership-journey-title" className="border-y border-slate-200 bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#24578E]">How membership works</p>
+            <h2 id="membership-journey-title" className="mt-3 text-3xl font-bold tracking-tight text-[#173a60] sm:text-4xl" style={{ fontFamily: "var(--font-display)" }}>A clear path to getting involved.</h2>
+            <p className="mt-4 leading-7 text-slate-600">The CPSAR team can guide you through current eligibility, requirements, and the best ways to take part.</p>
+          </div>
+          <ol className="mt-9 grid border-t border-slate-200 md:grid-cols-3">
+            {[
+              { number: "01", title: "Start a conversation", description: "Contact CPSAR to ask about current membership eligibility and opportunities.", Icon: MessageCircleMore },
+              { number: "02", title: "Confirm the details", description: "Receive the latest application, fee, and registration information directly from the team.", Icon: ClipboardCheck },
+              { number: "03", title: "Choose your contribution", description: "Take part in learning, research, advocacy, or community activities that match your interests.", Icon: Sparkles },
+            ].map(({ number, title, description, Icon }, index) => (
+              <li key={number} className={`py-7 md:px-7 md:py-8 ${index < 2 ? "border-b border-slate-200 md:border-b-0 md:border-r" : ""} ${index > 0 ? "md:pl-8" : "md:pl-0"}`}>
+                <div className="flex items-center justify-between"><span className="text-xs font-bold tracking-[0.16em] text-[#2877a7]">{number}</span><Icon aria-hidden="true" className="size-5 text-[#24578E]" /></div>
+                <h3 className="mt-4 text-xl font-bold tracking-tight text-[#173a60]">{title}</h3>
+                <p className="mt-3 max-w-sm text-sm leading-6 text-slate-600">{description}</p>
+              </li>
+            ))}
+          </ol>
+          <Link href="/contact" className="mt-7 inline-flex min-h-12 items-center gap-2 bg-[#24578E] px-5 text-sm font-bold text-white transition hover:bg-[#173a60] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24578E]">Contact the membership team <ArrowRight aria-hidden="true" className="size-4" /></Link>
         </div>
       </section>
 

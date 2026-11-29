@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Search } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
+import { PublicPageHeader } from "@/app/components/PublicPageHeader";
 import { getPublishedContent, type PublicContentRecord } from "@/lib/public-content";
 
 export const metadata: Metadata = { title: "Search CPSAR" };
@@ -41,10 +42,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const needle = query.toLocaleLowerCase();
 
   const contentGroups = query
-    ? await Promise.all(searchableTables.map(async (collection) => ({
-        ...collection,
-        items: await getPublishedContent(collection.table, 100),
-      })))
+    ? await Promise.all(searchableTables.map(async (collection) => ({ ...collection, items: await getPublishedContent(collection.table, 100) })))
     : [];
 
   const matchingPages = query ? pages.filter((page) => `${page.title} ${page.description}`.toLocaleLowerCase().includes(needle)) : [];
@@ -60,32 +58,31 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const results = [...matchingPages.map((page) => ({ ...page, label: "Page" })), ...matchingContent].slice(0, 40);
 
   return (
-    <main className="mx-auto min-h-[65vh] max-w-5xl px-5 py-16 sm:px-8 sm:py-24">
-      <header className="max-w-3xl">
-        <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#24578E]">Find your way</p>
-        <h1 className="mt-3 text-4xl font-bold tracking-tight text-[#14365F] sm:text-5xl">Search CPSAR</h1>
-        <p className="mt-4 text-lg leading-7 text-slate-600">Search pages, programmes, events, news, and published resources.</p>
-      </header>
+    <main className="min-h-[65vh] bg-white">
+      <PublicPageHeader eyebrow="Find your way" title="Search CPSAR" description="Search pages, programmes, events, news, and published resources." compact />
+      <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
+        <form action="/search" role="search" className="border border-slate-200 bg-white p-3 shadow-[0_10px_30px_rgba(18,44,75,0.08)] sm:flex sm:items-center sm:p-4">
+          <label htmlFor="site-search" className="sr-only">Search the website</label>
+          <div className="relative flex-1">
+            <Search aria-hidden="true" className="absolute left-4 top-1/2 size-5 -translate-y-1/2 text-[#24578E]" />
+            <input id="site-search" name="q" type="search" defaultValue={query} maxLength={100} placeholder="What are you looking for?" className="min-h-12 w-full border border-slate-300 bg-white pl-12 pr-4 text-base text-slate-900 outline-none transition focus:border-[#24578E] focus:ring-2 focus:ring-[#5BC0DE]/40" />
+          </div>
+          <button className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-[#14365F] px-6 font-semibold text-white transition hover:bg-[#24578E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14365F] sm:ml-3 sm:mt-0 sm:w-auto">Search <ArrowRight aria-hidden="true" className="size-4" /></button>
+        </form>
 
-      <form action="/search" className="mt-8 flex flex-col gap-3 sm:flex-row">
-        <label htmlFor="site-search" className="sr-only">Search the website</label>
-        <div className="relative flex-1">
-          <Search aria-hidden="true" className="absolute left-4 top-1/2 size-5 -translate-y-1/2 text-slate-500" />
-          <input id="site-search" name="q" type="search" defaultValue={query} maxLength={100} placeholder="What are you looking for?" className="min-h-12 w-full rounded-xl border border-slate-300 bg-white pl-12 pr-4 text-base text-slate-900 outline-none focus:border-[#24578E] focus:ring-2 focus:ring-[#5BC0DE]/40" />
-        </div>
-        <button className="min-h-12 rounded-xl bg-[#14365F] px-6 font-semibold text-white transition hover:bg-[#24578E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14365F]">Search</button>
-      </form>
-
-      {query && <section aria-live="polite" className="mt-10">
-        <h2 className="text-lg font-bold text-slate-900">{results.length ? `${results.length} results for “${query}”` : `No results for “${query}”`}</h2>
-        {results.length ? <ul className="mt-4 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white px-5">
-          {results.map((result, index) => <li key={`${result.href}-${result.title}-${index}`} className="py-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#24578E]">{result.label}</p>
-            <Link href={result.href} className="mt-1 inline-block text-lg font-semibold text-[#14365F] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24578E]">{result.title}</Link>
-            {result.description && <p className="mt-1 text-sm leading-6 text-slate-600">{result.description}</p>}
-          </li>)}
-        </ul> : <p className="mt-4 rounded-xl bg-slate-50 p-5 text-slate-600">Try another word or browse the navigation links.</p>}
-      </section>}
+        {query && <section aria-live="polite" className="mt-12">
+          <div className="flex flex-col gap-2 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
+            <div><p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2877a7]">Search results</p><h2 className="mt-2 text-2xl font-bold tracking-[-0.025em] text-[#173a60]">{results.length ? `${results.length} results for “${query}”` : `No results for “${query}”`}</h2></div>
+          </div>
+          {results.length ? <ul className="divide-y divide-slate-200 border-b border-slate-200">
+            {results.map((result, index) => <li key={`${result.href}-${result.title}-${index}`} className="group py-6">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#2877a7]">{result.label}</p>
+              <Link href={result.href} className="mt-2 inline-flex items-center gap-2 text-xl font-bold leading-tight text-[#173a60] outline-offset-4 hover:text-[#24578E] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#24578E]">{result.title}<ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transform-none" /></Link>
+              {result.description && <p className="mt-2 max-w-3xl leading-7 text-slate-600">{result.description}</p>}
+            </li>)}
+          </ul> : <p className="mt-6 max-w-2xl border-l-4 border-[#5BC0DE] bg-[#f3f8fb] px-6 py-5 leading-7 text-slate-600">Try another word or browse the navigation links.</p>}
+        </section>}
+      </div>
     </main>
   );
 }

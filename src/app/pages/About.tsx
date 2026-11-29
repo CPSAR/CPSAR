@@ -1,5 +1,7 @@
 "use client";
 
+// Legacy About prototype; the active /about route renders AboutPage.tsx.
+
 import { motion } from "motion/react";
 import {
   Eye,
@@ -17,37 +19,37 @@ import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 export function About() {
   const timeline = [
     {
-      year: "2018",
+      year: "1995",
       title: "Foundation",
       description:
         "CPSAR was established by a group of passionate psychology students committed to professional development.",
     },
     {
-      year: "2019",
+      year: "x",
       title: "First Conference",
       description:
         "Organized our inaugural national conference on clinical psychology with over 200 participants.",
     },
     {
-      year: "2020",
+      year: "y",
       title: "Community Outreach",
       description:
         "Launched mental health awareness campaigns reaching 10,000+ individuals across Rwanda.",
     },
     {
-      year: "2021",
+      year: "z",
       title: "Research Initiative",
       description:
         "Established collaborative research program with local universities and international partners.",
     },
     {
-      year: "2022",
+      year: "u",
       title: "Expansion",
       description:
         "Grew to 15+ universities with chapters across all provinces of Rwanda.",
     },
     {
-      year: "2023",
+      year: "i",
       title: "International Recognition",
       description:
         "Recognized by East African Psychological Association for outstanding student engagement.",
@@ -319,7 +321,7 @@ export function About() {
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {[
-                { number: "500+", label: "Active Members" },
+                { number: "200+", label: "Active Members" },
                 { number: "15+", label: "Universities" },
                 { number: "75+", label: "Events Conducted" },
                 { number: "10,000+", label: "People Reached" },

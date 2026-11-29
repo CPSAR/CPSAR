@@ -107,7 +107,7 @@ export function Contact() {
   const errorInputClass = "border-red-300 focus:border-red-400";
 
   return (
-    <main className="pt-[60px] lg:pt-[92px] text-slate-900">
+    <main className="text-slate-900">
 
       {/* Dark hero */}
       <section className="relative isolate overflow-hidden bg-[#173a60] py-14 text-white sm:py-20 lg:py-24">

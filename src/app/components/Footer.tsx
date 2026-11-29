@@ -26,7 +26,6 @@ const links = {
   Contact: [
     { label: "Get in Touch", path: "/contact" },
     { label: "Join CPSAR", path: "/membership" },
-  
     { label: "+250 791 507 709", path: "tel:+250791507709" },
     { label: "Kigali, Rwanda", path: "/contact" },
   ],
@@ -70,11 +69,11 @@ export function Footer() {
 
   return (
     <footer className="border-t border-white/10 bg-[#14365F] text-white">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
 
         {/* Newsletter band */}
-        <div className="flex flex-col justify-between gap-8 border-b border-white/15 py-10 sm:py-12 md:flex-row md:items-center">
-          <div>
+        <div className="grid gap-7 border-b border-white/15 py-10 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,26rem)] lg:items-center lg:gap-12">
+          <div className="max-w-lg">
             <p
               className="mb-1 text-xl font-bold text-white"
               style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.02em" }}
@@ -83,44 +82,48 @@ export function Footer() {
             </p>
             <p className="text-sm text-white/75">News, events, and resources — straight to your inbox.</p>
           </div>
-          {done ? (
-            <p className="text-sm font-medium text-[#5BC0DE]">You&apos;re subscribed ✓</p>
-          ) : (
-            <form onSubmit={handleNewsletterSubmit} className="flex w-full gap-2 md:w-auto">
-              <div className="absolute h-px w-px overflow-hidden" aria-hidden="true">
-                <label htmlFor="newsletter-website">Leave this field empty</label>
-                <input id="newsletter-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
-              </div>
-              <input
-                type="email"
-                name="email"
-                placeholder="your@email.com"
-                value={email}
-                maxLength={254}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                aria-label="Email address for newsletter"
-                className="min-h-11 min-w-0 flex-1 rounded-md border border-white/25 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-white/65 transition-colors focus:border-[#5BC0DE] focus:outline-none focus:ring-2 focus:ring-[#5BC0DE]/35 sm:w-64"
-              />
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                aria-label="Subscribe to newsletter"
-                className="flex min-h-11 min-w-11 flex-shrink-0 items-center justify-center rounded-md bg-[#5BC0DE] text-[#14365F] transition-colors hover:bg-[#8bd8eb] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-wait disabled:opacity-70"
-              >
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </form>
-          )}
-          {submitError && <p role="alert" className="mt-3 text-sm font-medium text-red-200">{submitError}</p>}
+          <div className="w-full lg:justify-self-end">
+            {done ? (
+              <p role="status" className="rounded-lg border border-[#5BC0DE]/35 bg-white/10 px-4 py-3 text-sm font-medium text-[#CFE8F7]">You&apos;re subscribed ✓</p>
+            ) : (
+              <form onSubmit={handleNewsletterSubmit} className="w-full">
+                <div className="absolute h-px w-px overflow-hidden" aria-hidden="true">
+                  <label htmlFor="newsletter-website">Leave this field empty</label>
+                  <input id="newsletter-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                </div>
+                <div className="flex gap-2">
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="your@email.com"
+                    value={email}
+                    maxLength={254}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                    aria-label="Email address for newsletter"
+                    className="min-h-11 min-w-0 flex-1 rounded-md border border-white/25 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-white/65 transition-colors focus:border-[#5BC0DE] focus:outline-none focus:ring-2 focus:ring-[#5BC0DE]/35"
+                  />
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    aria-label="Subscribe to newsletter"
+                    className="flex min-h-11 min-w-11 flex-shrink-0 items-center justify-center rounded-md bg-[#5BC0DE] text-[#14365F] transition-colors hover:bg-[#8bd8eb] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-wait disabled:opacity-70"
+                  >
+                    <ArrowRight className="size-4" />
+                  </button>
+                </div>
+                {submitError && <p role="alert" className="mt-3 text-sm font-medium text-red-200">{submitError}</p>}
+              </form>
+            )}
+          </div>
         </div>
 
         {/* Main footer grid */}
-        <div className="grid grid-cols-1 gap-8 py-10 sm:grid-cols-2 sm:gap-10 lg:grid-cols-[2fr_1fr_1fr_1fr] lg:gap-16 lg:py-14">
+        <div className="grid grid-cols-1 gap-10 py-10 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-12 lg:grid-cols-[minmax(0,1.7fr)_repeat(3,minmax(0,1fr))] lg:gap-12 lg:py-14">
           {/* Brand */}
           <div className="col-span-full lg:col-span-1">
-            <Link href="/" aria-label="CPSAR home" className="mb-6 inline-flex">
-              <span className="flex h-12 w-[200px] items-center justify-center bg-white">
+            <Link href="/" aria-label="CPSAR home" className="mb-6 inline-flex rounded-md outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5BC0DE]">
+              <span className="flex h-12 w-[200px] items-center justify-center rounded-md bg-white px-2 py-1 shadow-sm shadow-black/10">
                 <Image
                   src="/cpsar-logo.png"
                   alt="CPSAR — Clinical Psychology Students’ Association of Rwanda"
@@ -130,8 +133,8 @@ export function Footer() {
                 />
               </span>
             </Link>
-            <p className="mb-8 max-w-xs text-sm leading-relaxed text-white/75">
-              Empowering future clinical psychologists in Rwanda through education, collaboration, and mental health advocacy 
+            <p className="mb-8 max-w-sm text-sm leading-6 text-white/75">
+              Empowering future clinical psychologists in Rwanda through education, collaboration, and mental health advocacy.
             </p>
             <div className="flex gap-2">
               {socials.map(({ icon: Icon, href, label }) => (
@@ -143,7 +146,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="flex size-11 items-center justify-center rounded-lg border border-white/20 text-white/75 transition-all hover:border-[#5BC0DE] hover:bg-[#5BC0DE]/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5BC0DE]"
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className="size-4" />
                 </a>
               ))}
             </div>
