@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Images } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { AssociationCTA } from "@/app/components/AssociationCTA";
+import { ProgrammeOverview } from "@/app/components/ProgrammeOverview";
 import { PublicPageHeader } from "@/app/components/PublicPageHeader";
+import { ProgrammeGallery } from "@/app/components/ProgrammeGallery";
 import { getPublishedBySlug, getPublishedContent, type PublicContentRecord } from "@/lib/public-content";
 import { getContentGalleryImages } from "@/lib/programme-images";
 
@@ -23,6 +24,7 @@ export default async function Page({ params }: Props) {
 
   const value = (key: string) => typeof item[key] === "string" ? item[key] as string : "";
   const images = getContentGalleryImages(item);
+  const audienceMatch = value("body").match(/(?:^|\n)\s*(?:designed for|audience)\s*:\s*([^\n]+)/i);
   const related = (await getPublishedContent("programmes", 4))
     .filter((program) => text(program, "slug") !== slug)
     .slice(0, 2);
@@ -33,21 +35,22 @@ export default async function Page({ params }: Props) {
         <Link href="/programs" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/35 px-4 text-sm font-bold text-white underline-offset-4 transition-colors hover:border-white hover:bg-white/10 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"><ArrowLeft aria-hidden="true" className="size-4" />All programmes</Link>
       </PublicPageHeader>
       <article className="mx-auto max-w-[1120px] px-5 py-14 sm:px-8 sm:py-20">
-        {images.length > 0 && (
-          <section aria-labelledby="programme-gallery" className="mb-12 rounded-2xl border border-[#c7dce9] bg-white p-4 shadow-[0_12px_34px_rgba(18,44,75,0.07)] sm:mb-16 sm:rounded-3xl sm:p-6">
-            <div className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#2877a7]"><Images aria-hidden="true" className="size-4 text-[#24578E]" />Programme gallery</div>
-            <h2 id="programme-gallery" className="sr-only">Programme photo gallery</h2>
-            <ul className="grid gap-4 sm:grid-cols-2">
-              {images.map((image, index) => <li key={`${image}-${index}`} className={`overflow-hidden rounded-xl border border-[#d5e4ed] bg-slate-100 ${index === 0 ? "sm:col-span-2" : ""}`}><Image src={image} alt={`${value("title")} — photo ${index + 1}`} width={1400} height={900} unoptimized className={`w-full object-cover ${index === 0 ? "max-h-[36rem]" : "h-64 sm:h-72"}`} /></li>)}
-            </ul>
-          </section>
-        )}
-        {value("body") && <div className="max-w-3xl whitespace-pre-wrap text-base leading-8 text-slate-700 sm:text-lg sm:leading-9">{value("body")}</div>}
-        <section aria-labelledby="programme-participation" className="mt-14 rounded-3xl bg-[#102d50] p-6 text-white sm:mt-16 sm:p-9">
+        <nav aria-label="On this programme page" className="mb-10 flex flex-wrap gap-2 border-b border-[#c7dce9] pb-6 sm:mb-12">
+          {value("body") && <a href="#programme-overview" className="inline-flex min-h-10 items-center rounded-full border border-[#b8cfdf] bg-white px-4 text-sm font-semibold text-[#173a60] transition hover:border-[#24578E] hover:bg-[#f3f8fb] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24578E]">Overview</a>}
+        {images.length > 0 && <a href="#programme-gallery" className="inline-flex min-h-10 items-center rounded-full border border-[#b8cfdf] bg-white px-4 text-sm font-semibold text-[#173a60] transition hover:border-[#24578E] hover:bg-[#f3f8fb] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24578E]">Photo gallery <span className="ml-1 text-xs text-[#54728b]">{images.length}</span></a>}
+          <a href="#programme-participation" className="inline-flex min-h-10 items-center rounded-full border border-[#b8cfdf] bg-white px-4 text-sm font-semibold text-[#173a60] transition hover:border-[#24578E] hover:bg-[#f3f8fb] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24578E]">Get involved</a>
+        </nav>
+        {value("body") && <section id="programme-overview" aria-labelledby="programme-overview-title" className="mb-12 scroll-mt-28 sm:mb-16">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2877a7]">Programme overview</p>
+          <h2 id="programme-overview-title" className="mt-3 text-3xl font-bold tracking-[-0.035em] text-[#14365F] sm:text-4xl">What this programme is about</h2>
+          <ProgrammeOverview body={value("body")} />
+        </section>}
+        {images.length > 0 && <div id="programme-gallery" className="mb-12 sm:mb-16"><ProgrammeGallery images={images} title={value("title")} /></div>}
+        <section id="programme-participation" aria-labelledby="programme-participation-title" className="mt-14 scroll-mt-28 rounded-3xl bg-[#102d50] p-6 text-white sm:mt-16 sm:p-9">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9be0f5]">Get involved</p>
-          <h2 id="programme-participation" className="mt-3 text-3xl font-bold tracking-[-0.035em] text-white">Find your entry point.</h2>
+          <h2 id="programme-participation-title" className="mt-3 text-3xl font-bold tracking-[-0.035em] text-white">Find your entry point.</h2>
           <div className="mt-7 grid gap-4 md:grid-cols-3">
-            <div className="rounded-xl border border-white/15 border-t-2 border-t-[#5BC0DE] bg-[#07558E] p-5"><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#b7edfb]">Who it supports</p><p className="mt-3 leading-7 text-blue-100">Clinical psychology students and emerging professionals seeking learning, research, and community experience.</p></div>
+            <div className="rounded-xl border border-white/15 border-t-2 border-t-[#5BC0DE] bg-[#07558E] p-5"><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#b7edfb]">{audienceMatch ? "Designed for" : "Who it supports"}</p><p className="mt-3 leading-7 text-blue-100">{audienceMatch?.[1]?.trim() || "Clinical psychology students and emerging professionals seeking learning, research, and community experience."}</p></div>
             <div className="rounded-xl border border-white/15 border-t-2 border-t-[#5BC0DE] bg-[#07558E] p-5"><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#b7edfb]">What to expect</p><p className="mt-3 leading-7 text-blue-100">Published programme activities, practical learning, and opportunities to connect with the CPSAR community.</p></div>
             <div className="rounded-xl border border-white/15 border-t-2 border-t-[#5BC0DE] bg-[#07558E] p-5"><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#b7edfb]">Next step</p><p className="mt-3 leading-7 text-blue-100">Contact CPSAR for current participation details and the latest programme information.</p></div>
           </div>

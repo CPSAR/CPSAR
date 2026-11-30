@@ -19,7 +19,9 @@ export default async function Page() {
     <main className="bg-[#14365F] text-white">
       <PublicPageHeader
         tone="dark"
-        centered
+        layout="split"
+        asideLabel="The alumni network"
+        asideTitle="A community connected beyond graduation."
         eyebrow="Our community"
         title="A community that keeps growing."
         description="Stay connected with CPSAR alumni and the work they do across psychology and mental health."

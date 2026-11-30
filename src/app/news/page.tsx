@@ -30,7 +30,11 @@ export default async function Page() {
     <main className="bg-[#14365F] text-white">
       <PublicPageHeader
         tone="dark"
-        centered
+        layout="split"
+        asideLabel="CPSAR newsroom"
+        asideTitle="Updates from the association and its community."
+        imageSrc={articles[0] ? text(articles[0], "image_url") || undefined : undefined}
+        imageAlt={articles[0] ? `Featured image for ${text(articles[0], "title")}` : undefined}
         eyebrow="What’s happening"
         title="Latest news and updates."
         description="Updates, perspectives, and announcements from CPSAR and its community."

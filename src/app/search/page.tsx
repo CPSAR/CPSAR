@@ -15,7 +15,6 @@ const pages = [
   { title: "Leadership", href: "/leadership", description: "CPSAR leadership and team profiles." },
   { title: "Membership", href: "/membership", description: "Membership information and opportunities." },
   { title: "Partners", href: "/partners", description: "CPSAR partner organizations." },
-  { title: "Gallery", href: "/gallery", description: "Photos from CPSAR activities." },
   { title: "Alumni", href: "/alumni", description: "Connect with the CPSAR alumni community." },
   { title: "Contact", href: "/contact", description: "Contact the CPSAR team." },
 ];
@@ -28,7 +27,6 @@ const searchableTables = [
   { table: "partners", label: "Partner", href: () => "/partners" },
   { table: "leadership_members", label: "Team", href: () => "/leadership" },
   { table: "alumni_members", label: "Alumni", href: () => "/alumni" },
-  { table: "gallery_items", label: "Gallery", href: () => "/gallery" },
 ];
 
 function text(item: PublicContentRecord, key: string) {

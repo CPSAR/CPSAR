@@ -17,12 +17,11 @@ import {
 import { PublicPageHeader } from "@/app/components/PublicPageHeader";
 import { AssociationCTA } from "@/app/components/AssociationCTA";
 
-// Draft placeholders: replace these with verified CPSAR figures before publishing.
 const impactHighlights = [
-  { figure: "200+", label: "Student members" },
-
-  { figure: "15+", label: "Learning activities" },
-  { figure: "20+", label: "Community initiatives" },
+  { figure: "Student-led", label: "A community for clinical psychology students" },
+  { figure: "Learning", label: "Professional development and shared knowledge" },
+  { figure: "Research", label: "Collaboration, evidence, and advocacy" },
+  { figure: "Community", label: "Mental health education and service" },
 ];
 
 const values = [
@@ -35,22 +34,17 @@ const values = [
   { icon: Globe, title: "Cultural sensitivity", desc: "Respecting Rwanda’s diverse communities and cultural context in mental health education and outreach." },
 ];
 
-// Legacy timeline content is retained as editable draft copy; verify dates and claims before publication.
-const milestones = [
-  { year: "2018", title: "Foundation", description: "CPSAR was established by psychology students committed to professional development." },
-  { year: "2019", title: "First conference", description: "The association organized its first national clinical psychology conference." },
-  { year: "2020", title: "Community outreach", description: "Mental health awareness activities expanded into communities across Rwanda." },
-  { year: "2021", title: "Research initiative", description: "CPSAR strengthened opportunities for student research and academic collaboration." },
-  { year: "2022", title: "Growing student network", description: "The association continued building connections among clinical psychology students." },
-  { year: "2023", title: "Regional engagement", description: "CPSAR increased its engagement with psychology partners across the region." },
-];
-
 export default function AboutPage() {
   return (
     <main className="bg-[#14365F] text-white">
       <PublicPageHeader
         tone="dark"
-        centered
+        layout="editorial"
+        asideLabel="CPSAR · Rwanda"
+        asideTitle="Learning together. Serving communities. Advancing mental health."
+        asideDetails={["Student-led association", "Clinical psychology", "Community engagement"]}
+        imageSrc="/images/cpsar-community-group.webp"
+        imageAlt="CPSAR members gathered outdoors after an association activity"
         eyebrow="About CPSAR"
         title="A student-led community advancing mental health in Rwanda."
         description="CPSAR brings clinical psychology students together to learn, advocate, conduct research, and serve communities."
@@ -69,7 +63,7 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-7xl grid-cols-2 px-5 sm:px-8 lg:grid-cols-4">
           {impactHighlights.map((item, index) => (
             <div data-about-impact key={item.label} className={`py-6 sm:py-8 ${index % 2 === 0 ? "border-r border-white/15" : "lg:border-r"} ${index < 2 ? "border-b border-white/15 lg:border-b-0" : ""} ${index === 3 ? "lg:border-r-0" : "lg:border-white/15"} px-4 sm:px-6`}>
-              <p className="text-3xl font-bold leading-none tracking-[-0.035em] text-[#9be0f5] sm:text-4xl">{item.figure}</p>
+              <p className="text-lg font-bold leading-tight tracking-[-0.02em] text-[#9be0f5] sm:text-xl">{item.figure}</p>
               <p className="mt-3 max-w-[13rem] text-sm leading-5 text-blue-100 sm:text-base">{item.label}</p>
             </div>
           ))}
@@ -192,15 +186,19 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#9be0f5]">Our journey</p>
-            <h2 id="about-journey-title" className="mt-3 text-3xl font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-4xl">Milestones in CPSAR’s story.</h2>
-            <p className="mt-4 text-sm leading-6 text-blue-200">Draft milestones: please confirm the dates and descriptions before publishing.</p>
+            <h2 id="about-journey-title" className="mt-3 text-3xl font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-4xl">The work continues.</h2>
+            <p className="mt-4 text-sm leading-6 text-blue-200">CPSAR connects student learning with research, collaboration, and service in support of mental health in Rwanda.</p>
           </div>
           <ol className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {milestones.map((milestone) => (
-              <li key={milestone.year} className="relative border border-white/15 bg-white/[0.06] p-6">
-                <p className="text-sm font-bold tracking-[0.12em] text-[#9be0f5]">{milestone.year}</p>
-                <h3 className="mt-3 text-lg font-bold text-white">{milestone.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-blue-100">{milestone.description}</p>
+            {[
+              ["Professional learning", "Build knowledge, practical skills, and connections with peers and professionals."],
+              ["Research and advocacy", "Share evidence and contribute a student voice to mental health conversations."],
+              ["Community engagement", "Support mental health education and service shaped around community needs."],
+            ].map(([title, description]) => (
+              <li key={title} className="relative border border-white/15 bg-white/[0.06] p-6">
+                <p className="text-sm font-bold tracking-[0.12em] text-[#9be0f5]">CPSAR focus</p>
+                <h3 className="mt-3 text-lg font-bold text-white">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-blue-100">{description}</p>
               </li>
             ))}
           </ol>

@@ -42,7 +42,6 @@ const navLinks: NavLink[] = [
       { name: "Events", path: "/events" },
       { name: "Resources", path: "/resources" },
       { name: "Partners", path: "/partners" },
-      { name: "Gallery", path: "/gallery" },
     ],
   },
   {

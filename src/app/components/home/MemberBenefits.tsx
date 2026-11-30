@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Users, Calendar, Microscope, Heart } from "lucide-react";
+import { ArrowRight, Users, Calendar, Microscope, Heart } from "lucide-react";
 
 const benefits = [
   {
@@ -126,7 +126,7 @@ export function MemberBenefits() {
             >
               Ready to become a member?
             </p>
-            <p className="text-white/40 text-sm">Join Rwanda's premier clinical psychology student association.</p>
+            <p className="text-white/40 text-sm">Join Rwanda&apos;s premier clinical psychology student association.</p>
           </div>
           <Link
             href="/membership"

@@ -278,7 +278,7 @@ export function News() {
                 <div className="flex items-center gap-3 text-[#71C0DF]">
                   <div className="w-5 h-5 bg-[#71C0DF] flex items-center justify-center text-white text-xs font-bold">✓</div>
                   <span className="text-sm font-medium" style={{ fontFamily: "var(--font-display)" }}>
-                    You're subscribed — thank you!
+                    You&apos;re subscribed — thank you!
                   </span>
                 </div>
               ) : (

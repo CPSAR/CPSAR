@@ -1,19 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Globe, Phone, Instagram, Twitter, Facebook, Linkedin, Send, ChevronDown, CheckCircle2, ArrowRight } from "lucide-react";
 
 const contactDetails = [
   { icon: Globe, label: "Website", value: "www.cpsarwanda.org", href: "https://www.cpsarwanda.org" },
   { icon: Phone, label: "Phone", value: "+250 791 507 709", href: "tel:+250791507709" },
-  { icon: Instagram, label: "Instagram", value: "@cpsa_rwanda", href: "https://instagram.com/cpsa_rwanda" },
+  { icon: Instagram, label: "Instagram", value: "@cpsar_rwanda", href: "https://instagram.com/cpsar_rwanda" },
   { icon: Twitter, label: "X / Twitter", value: "@cpsarwanda", href: "https://x.com/cpsarwanda" },
 ];
 
 const socials = [
   { icon: Twitter, href: "https://x.com/cpsarwanda", label: "X / Twitter" },
-  { icon: Instagram, href: "https://instagram.com/cpsa_rwanda", label: "Instagram" },
+  { icon: Instagram, href: "https://instagram.com/cpsar_rwanda", label: "Instagram" },
   { icon: Facebook, href: "https://www.facebook.com/cpsarwanda", label: "Facebook" },
   { icon: Linkedin, href: "https://www.linkedin.com/company/cpsarwanda", label: "LinkedIn" },
 ];
@@ -113,12 +114,17 @@ export function Contact() {
       <section className="relative isolate overflow-hidden bg-[#14365F] py-14 text-white sm:py-20 lg:py-24">
         <div aria-hidden="true" className="absolute -right-20 -top-24 -z-10 size-80 rounded-full border border-white/10 sm:size-[28rem]" />
         <div aria-hidden="true" className="absolute -right-8 -top-12 -z-10 size-56 rounded-full border border-[#5BC0DE]/25 sm:size-96" />
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.72fr)] lg:gap-14">
           <motion.div initial={reduceMotion ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 0.45 }} className="max-w-3xl">
             <p className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-[#5BC0DE]" style={{ fontFamily: "var(--font-display)" }}>Contact CPSAR</p>
             <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl" style={{ fontFamily: "var(--font-display)" }}>Let&apos;s start a conversation.</h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-blue-100 sm:text-lg sm:leading-8">Questions about membership, programmes, research, or working together? Send us a message or connect with CPSAR through our official channels.</p>
           </motion.div>
+          <motion.figure initial={reduceMotion ? false : { opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : 0.08 }} className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-white/15 shadow-xl shadow-[#071d35]/25 lg:aspect-[5/3]">
+            <Image src="/images/cpsar-peer-discussion.webp" alt="CPSAR students talking together during an association activity" fill priority sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#071d35]/55 via-transparent to-[#14365F]/10" />
+            <figcaption className="absolute bottom-4 left-4 right-4 text-sm font-semibold text-white sm:bottom-5 sm:left-5">Connect with the CPSAR community.</figcaption>
+          </motion.figure>
         </div>
       </section>
 

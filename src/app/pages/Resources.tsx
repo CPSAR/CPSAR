@@ -141,7 +141,7 @@ export function Resources() {
           <section className="max-w-7xl mx-auto px-5 sm:px-8 pt-14 pb-10 border-b border-neutral-100">
             <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
               <p className="text-[#71C0DF] text-xs font-bold uppercase tracking-[0.15em] mb-6"
-                style={{ fontFamily: "var(--font-display)" }}>Editor's Pick</p>
+                style={{ fontFamily: "var(--font-display)" }}>Editor&apos;s Pick</p>
               <a href="#" className="group flex flex-col sm:flex-row gap-8 p-8 border border-neutral-100 hover:border-neutral-200 bg-neutral-50 hover:bg-white transition-all">
                 <div className="w-14 h-14 flex-shrink-0 bg-[#71C0DF]/10 flex items-center justify-center">
                   <featuredResource.icon className="w-6 h-6 text-[#71C0DF]" />

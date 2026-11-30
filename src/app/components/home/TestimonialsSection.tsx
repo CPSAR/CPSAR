@@ -70,7 +70,7 @@ export function TestimonialsSection() {
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.35 }}
             >
-              <div className="text-3xl text-white/20 mb-6" style={{ fontFamily: "var(--font-display)" }}>"</div>
+              <div className="text-3xl text-white/20 mb-6" style={{ fontFamily: "var(--font-display)" }}>&quot;</div>
               <p className="text-white/80 text-xl lg:text-2xl leading-relaxed mb-10 font-light">
                 {t.text}
               </p>

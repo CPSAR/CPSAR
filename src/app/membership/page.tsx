@@ -14,7 +14,9 @@ export default function Page() {
     <main className="bg-[#14365F] text-white">
       <PublicPageHeader
         tone="dark"
-        centered
+        layout="split"
+        asideLabel="Get involved"
+        asideTitle="Find your place in the CPSAR community."
         eyebrow="Membership · Get involved"
         title="Grow with the CPSAR community."
         description="Connect with Rwanda’s clinical psychology community and take part in learning, research, and service."
@@ -53,7 +55,7 @@ export default function Page() {
               { number: "01", title: "Start a conversation", description: "Contact CPSAR to ask about current membership eligibility and opportunities.", Icon: MessageCircleMore },
               { number: "02", title: "Confirm the details", description: "Receive the latest application, fee, and registration information directly from the team.", Icon: ClipboardCheck },
               { number: "03", title: "Choose your contribution", description: "Take part in learning, research, advocacy, or community activities that match your interests.", Icon: Sparkles },
-            ].map(({ number, title, description, Icon }, index) => (
+            ].map(({ number, title, description, Icon }) => (
               <li key={number} className="group min-h-56 rounded-2xl border border-[#c7dce9] bg-white p-6 shadow-[0_10px_30px_rgba(18,44,75,0.06)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#5BC0DE] hover:shadow-[0_18px_38px_rgba(18,44,75,0.12)] motion-reduce:transform-none motion-reduce:transition-none sm:p-7">
                 <div className="flex items-center justify-between"><span className="text-xs font-bold tracking-[0.16em] text-[#2877a7]">{number}</span><span className="flex size-11 items-center justify-center rounded-xl bg-[#e8f6fb] text-[#24578E] transition-colors group-hover:bg-[#d7f1fa] motion-reduce:transition-none"><Icon aria-hidden="true" className="size-5" /></span></div>
                 <h3 className="mt-5 text-xl font-bold tracking-tight text-[#173a60]">{title}</h3>

@@ -73,7 +73,7 @@ export function HeroSection() {
           </div>
 
           <a
-            href="#home-mission-title"
+            href="#home-paths-title"
             className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-white/85 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none"
           >
             <ArrowDown aria-hidden="true" className="size-4" />

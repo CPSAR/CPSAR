@@ -65,12 +65,14 @@ export default async function Page() {
     <main className="bg-[#14365F] text-white">
       <PublicPageHeader
         tone="dark"
-        centered
+        layout="split"
+        asideLabel="Leadership at a glance"
+        asideTitle="A student-led team guiding CPSAR’s work."
         eyebrow="The people behind CPSAR"
         title="People moving psychology forward."
         description="Meet the people who help guide CPSAR’s learning, advocacy, and community service."
       >
-        <div className="flex flex-wrap justify-center gap-x-7 gap-y-3 border-t border-white/20 pt-5 text-sm text-blue-100">
+        <div className="flex flex-wrap gap-x-7 gap-y-3 text-sm text-blue-100">
           <span className="inline-flex items-center gap-2 font-semibold"><UsersRound aria-hidden="true" className="size-4 text-[#9be0f5]" />{members.length} published {members.length === 1 ? "profile" : "profiles"}</span>
           <span className="inline-flex items-center gap-2 font-semibold"><Compass aria-hidden="true" className="size-4 text-[#9be0f5]" />Guiding CPSAR’s direction</span>
         </div>

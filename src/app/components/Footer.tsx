@@ -13,7 +13,6 @@ const links = {
     { label: "Partners", path: "/partners" },
     { label: "Programmes", path: "/programs" },
     { label: "Events", path: "/events" },
-    { label: "Gallery", path: "/gallery" },
   ],
   Resources: [
     { label: "Research & Publications", path: "/resources" },

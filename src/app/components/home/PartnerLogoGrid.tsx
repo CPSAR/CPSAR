@@ -24,6 +24,9 @@ export function PartnerLogoGrid({ partners }: { partners: PartnerLogo[] }) {
               width={220}
               height={100}
               unoptimized
+              loading="lazy"
+              decoding="async"
+              sizes="(max-width: 640px) 45vw, (max-width: 1200px) 28vw, 16vw"
               className="max-h-16 w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none"
             />
           </span>

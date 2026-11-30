@@ -19,7 +19,9 @@ export default async function Page() {
     <main className="bg-[#14365F] text-white">
       <PublicPageHeader
         tone="dark"
-        centered
+        layout="split"
+        asideLabel="Shared purpose"
+        asideTitle="Stronger opportunities through collaboration."
         eyebrow="Collaboration"
         title="Stronger together."
         description="Organizations whose partnership details have been published by CPSAR."

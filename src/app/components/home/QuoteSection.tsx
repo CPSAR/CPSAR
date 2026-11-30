@@ -16,7 +16,7 @@ export function QuoteSection() {
             transition={{ duration: 0.7 }}
           >
             <div className="text-[80px] lg:text-[120px] leading-none text-[#71C0DF] font-serif mb-2 select-none" aria-hidden>
-              "
+              &quot;
             </div>
             <blockquote
               className="text-2xl lg:text-3xl xl:text-4xl font-bold text-[#0a0a0a] leading-snug mb-6"
@@ -47,7 +47,7 @@ export function QuoteSection() {
             </div>
             <div className="border-l-2 border-neutral-200 pl-6">
               <p className="text-neutral-500 text-sm leading-relaxed">
-                We are a not-for-profit student association operating across Rwanda's universities, committed to professional excellence, community service, and mental health advocacy.
+                We are a not-for-profit student association operating across Rwanda&apos;s universities, committed to professional excellence, community service, and mental health advocacy.
               </p>
             </div>
             <Link

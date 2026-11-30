@@ -24,7 +24,7 @@ export default async function Page() {
     <main className="bg-[#14365F] text-white">
       <PublicPageHeader
         tone="dark"
-        centered
+        layout="compact"
         eyebrow="Learn and explore"
         title="Explore, learn, and reflect."
         description="Find learning materials, published work, and private self-check tools from CPSAR."

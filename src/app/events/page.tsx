@@ -35,7 +35,12 @@ export default async function Page() {
     <main className="bg-[#14365F] text-white">
       <PublicPageHeader
         tone="dark"
-        centered
+        layout="split"
+        asideLabel="Take part"
+        asideTitle="Make time for learning and connection."
+        asideDetails={["Upcoming activities", "Professional learning", "Community events"]}
+        imageSrc="/images/cpsar-conference-panel.webp"
+        imageAlt="A speaker presenting during a CPSAR mental health event"
         eyebrow="Connect and participate"
         title="Gather, learn, and take part."
         description="Explore CPSAR gatherings, learning opportunities, and community activities."

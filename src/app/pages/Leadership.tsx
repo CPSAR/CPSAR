@@ -109,7 +109,7 @@ export function Leadership() {
               Leadership Team
             </h1>
             <p className="text-xl text-white/90 max-w-3xl mx-auto">
-              Meet the dedicated individuals leading CPSAR's mission to empower
+              Meet the dedicated individuals leading CPSAR&apos;s mission to empower
               clinical psychology students across Rwanda.
             </p>
           </motion.div>

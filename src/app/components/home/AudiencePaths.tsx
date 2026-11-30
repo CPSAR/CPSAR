@@ -23,7 +23,7 @@ const pathways = [
     links: [
       { label: "Programmes", href: "/programs" },
       { label: "Resources", href: "/resources" },
-      { label: "Gallery", href: "/gallery" },
+      { label: "Self-check tools", href: "/resources#screening-title" },
     ],
   },
   {
@@ -49,13 +49,6 @@ const pathways = [
   },
 ];
 
-const cardTones = [
-  "bg-[#07558E] border-[#2F78AA]",
-  "bg-[#07558E] border-[#2F78AA]",
-  "bg-[#07558E] border-[#2F78AA]",
-  "bg-[#07558E] border-[#2F78AA]",
-];
-
 export function AudiencePaths() {
   return (
     <section aria-labelledby="home-paths-title" className="relative overflow-hidden bg-[#14365F] py-12 sm:py-16 lg:py-20">
@@ -74,10 +67,10 @@ export function AudiencePaths() {
         </header>
 
         <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
-          {pathways.map(({ number, icon: Icon, title, description, links }, index) => (
+          {pathways.map(({ number, icon: Icon, title, description, links }) => (
             <article
               key={number}
-              className={`group relative flex min-h-[24rem] flex-col overflow-hidden rounded-xl border p-6 shadow-[0_12px_34px_rgba(18,44,75,0.12)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(8,32,58,0.2)] motion-reduce:transform-none motion-reduce:transition-none sm:min-h-[25rem] sm:p-7 lg:min-h-[27rem] lg:p-5 xl:p-7 ${cardTones[index]}`}
+              className="group relative flex min-h-[24rem] flex-col overflow-hidden rounded-2xl border border-[#2F78AA] bg-[#07558E] p-6 shadow-[0_12px_34px_rgba(18,44,75,0.12)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#5BC0DE] hover:shadow-[0_18px_42px_rgba(8,32,58,0.2)] motion-reduce:transform-none motion-reduce:transition-none sm:min-h-[25rem] sm:p-7 lg:min-h-[27rem] lg:p-5 xl:p-7"
             >
               <span aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 size-48 rounded-full bg-[#5BC0DE]/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none" />
               <div className="flex items-center justify-between">
@@ -91,7 +84,7 @@ export function AudiencePaths() {
               <ul className="mt-auto grid min-h-36 grid-cols-2 content-start gap-x-3 gap-y-3 border-t border-white/20 pt-6">
                 {links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-white underline-offset-4 hover:text-[#CFE8F7] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-base">
+                    <Link href={link.href} className="inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-white underline-offset-4 transition-colors hover:text-[#CFE8F7] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none sm:text-base">
                       {link.label}<ArrowRight aria-hidden="true" className="size-4 shrink-0" />
                     </Link>
                   </li>

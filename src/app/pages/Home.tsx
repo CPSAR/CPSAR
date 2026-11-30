@@ -6,7 +6,6 @@ import { motion } from "motion/react";
 import {
   Users,
   GraduationCap,
-  Calendar,
   Heart,
   ArrowRight,
   Target,
@@ -423,7 +422,7 @@ export function Home() {
               Ready to Join Our Community?
             </h2>
             <p className="text-xl text-white/90 mb-10 max-w-2xl mx-auto">
-              Become part of Rwanda's premier clinical psychology student
+              Become part of Rwanda&apos;s premier clinical psychology student
               organization and start your journey toward professional
               excellence.
             </p>

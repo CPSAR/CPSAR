@@ -65,7 +65,7 @@ export function Membership() {
               className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white max-w-3xl leading-[1.0] mb-6"
               style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.03em" }}
             >
-              Join Rwanda's Premier Psychology Community.
+              Join Rwanda&apos;s Premier Psychology Community.
             </h1>
             <p className="text-white/45 text-xl max-w-xl leading-relaxed">
               Connect with fellow students, access exclusive resources, and shape the future of mental healthcare in Rwanda.
@@ -173,7 +173,7 @@ export function Membership() {
                     <div className="flex gap-1 mb-5">
                       {[...Array(5)].map((_, k) => <Star key={k} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />)}
                     </div>
-                    <p className="text-neutral-600 text-sm leading-relaxed mb-7">"{t.text}"</p>
+                    <p className="text-neutral-600 text-sm leading-relaxed mb-7">&quot;{t.text}&quot;</p>
                     <div className="flex items-center gap-3 border-t border-neutral-100 pt-5">
                       <div className="w-9 h-9 overflow-hidden bg-neutral-100 flex-shrink-0">
                         <ImageWithFallback src={t.avatar} alt={t.name} className="w-full h-full object-cover" />
