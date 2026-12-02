@@ -15,7 +15,7 @@ const links = {
     { label: "Events", path: "/events" },
   ],
   Resources: [
-    { label: "Research & Publications", path: "/resources" },
+    { label: "Research & Publications", path: "/research" },
     { label: "Study Materials", path: "/resources" },
     { label: "Career Guidance", path: "/resources" },
     { label: "News & Blog", path: "/news" },

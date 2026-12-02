@@ -56,10 +56,6 @@ export function PublicPageHeader({
 
   return (
     <header className={`relative isolate overflow-hidden border-b ${palette}`}>
-      {!compactLayout && <div aria-hidden="true" className={`pointer-events-none absolute -right-40 -top-52 -z-10 size-[32rem] rounded-full border sm:size-[42rem] ${editorial ? "border-[#24578E]/10" : "border-white/10"}`} />}
-      {!compactLayout && <div aria-hidden="true" className="pointer-events-none absolute -right-14 -top-24 -z-10 size-[22rem] rounded-full border border-[#5BC0DE]/35 sm:size-[30rem]" />}
-      <div aria-hidden="true" className="absolute bottom-0 left-[8%] h-px w-48 bg-[#5BC0DE]/70" />
-
       {compactLayout ? (
         <div className="mx-auto max-w-[1440px] px-5 py-9 sm:px-8 sm:py-11 lg:px-10">
           {mainCopy}

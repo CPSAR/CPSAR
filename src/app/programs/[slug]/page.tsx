@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
-import { AssociationCTA } from "@/app/components/AssociationCTA";
 import { ProgrammeOverview } from "@/app/components/ProgrammeOverview";
 import { PublicPageHeader } from "@/app/components/PublicPageHeader";
 import { ProgrammeGallery } from "@/app/components/ProgrammeGallery";
@@ -24,7 +23,6 @@ export default async function Page({ params }: Props) {
 
   const value = (key: string) => typeof item[key] === "string" ? item[key] as string : "";
   const images = getContentGalleryImages(item);
-  const audienceMatch = value("body").match(/(?:^|\n)\s*(?:designed for|audience)\s*:\s*([^\n]+)/i);
   const related = (await getPublishedContent("programmes", 4))
     .filter((program) => text(program, "slug") !== slug)
     .slice(0, 2);
@@ -46,18 +44,21 @@ export default async function Page({ params }: Props) {
           <ProgrammeOverview body={value("body")} />
         </section>}
         {images.length > 0 && <div id="programme-gallery" className="mb-12 sm:mb-16"><ProgrammeGallery images={images} title={value("title")} /></div>}
-        <section id="programme-participation" aria-labelledby="programme-participation-title" className="mt-14 scroll-mt-28 rounded-3xl bg-[#102d50] p-6 text-white sm:mt-16 sm:p-9">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9be0f5]">Get involved</p>
-          <h2 id="programme-participation-title" className="mt-3 text-3xl font-bold tracking-[-0.035em] text-white">Find your entry point.</h2>
-          <div className="mt-7 grid gap-4 md:grid-cols-3">
-            <div className="rounded-xl border border-white/15 border-t-2 border-t-[#5BC0DE] bg-[#07558E] p-5"><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#b7edfb]">{audienceMatch ? "Designed for" : "Who it supports"}</p><p className="mt-3 leading-7 text-blue-100">{audienceMatch?.[1]?.trim() || "Clinical psychology students and emerging professionals seeking learning, research, and community experience."}</p></div>
-            <div className="rounded-xl border border-white/15 border-t-2 border-t-[#5BC0DE] bg-[#07558E] p-5"><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#b7edfb]">What to expect</p><p className="mt-3 leading-7 text-blue-100">Published programme activities, practical learning, and opportunities to connect with the CPSAR community.</p></div>
-            <div className="rounded-xl border border-white/15 border-t-2 border-t-[#5BC0DE] bg-[#07558E] p-5"><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#b7edfb]">Next step</p><p className="mt-3 leading-7 text-blue-100">Contact CPSAR for current participation details and the latest programme information.</p></div>
+        <section id="programme-participation" aria-labelledby="programme-participation-title" className="mt-14 scroll-mt-28 border-t-2 border-[#5BC0DE] bg-[#14365F] px-6 py-8 text-white sm:mt-16 sm:px-9 sm:py-10">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9be0f5]">Programme enquiries</p>
+          <div className="mt-3 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <h2 id="programme-participation-title" className="text-3xl font-bold tracking-[-0.035em] text-white">Ask about {value("title")}.</h2>
+              <p className="mt-3 leading-7 text-blue-100">Contact CPSAR for current dates, participation details, or questions about this programme.</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/contact" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#5BC0DE] px-5 font-bold text-[#14365F] transition-colors hover:bg-[#8bd9ed] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Contact CPSAR <ArrowRight aria-hidden="true" className="size-4" /></Link>
+              <Link href="/programs" className="inline-flex min-h-11 items-center rounded-full border border-white/35 px-5 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">All programmes</Link>
+            </div>
           </div>
         </section>
         {related.length > 0 && <RelatedProgrammes programs={related} />}
       </article>
-      <AssociationCTA title={`Interested in ${value("title")}?`} description="Join CPSAR or contact the team to learn about current opportunities, participation, and related activities." primaryLabel="Join CPSAR" primaryHref="/membership" secondaryLabel="Contact CPSAR" secondaryHref="/contact" />
     </main>
   );
 }

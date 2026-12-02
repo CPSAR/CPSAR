@@ -40,6 +40,7 @@ const navLinks: NavLink[] = [
     children: [
       { name: "Programmes", path: "/programs" },
       { name: "Events", path: "/events" },
+      { name: "Research & Publications", path: "/research" },
       { name: "Resources", path: "/resources" },
       { name: "Partners", path: "/partners" },
     ],

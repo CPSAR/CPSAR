@@ -20,7 +20,7 @@ export const cmsCollections = {
   resources: {
     label: "Documents",
     table: "resources",
-    fields: ["title", "slug", "summary", "body", "category", "resource_url", "published"],
+    fields: ["title", "summary", "body", "category", "authors", "publication_date", "journal", "doi", "resource_url", "published"],
     required: ["title", "resource_url"],
   },
   team: {

@@ -3,8 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
-import { AssociationCTA } from "@/app/components/AssociationCTA";
-import { PublicPageHeader } from "@/app/components/PublicPageHeader";
 import { getPublishedBySlug } from "@/lib/public-content";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -22,26 +20,25 @@ export default async function NewsArticlePage({ params }: Props) {
 
   const text = (key: string) => typeof article[key] === "string" ? article[key] as string : "";
   const publishedAt = text("published_at");
-  const date = publishedAt && !Number.isNaN(new Date(publishedAt).valueOf()) ? new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "Africa/Kigali" }).format(new Date(publishedAt)) : "";
+  const date = publishedAt && !Number.isNaN(new Date(publishedAt).valueOf()) ? new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "Africa/Kigali" }).format(new Date(publishedAt)) : "";
   const image = text("image_url");
 
   return (
-    <main className="bg-[#eaf4f9] text-[#173a60]">
-      <PublicPageHeader tone="dark" eyebrow={text("category") || "CPSAR news"} title={text("title")} description={text("summary")} compact>
-        {(date || text("author")) && <p className="text-sm font-semibold text-blue-100">{[date, text("author") ? `By ${text("author")}` : ""].filter(Boolean).join(" · ")}</p>}
-        <Link href="/news" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-md border border-white/35 px-4 text-sm font-bold text-white underline-offset-4 transition-colors hover:border-white hover:bg-white/10 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"><ArrowLeft aria-hidden="true" className="size-4" />All news</Link>
-      </PublicPageHeader>
-      <article className="mx-auto max-w-[980px] px-5 py-14 sm:px-8 sm:py-20">
-        {image && <figure className="mb-10 overflow-hidden rounded-2xl border border-[#c7dce9] bg-white p-3 shadow-[0_12px_34px_rgba(18,44,75,0.07)] sm:mb-14 sm:rounded-3xl sm:p-5"><Image src={image} alt={text("title")} width={1500} height={900} unoptimized className="max-h-[34rem] w-full rounded-xl object-cover sm:rounded-2xl" /></figure>}
-        {text("body") && <div className="mx-auto max-w-3xl whitespace-pre-wrap rounded-2xl border border-[#c7dce9] bg-white px-6 py-7 text-base leading-8 text-slate-700 shadow-[0_10px_28px_rgba(18,44,75,0.06)] sm:px-9 sm:py-9 sm:text-lg sm:leading-9">{text("body")}</div>}
+    <main className="bg-white text-[#173a60]">
+      <header className="border-b border-[#d5e3ec] bg-[#eaf4f9]">
+        <div className="mx-auto max-w-[1120px] px-5 py-10 sm:px-8 sm:py-14 lg:py-16">
+          <Link href="/news" className="inline-flex min-h-10 items-center gap-2 text-sm font-bold text-[#24578E] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24578E]"><ArrowLeft aria-hidden="true" className="size-4" />All news</Link>
+          <p className="mt-8 text-xs font-bold uppercase tracking-[0.15em] text-[#2877a7]">{[text("category"), date].filter(Boolean).join(" · ") || "CPSAR news"}</p>
+          <h1 className="mt-4 max-w-4xl text-[clamp(2.4rem,5vw,4.6rem)] font-bold leading-[1.04] tracking-[-0.045em] [text-wrap:balance] text-[#14365F]" style={{ fontFamily: "var(--font-display)" }}>{text("title")}</h1>
+          {text("summary") && <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">{text("summary")}</p>}
+          {text("author") && <p className="mt-6 border-l-2 border-[#5BC0DE] pl-4 text-sm font-semibold text-[#355a7e]">By {text("author")}</p>}
+        </div>
+      </header>
+      <article className="mx-auto max-w-[1120px] px-5 py-10 sm:px-8 sm:py-14 lg:py-16">
+        {image && <figure className="mb-10 sm:mb-14"><div className="relative aspect-[16/9] overflow-hidden bg-[#dcebf3]"><Image src={image} alt={text("title")} fill sizes="(max-width: 1152px) 100vw, 1056px" unoptimized priority className="object-cover" /></div></figure>}
+        {text("body") && <div className="mx-auto max-w-3xl whitespace-pre-wrap text-base leading-8 text-slate-700 sm:text-lg sm:leading-9">{text("body")}</div>}
+        <footer className="mx-auto mt-12 max-w-3xl border-t border-[#d5e3ec] pt-5 sm:mt-16"><Link href="/news" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#24578E] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24578E]"><ArrowLeft aria-hidden="true" className="size-4" />Return to CPSAR news</Link></footer>
       </article>
-      <AssociationCTA
-        eyebrow="Keep learning with CPSAR"
-        title="Stay close to the CPSAR community."
-        description="Discover current programmes and published events, or get in touch with the team to find a meaningful way to participate."
-        primaryLabel="Explore programmes"
-        primaryHref="/programs"
-      />
     </main>
   );
 }

@@ -27,15 +27,9 @@ export function ProgrammesExplorer({ programmes }: { programmes: ProgrammeCardIt
 
   return (
     <>
-      <header className="mb-8 flex min-w-0 flex-col gap-5 border-b border-[#bfd5e3] pb-7 sm:mb-10 sm:pb-8 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2877a7]">Explore our work</p>
-          <h2 className="mt-2 text-3xl font-bold tracking-[-0.035em] text-[#14365F] sm:text-4xl">Find a programme to explore.</h2>
-          <p className="mt-3 max-w-2xl leading-7 text-slate-600">Explore CPSAR’s learning, research, and community work. Search by programme name or topic, then open a programme to see its purpose, photos, and ways to take part.</p>
-        </div>
-        <p className="shrink-0 text-sm font-semibold text-[#24578E]" aria-live="polite">
-          {programmes.length} published {programmes.length === 1 ? "programme" : "programmes"}
-        </p>
+      <header className="mb-6 flex min-w-0 flex-col gap-3 border-b-2 border-[#14365F] pb-5 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
+        <div><p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2877a7]">Programme index</p><h2 className="mt-2 text-2xl font-bold tracking-[-0.035em] text-[#14365F] sm:text-3xl">Published programmes</h2></div>
+        <p className="shrink-0 text-sm font-semibold text-[#24578E]" aria-live="polite">{programmes.length.toString().padStart(2, "0")} {programmes.length === 1 ? "programme" : "programmes"}</p>
       </header>
 
       <div className="mb-7 max-w-xl">
@@ -56,24 +50,26 @@ export function ProgrammesExplorer({ programmes }: { programmes: ProgrammeCardIt
 
       {filtered.length ? (
         <>
-          <p className="mb-5 text-sm text-slate-600" aria-live="polite">Showing {filtered.length} of {programmes.length} {programmes.length === 1 ? "programme" : "programmes"}</p>
-          <div className="grid gap-5 md:grid-cols-2 xl:gap-7">
-            {filtered.map((program) => {
+          <p className="mb-4 text-sm text-slate-600" aria-live="polite">Showing {filtered.length} of {programmes.length}</p>
+          <ol className="divide-y divide-[#bfd5e3] border-y border-[#bfd5e3]">
+            {filtered.map((program, index) => {
               const href = `/programs/${encodeURIComponent(program.slug)}`;
               return (
-                <article key={program.id} className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#c7dce9] bg-white shadow-[0_12px_34px_rgba(18,44,75,0.08)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#5BC0DE] hover:shadow-[0_20px_44px_rgba(18,44,75,0.15)] motion-reduce:transform-none motion-reduce:transition-none">
-                  {program.images.length ? <ProgrammeImageSlideshow images={program.images} title={program.title} href={href} heightClassName="h-60 sm:h-72" /> : <div aria-hidden="true" className="flex h-52 items-center justify-center bg-[radial-gradient(circle_at_top_right,rgba(91,192,222,0.34),transparent_38%),linear-gradient(145deg,#14365F,#07558E)] text-[#b7edfb] sm:h-60"><Images className="size-10" /></div>}
-                  <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-7">
-                    <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#2877a7]"><span aria-hidden="true" className="h-px w-6 bg-[#5BC0DE]" />CPSAR programme</p>
-                    <h3 className="mt-3 break-words text-2xl font-bold leading-tight tracking-[-0.03em] text-[#173a60] sm:text-3xl"><Link href={href} className="rounded-sm outline-offset-4 transition-colors hover:text-[#24578E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#24578E]">{program.title}</Link></h3>
-                    {program.summary && <div className="mt-4 flex-1"><p className="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#54728b]">Purpose</p><p className="mt-1.5 leading-7 text-slate-600">{program.summary}</p></div>}
-                    {program.audience && <div className="mt-4 rounded-lg border-l-2 border-[#5BC0DE] bg-[#f3f8fb] px-4 py-3"><p className="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#54728b]">Designed for</p><p className="mt-1 text-sm leading-6 text-[#173a60]">{program.audience}</p></div>}
-                    <div className="mt-6 border-t border-[#dbe7ee] pt-5"><Link href={href} className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#24578E] underline-offset-4 transition-colors hover:text-[#173a60] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24578E]">Learn more <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transform-none" /></Link></div>
+                <li key={program.id} className="grid min-w-0 gap-0 bg-white lg:grid-cols-2">
+                  <div className={`relative min-w-0 p-5 sm:p-8 lg:flex lg:flex-col lg:justify-center lg:px-10 lg:py-10 ${index % 2 ? "lg:order-2" : ""}`}>
+                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#2877a7]">Programme {String(index + 1).padStart(2, "0")}</p>
+                    <h3 className="mt-3 break-words text-2xl font-bold leading-tight tracking-[-0.03em] text-[#173a60] sm:text-3xl"><Link href={href} className="rounded-sm underline-offset-4 outline-offset-4 transition-colors hover:text-[#24578E] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#24578E]">{program.title}</Link></h3>
+                    {program.summary && <div className="mt-4"><p className="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#54728b]">Purpose</p><p className="mt-1.5 leading-7 text-slate-600">{program.summary}</p></div>}
+                    {program.audience && <div className="mt-4 border-l-2 border-[#5BC0DE] bg-[#f3f8fb] px-4 py-3"><p className="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#54728b]">Designed for</p><p className="mt-1 text-sm leading-6 text-[#173a60]">{program.audience}</p></div>}
+                    <Link href={href} className="mt-5 inline-flex min-h-11 items-center gap-2 self-start text-sm font-bold text-[#24578E] underline-offset-4 transition-colors hover:text-[#173a60] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24578E]">Explore programme <ArrowRight aria-hidden="true" className="size-4 transition-transform hover:translate-x-1" /></Link>
                   </div>
-                </article>
+                  <div className={`min-w-0 bg-[#dcebf3] ${index % 2 ? "lg:order-1" : ""}`}>
+                    {program.images.length ? <ProgrammeImageSlideshow images={program.images} title={program.title} href={href} heightClassName="h-60 sm:h-80 lg:h-full lg:min-h-[24rem]" /> : <div aria-hidden="true" className="flex h-52 items-center justify-center bg-[linear-gradient(145deg,#14365F,#07558E)] text-[#b7edfb] sm:h-72 lg:h-full lg:min-h-[24rem]"><Images className="size-10" /></div>}
+                  </div>
+                </li>
               );
             })}
-          </div>
+          </ol>
         </>
       ) : (
         <div className="rounded-2xl border border-[#c7dce9] bg-white px-6 py-10 text-center shadow-sm sm:px-10">

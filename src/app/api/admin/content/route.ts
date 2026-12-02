@@ -38,15 +38,15 @@ function normalizeRecord(collection: keyof typeof cmsCollections, input: Record<
       }
       continue;
     }
-    if (value === "" && ["starts_at", "ends_at", "published_at", "image_url", "logo_url", "website"].includes(field)) {
+    if (value === "" && ["starts_at", "ends_at", "published_at", "publication_date", "image_url", "logo_url", "website"].includes(field)) {
       output[field] = null;
       continue;
     }
     if (typeof value !== "string") return { error: `${field} must be text.` };
     const text = value.trim();
-    const maxLength = field === "body" || field === "bio" || field === "summary" || field === "quote" ? 20_000 : 500;
+    const maxLength = field === "body" || field === "bio" || field === "summary" || field === "quote" ? 20_000 : field === "authors" || field === "journal" ? 2_000 : 500;
     if (text.length > maxLength) return { error: `${field} is too long.` };
-    if (["starts_at", "ends_at", "published_at"].includes(field) && text && Number.isNaN(Date.parse(text))) {
+    if (["starts_at", "ends_at", "published_at", "publication_date"].includes(field) && text && Number.isNaN(Date.parse(text))) {
       return { error: `${field} must be a valid date and time.` };
     }
     if (["website", "image_url", "logo_url", "resource_url"].includes(field) && text) {

@@ -3,7 +3,6 @@ import { ArrowRight, CalendarDays, FileText } from "lucide-react";
 import { getPublishedContent, type PublicContentRecord } from "@/lib/public-content";
 import { getContentGalleryImages } from "@/lib/programme-images";
 import { ProgrammeImageSlideshow } from "@/app/components/ProgrammeImageSlideshow";
-import { officialPartnerNames, partnerNameKey } from "@/lib/official-partners";
 
 function text(record: PublicContentRecord, key: string) {
   const value = record[key];
@@ -21,16 +20,14 @@ function currentTimestamp() {
   return Date.now();
 }
 
-const cardClass = "h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none";
+const cardClass = "h-full border-t-2 border-[#5BC0DE] bg-white p-6 shadow-[0_8px_24px_rgba(18,44,75,0.06)] transition-shadow hover:shadow-[0_14px_30px_rgba(18,44,75,0.12)] motion-reduce:transition-none";
 const focusLinkClass = "rounded-sm font-semibold text-[#24578E] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24578E]";
 
 export async function HomeCmsSections() {
-  const [programmes, rawEvents, rawArticles, partners, stories] = await Promise.all([
+  const [programmes, rawEvents, rawArticles] = await Promise.all([
     getPublishedContent("programmes", 12),
     getPublishedContent("events", 100),
     getPublishedContent("news_articles", 20),
-    getPublishedContent("partners", 12),
-    getPublishedContent("testimonials", 3),
   ]);
 
   const now = currentTimestamp();
@@ -45,44 +42,18 @@ export async function HomeCmsSections() {
     .filter((item) => !text(item, "published_at") || Date.parse(text(item, "published_at")) <= now)
     .sort((a, b) => Date.parse(text(b, "published_at") || text(b, "created_at")) - Date.parse(text(a, "published_at") || text(a, "created_at")))
     .slice(0, 3);
-  const partnerNames: string[] = [...officialPartnerNames];
-  const knownPartnerNames = new Set(partnerNames.map(partnerNameKey));
-  for (const partner of partners) {
-    const name = text(partner, "name").trim();
-    const key = partnerNameKey(name);
-    if (name && !knownPartnerNames.has(key)) {
-      partnerNames.push(name);
-      knownPartnerNames.add(key);
-    }
-  }
-
   return (
     <div className="space-y-0">
-      <section aria-labelledby="home-community-title" className="bg-[#f4f8fb] py-16 sm:py-20">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#24578E]">Community</p>
-            <h2 id="home-community-title" className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Connected through shared work.</h2>
-            <p className="mt-4 max-w-xl leading-7 text-slate-600">Explore CPSAR’s official partner organizations and the experiences members have chosen to share.</p>
+      <section aria-labelledby="home-glance-title" className="border-b border-[#d5e3ec] bg-[#f4f8fb] py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#24578E]">CPSAR at a glance</p>
+          <div className="mt-3 grid gap-7 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-end lg:gap-14">
+            <h2 id="home-glance-title" className="text-3xl font-bold leading-tight tracking-[-0.03em] text-[#14365F] sm:text-4xl">A student community working across psychology and mental health.</h2>
+            <p className="max-w-2xl leading-7 text-slate-600">CPSAR brings clinical psychology students together around professional learning, research, advocacy, and community engagement in Rwanda.</p>
           </div>
-          <div className="grid gap-8 sm:grid-cols-2">
-            <div>
-              <h3 className="text-lg font-bold text-slate-900">Partner directory</h3>
-              {partnerNames.length ? (
-                <ul className="mt-4 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white px-4">
-                  {partnerNames.slice(0, 6).map((name) => <li key={name} className="py-3 text-sm font-medium text-slate-700">{name}</li>)}
-                </ul>
-              ) : <p className="mt-3 rounded-xl border border-dashed border-slate-300 p-4 text-sm leading-6 text-slate-600">Partner details will appear here when CPSAR has approved entries for publication.</p>}
-              <Link href="/partners" className={`${focusLinkClass} mt-4 inline-flex items-center gap-2 text-sm`}>View directory <ArrowRight aria-hidden="true" className="size-4" /></Link>
-            </div>
-            <div>
-              <h3 className="text-lg font-bold text-slate-900">Member stories</h3>
-              {stories.length ? (
-                <div className="mt-4 space-y-3">{stories.slice(0, 2).map((story) => <figure key={story.id} className="rounded-xl border border-slate-200 bg-white p-4"><blockquote className="line-clamp-4 text-sm leading-6 text-slate-700">“{text(story, "quote")}”</blockquote><figcaption className="mt-3 text-xs font-semibold text-slate-600">{text(story, "name")}{text(story, "role") ? ` · ${text(story, "role")}` : ""}</figcaption></figure>)}</div>
-              ) : <p className="mt-3 rounded-xl border border-dashed border-slate-300 p-4 text-sm leading-6 text-slate-600">Member stories will appear here when shared and approved for publication.</p>}
-              <Link href="/alumni" className={`${focusLinkClass} mt-4 inline-flex items-center gap-2 text-sm`}>Meet our alumni <ArrowRight aria-hidden="true" className="size-4" /></Link>
-            </div>
-          </div>
+          <ul className="mt-8 grid gap-0 border-y border-[#c7dce9] sm:grid-cols-2 lg:grid-cols-4">
+            {["Clinical psychology", "Student development", "Research and learning", "Community engagement"].map((item) => <li key={item} className="border-b border-[#d5e3ec] py-4 font-semibold text-[#24578E] last:border-0 sm:px-5 sm:even:border-0 lg:border-b-0 lg:border-r lg:first:pl-0 lg:last:border-0">{item}</li>)}
+          </ul>
         </div>
       </section>
 

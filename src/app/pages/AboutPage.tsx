@@ -5,31 +5,18 @@ import {
   Heart,
   Users,
   Award,
-  TrendingUp,
   ShieldCheck,
   Target,
-  BookOpen,
-  HandHeart,
-  FlaskConical,
   Eye,
   Globe,
 } from "lucide-react";
 import { PublicPageHeader } from "@/app/components/PublicPageHeader";
-import { AssociationCTA } from "@/app/components/AssociationCTA";
-
-const impactHighlights = [
-  { figure: "Student-led", label: "A community for clinical psychology students" },
-  { figure: "Learning", label: "Professional development and shared knowledge" },
-  { figure: "Research", label: "Collaboration, evidence, and advocacy" },
-  { figure: "Community", label: "Mental health education and service" },
-];
 
 const values = [
   { icon: Award, title: "Excellence", desc: "Striving for high standards in clinical psychology education, research, and professional practice." },
   { icon: Heart, title: "Compassion", desc: "Approaching mental health with empathy, understanding, and cultural sensitivity." },
   { icon: Users, title: "Collaboration", desc: "Working together to make meaningful progress in mental health." },
   { icon: ShieldCheck, title: "Integrity", desc: "Acting with transparency and commitment to members and the communities we serve." },
-  { icon: TrendingUp, title: "Innovation", desc: "Embracing new approaches to education, advocacy, and community engagement." },
   { icon: Target, title: "Advocacy", desc: "Giving clinical psychology students a collective voice in health education and public discourse." },
   { icon: Globe, title: "Cultural sensitivity", desc: "Respecting Rwanda’s diverse communities and cultural context in mental health education and outreach." },
 ];
@@ -59,28 +46,16 @@ export default function AboutPage() {
         </div>
       </PublicPageHeader>
 
-      <section aria-label="CPSAR in focus" className="border-y border-white/15 bg-[#102d50]">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 px-5 sm:px-8 lg:grid-cols-4">
-          {impactHighlights.map((item, index) => (
-            <div data-about-impact key={item.label} className={`py-6 sm:py-8 ${index % 2 === 0 ? "border-r border-white/15" : "lg:border-r"} ${index < 2 ? "border-b border-white/15 lg:border-b-0" : ""} ${index === 3 ? "lg:border-r-0" : "lg:border-white/15"} px-4 sm:px-6`}>
-              <p className="text-lg font-bold leading-tight tracking-[-0.02em] text-[#9be0f5] sm:text-xl">{item.figure}</p>
-              <p className="mt-3 max-w-[13rem] text-sm leading-5 text-blue-100 sm:text-base">{item.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section aria-labelledby="about-story-title" className="bg-[#14365F] py-14 sm:py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-9 xl:gap-12">
           <div className="min-w-0">
             <p className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-[#9be0f5]"><span aria-hidden="true" className="h-px w-8 bg-[#5BC0DE]" />Our story</p>
             <h2 id="about-story-title" className="mt-5 max-w-xl text-3xl font-bold leading-[1.08] tracking-[-0.035em] text-white sm:text-4xl lg:text-[3.35rem]" style={{ fontFamily: "var(--font-display)" }}>
-              Born from a need. Built for purpose.
+              A shared home for psychology students.
             </h2>
             <div className="mt-6 max-w-2xl space-y-4 text-base leading-7 text-blue-100 sm:text-lg sm:leading-8">
-              <p className="text-white/95">Clinical psychology students saw the need for a shared space to learn together, build experience, and speak with one voice on mental health.</p>
-              <p>That vision became CPSAR: a student-led association connecting aspiring clinical psychologists through professional development, research, and community service.</p>
-              <p>Today, CPSAR continues to support student growth and strengthen mental health awareness across Rwanda.</p>
+              <p className="text-white/95">CPSAR is a student-led association connecting clinical psychology students in Rwanda.</p>
+              <p>Its work brings together professional development, research, advocacy, and community mental health activity.</p>
             </div>
             <div className="mt-7 flex items-center gap-3 border-l-2 border-[#5BC0DE] py-1 pl-4 text-sm font-semibold leading-6 text-white sm:text-base">Learning together. Serving communities. Advancing mental health.</div>
           </div>
@@ -132,35 +107,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="about-purpose-title" className="bg-[#102d50] py-14 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid items-end gap-5 border-b border-white/20 pb-7 md:grid-cols-[minmax(0,1fr)_minmax(18rem,32rem)] md:gap-10">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#9be0f5]">Purpose</p>
-              <h2 id="about-purpose-title" className="mt-3 max-w-2xl text-3xl font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-4xl">We prepare students to learn, lead, and serve.</h2>
-            </div>
-            <p className="leading-7 text-blue-100">Our work connects professional growth with collaboration and community mental health.</p>
-          </div>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            <article className="border border-white/15 bg-white/[0.06] p-6 sm:p-7">
-              <BookOpen aria-hidden="true" className="size-6 text-[#9be0f5]" />
-              <h3 className="mt-5 text-xl font-bold">Professional learning</h3>
-              <p className="mt-3 leading-7 text-blue-100">Develop knowledge and experience through education, research, and professional development.</p>
-            </article>
-            <article className="border border-white/15 bg-white/[0.06] p-6 sm:p-7">
-              <FlaskConical aria-hidden="true" className="size-6 text-[#9be0f5]" />
-              <h3 className="mt-5 text-xl font-bold">Research and exchange</h3>
-              <p className="mt-3 leading-7 text-blue-100">Create opportunities for students to share ideas and contribute to clinical psychology.</p>
-            </article>
-            <article className="border border-white/15 bg-white/[0.06] p-6 sm:p-7">
-              <HandHeart aria-hidden="true" className="size-6 text-[#9be0f5]" />
-              <h3 className="mt-5 text-xl font-bold">Advocacy and service</h3>
-              <p className="mt-3 leading-7 text-blue-100">Support mental health awareness and community outreach across Rwanda.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
       <section aria-labelledby="about-values-title" className="bg-[#14365F] py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid items-end gap-5 md:grid-cols-[minmax(0,1fr)_minmax(18rem,32rem)]">
@@ -182,38 +128,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="about-journey-title" className="bg-[#102d50] py-14 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#9be0f5]">Our journey</p>
-            <h2 id="about-journey-title" className="mt-3 text-3xl font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-4xl">The work continues.</h2>
-            <p className="mt-4 text-sm leading-6 text-blue-200">CPSAR connects student learning with research, collaboration, and service in support of mental health in Rwanda.</p>
-          </div>
-          <ol className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              ["Professional learning", "Build knowledge, practical skills, and connections with peers and professionals."],
-              ["Research and advocacy", "Share evidence and contribute a student voice to mental health conversations."],
-              ["Community engagement", "Support mental health education and service shaped around community needs."],
-            ].map(([title, description]) => (
-              <li key={title} className="relative border border-white/15 bg-white/[0.06] p-6">
-                <p className="text-sm font-bold tracking-[0.12em] text-[#9be0f5]">CPSAR focus</p>
-                <h3 className="mt-3 text-lg font-bold text-white">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-blue-100">{description}</p>
-              </li>
-            ))}
-          </ol>
+      <footer className="border-t border-white/15 bg-[#102d50]">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p className="max-w-2xl leading-7 text-blue-100">For information about CPSAR membership or work, contact the association.</p>
+          <Link href="/membership" className="inline-flex min-h-11 items-center gap-2 self-start border-b border-[#9be0f5] pb-1 text-sm font-bold text-[#9be0f5] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:self-auto">Membership information<ArrowRight aria-hidden="true" className="size-4" /></Link>
         </div>
-      </section>
-
-      <AssociationCTA
-        eyebrow="Join the community shaping psychology in Rwanda"
-        title="Learn, lead, and serve with CPSAR."
-        description="Connect with clinical psychology students, build experience, and contribute to mental health advocacy."
-        primaryLabel="Become a member"
-        primaryHref="/membership"
-        secondaryLabel="Explore programmes"
-        secondaryHref="/programs"
-      />
+      </footer>
     </main>
   );
 }

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowRight, GraduationCap, UsersRound } from "lucide-react";
-import { AssociationCTA } from "@/app/components/AssociationCTA";
-import { PublicPageHeader } from "@/app/components/PublicPageHeader";
+import Link from "next/link";
+import { ArrowRight, GraduationCap } from "lucide-react";
 import { getPublishedContent, type PublicContentRecord } from "@/lib/public-content";
 
 export const metadata: Metadata = { title: "CPSAR Alumni" };
@@ -16,74 +15,64 @@ export default async function Page() {
   const alumni = await getPublishedContent("alumni_members", 200);
 
   return (
-    <main className="bg-[#14365F] text-white">
-      <PublicPageHeader
-        tone="dark"
-        layout="split"
-        asideLabel="The alumni network"
-        asideTitle="A community connected beyond graduation."
-        eyebrow="Our community"
-        title="A community that keeps growing."
-        description="Stay connected with CPSAR alumni and the work they do across psychology and mental health."
-      >
-        <span className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/20 bg-white/[0.07] px-4 text-sm font-semibold text-blue-100"><UsersRound aria-hidden="true" className="size-4 text-[#9be0f5]" />{alumni.length} published {alumni.length === 1 ? "profile" : "profiles"}</span>
-      </PublicPageHeader>
-
-      <section aria-label="CPSAR alumni profiles" className="bg-[#eaf4f9] text-[#173a60]">
-        <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
-          {alumni.length ? (
-            <ul className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:gap-7">
-              {alumni.map((person) => {
-                const name = text(person, "name") || "CPSAR alumnus";
-                const image = text(person, "image_url");
-                const role = text(person, "current_role");
-                const graduationYear = text(person, "graduation_year");
-
-                return (
-                  <li key={person.id} className="group min-w-0">
-                    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#c7dce9] bg-white shadow-[0_12px_34px_rgba(18,44,75,0.07)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#5BC0DE] hover:shadow-[0_20px_44px_rgba(18,44,75,0.14)] motion-reduce:transform-none motion-reduce:transition-none">
-                      {image ? (
-                        <div className="relative aspect-[4/3] overflow-hidden bg-[#dff1f8]">
-                          <Image src={image} alt={`Portrait of ${name}`} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" unoptimized className="object-cover transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none" />
-                        </div>
-                      ) : (
-                        <div aria-hidden="true" className="flex aspect-[4/3] items-center justify-center bg-[radial-gradient(circle_at_top_right,rgba(91,192,222,0.34),transparent_38%),linear-gradient(145deg,#14365F,#07558E)] text-[#b7edfb]">
-                          <UsersRound className="size-10" />
-                        </div>
-                      )}
-                      <div className="flex flex-1 flex-col p-6 sm:p-7">
-                        <div className="flex flex-wrap items-center gap-2">
-                          {graduationYear && <span className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-[#e8f6fb] px-3 text-xs font-bold text-[#24578E]"><GraduationCap aria-hidden="true" className="size-4" />Class of {graduationYear}</span>}
-                        </div>
-                        <h2 className="mt-4 text-2xl font-bold leading-tight tracking-[-0.025em] text-[#173a60]" style={{ fontFamily: "var(--font-display)" }}>{name}</h2>
-                        {role && <p className="mt-2 text-sm font-semibold leading-6 text-[#2877a7]">{role}</p>}
-                        {text(person, "bio") && <p className="mt-4 flex-1 whitespace-pre-wrap leading-7 text-slate-600">{text(person, "bio")}</p>}
-                        <div aria-hidden="true" className="mt-6 flex items-center gap-2 border-t border-[#e2edf3] pt-4 text-xs font-bold uppercase tracking-[0.12em] text-[#24578E]">CPSAR alumni network <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1 motion-reduce:transform-none" /></div>
-                      </div>
-                    </article>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            <div className="mx-auto max-w-2xl rounded-2xl border border-[#c7dce9] bg-white px-6 py-8 text-center shadow-sm sm:px-9">
-              <span aria-hidden="true" className="mx-auto flex size-12 items-center justify-center rounded-xl bg-[#e8f6fb] text-[#24578E]"><UsersRound className="size-5" /></span>
-              <h2 className="mt-4 text-xl font-bold text-[#173a60]">The alumni network is growing.</h2>
-              <p className="mt-2 leading-7 text-slate-600">Alumni profiles will appear here when CPSAR publishes them.</p>
-            </div>
-          )}
+    <main className="bg-[#f4f8fb] text-[#14365F]">
+      <header className="bg-[#14365F] text-white">
+        <div className="mx-auto grid max-w-[1440px] gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:px-10 lg:py-20">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9be0f5]">CPSAR alumni</p>
+            <h1 className="mt-5 max-w-4xl text-[clamp(2.7rem,5.3vw,5.2rem)] font-bold leading-[0.98] tracking-[-0.05em] [text-wrap:balance]">Psychology careers, in their own words.</h1>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-blue-100 sm:text-lg">Professional profiles shared by CPSAR alumni.</p>
+          </div>
+          <div className="flex items-end gap-4 border-l border-white/20 pl-5">
+            <span className="text-5xl font-semibold leading-none tracking-[-0.05em] text-[#9be0f5]">{String(alumni.length).padStart(2, "0")}</span>
+            <span className="pb-1 text-sm leading-5 text-blue-100">published<br />profiles</span>
+          </div>
         </div>
+      </header>
+
+      <section aria-label="CPSAR alumni profiles" className="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16">
+        {alumni.length ? (
+          <ol className="divide-y divide-[#bfd5e3] border-y border-[#bfd5e3]">
+            {alumni.map((person, index) => {
+              const name = text(person, "name");
+              const image = text(person, "image_url");
+              const role = text(person, "current_role");
+              const graduationYear = text(person, "graduation_year");
+              const bio = text(person, "bio");
+
+              return (
+                <li key={person.id} className="py-7 sm:py-9 lg:py-11">
+                  <article className={`grid gap-6 sm:grid-cols-[minmax(12rem,0.7fr)_minmax(0,1.3fr)] sm:items-center sm:gap-9 lg:gap-14 ${index % 2 ? "lg:grid-cols-[minmax(0,1.3fr)_minmax(12rem,0.7fr)]" : ""}`}>
+                    <div className={`relative aspect-[5/3] overflow-hidden bg-[#dcebf3] sm:aspect-[4/3] ${index % 2 ? "lg:order-2" : ""}`}>
+                      {image ? <Image src={image} alt={`Portrait of ${name}`} fill sizes="(max-width: 640px) 100vw, 38vw" unoptimized className="object-cover" /> : <div aria-hidden="true" className="flex size-full items-center justify-center text-[#24578E]"><GraduationCap className="size-10" /></div>}
+                    </div>
+                    <div className="max-w-3xl py-1">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-bold uppercase tracking-[0.13em] text-[#2877a7]">
+                        {graduationYear && <span className="inline-flex items-center gap-2"><GraduationCap aria-hidden="true" className="size-4" />Class of {graduationYear}</span>}
+                        {role && <span>{role}</span>}
+                      </div>
+                      <h2 className="mt-3 text-3xl font-bold leading-tight tracking-[-0.035em] text-[#14365F] sm:text-4xl">{name}</h2>
+                      {bio && <p className="mt-4 whitespace-pre-wrap text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">{bio}</p>}
+                    </div>
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
+        ) : (
+          <div className="grid gap-4 border-y border-[#bfd5e3] py-10 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:py-12">
+            <div><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#2877a7]">Alumni directory</p><h2 className="mt-2 text-2xl font-bold tracking-tight">Profiles will appear here when published.</h2><p className="mt-2 max-w-2xl leading-7 text-slate-600">CPSAR alumni can contact the association to share a profile for this directory.</p></div>
+            <Link href="/contact" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#24578E] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24578E]">Contact CPSAR<ArrowRight aria-hidden="true" className="size-4" /></Link>
+          </div>
+        )}
       </section>
 
-      <AssociationCTA
-        eyebrow="Stay connected"
-        title="Your CPSAR story continues."
-        description="Reconnect with the community, share your journey, or get in touch with CPSAR to explore ways to stay involved."
-        primaryLabel="Contact CPSAR"
-        primaryHref="/contact"
-        secondaryLabel="Explore membership"
-        secondaryHref="/membership"
-      />
+      {alumni.length > 0 && <footer className="bg-[#e1eff6]">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-5 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
+          <p className="max-w-2xl leading-7 text-[#355a7e]">To update a profile or share an alumni story, contact the CPSAR team.</p>
+          <Link href="/contact" className="inline-flex min-h-11 items-center gap-2 self-start border-b border-[#24578E] pb-1 text-sm font-bold text-[#24578E] hover:text-[#14365F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24578E] sm:self-auto">Contact CPSAR<ArrowRight aria-hidden="true" className="size-4" /></Link>
+        </div>
+      </footer>}
     </main>
   );
 }
