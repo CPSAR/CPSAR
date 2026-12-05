@@ -4,23 +4,24 @@
   --cpsar-navy: #14365F;
   --cpsar-light-blue: #5BC0DE;
   --font-size: 16px;
-  --background: #ffffff;
-  --foreground: #0a0a0a;
+  --background: #F2F6F9;
+  --foreground: #0F2A47;
   --card: #ffffff;
-  --card-foreground: #0a0a0a;
+  --card-foreground: #0F2A47;
   --popover: #ffffff;
-  --popover-foreground: #0a0a0a;
+  --popover-foreground: #0F2A47;
   --primary: #24578E;
   --primary-foreground: #ffffff;
-  --secondary: #71C0DF;
-  --secondary-foreground: #ffffff;
-  --muted: #f4f4f4;
-  --muted-foreground: #737373;
+  --secondary: #DCEBF3;
+  --secondary-foreground: #0F2A47;
+  --muted: #E6EEF4;
+  --muted-foreground: #4A6078;
   --accent: #71C0DF;
-  --accent-foreground: #0a0a0a;
+  --accent-foreground: #0F2A47;
   --destructive: #d4183d;
   --destructive-foreground: #ffffff;
-  --border: rgba(0, 0, 0, 0.1);
+  --border: #D3E0EA;
+  --ink: #0F2A47;
   --input: transparent;
   --input-background: #f4f4f4;
   --switch-background: #d4d4d4;
@@ -83,6 +84,9 @@
 }
 
 @theme inline {
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --color-ink: var(--ink);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

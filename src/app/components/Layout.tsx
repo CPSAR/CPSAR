@@ -60,7 +60,7 @@ export function Layout({ children }: { children: ReactNode }) {
           key={pathname}
           id="maincontent"
           tabIndex={-1}
-          className={`flex-1 scroll-mt-24 overflow-x-clip outline-none ${needsDesktopHeaderOffset ? "pt-[6.75rem] min-[1200px]:pt-28" : ""}`}
+          className={`flex-1 scroll-mt-24 overflow-x-clip outline-none pt-16 min-[1200px]:pt-[68px]`}
           initial={reduceMotion ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}

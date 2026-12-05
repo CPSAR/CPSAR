@@ -22,7 +22,7 @@ export async function HomePartnerLogos() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9dddf0]">Working together</p>
-            <h2 id="home-partners-title" className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Our partners</h2>
+            <h2 id="home-partners-title" className="mt-2 font-serif text-3xl font-medium text-white sm:text-4xl">Our partners</h2>
           </div>
           <Link href="/partners" className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-white underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
             Meet our partners <ArrowRight aria-hidden="true" className="size-4" />
