@@ -1,98 +1,84 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight } from "lucide-react";
-import { HeroBackgroundSlideshow } from "./HeroBackgroundSlideshow";
-
-const photoStrip = [
-  "/images/HagyImagesStudio0782569627.jpg",
-  "/images/HagyImagesStudio0782569627(1).jpg",
-  "/images/HagyImagesStudio0782569627(109).jpg",
-  "/images/HagyImagesStudio0782569627(117).jpg",
-  "/images/HagyImagesStudio0782569627(153).jpg",
-  "/images/HagyImagesStudio0782569627(2).jpg",
-  "/images/HagyImagesStudio0782569627(22).jpg",
-  "/images/HagyImagesStudio0782569627(90).jpg",
-  "/images/cpsar-outdoor-conversation.jpg",
-  "/images/cpsar-workshop-audience.webp",
-  "/images/cpsar-workshop-speaker.webp",
-  "/images/cpsar-outdoor-discussion.jpg",
-  "/images/cpsar-conference-panel.webp",
-  "/images/cpsar-delegates-session.webp",
-  "/images/cpsar-campus-group.webp",
-  "/images/cpsar-conference-hall.webp",
-  "/images/cpsar-community-group.webp",
-  "/images/cpsar-peer-discussion.webp",
-];
+import { ArrowRight } from "lucide-react";
 
 export function HeroSection() {
   return (
-    <section className="relative isolate flex min-h-[660px] flex-col overflow-hidden bg-[var(--cpsar-navy)] text-white sm:min-h-[700px] lg:min-h-[min(820px,calc(100svh-68px))]">
-      <HeroBackgroundSlideshow />
-
-      {/* A deep blue veil protects text contrast while preserving the photo. */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(90deg,rgba(15,45,85,0.35)_0%,rgba(15,45,85,0.75)_45%,rgba(15,45,85,0.92)_100%)] max-lg:bg-[linear-gradient(180deg,rgba(15,45,85,0.42)_0%,rgba(15,45,85,0.66)_38%,rgba(15,45,85,0.94)_100%)]"
-      />
-      <div aria-hidden="true" className="absolute -right-56 top-1/2 size-[38rem] -translate-y-1/2 rounded-full border border-[#9be0f5]/10" />
-      <div aria-hidden="true" className="absolute -right-36 top-1/2 size-[28rem] -translate-y-1/2 rounded-full border border-[#9be0f5]/10" />
-
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 items-center justify-center px-5 pb-12 pt-28 sm:px-8 sm:pt-32 lg:px-12 lg:pb-16 lg:pt-32 xl:px-20">
-        <div className="mx-auto w-full max-w-3xl text-center">
-          <p className="mb-6 inline-flex items-center justify-center gap-2 whitespace-nowrap text-[clamp(0.75rem,2.2vw,0.85rem)] font-bold uppercase leading-none tracking-[0.15em] text-[var(--cpsar-light-blue)] sm:gap-3 sm:text-[0.85rem]">
-            <span aria-hidden="true" className="h-px w-3 shrink-0 bg-[var(--cpsar-light-blue)] sm:w-8" />
-            CLINICAL PSYCHOLOGY STUDENTS ASSOCIATION
-            <span aria-hidden="true" className="h-px w-3 shrink-0 bg-[var(--cpsar-light-blue)] sm:w-8" />
+    <section aria-labelledby="hero-title" className="relative overflow-hidden bg-background">
+      <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 lg:pb-24 lg:pt-16">
+        <div className="max-w-2xl">
+          <p className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+            <span aria-hidden="true" className="h-px w-8 bg-accent" />
+            Clinical Psychology Students&apos; Association of Rwanda
           </p>
 
           <h1
-            className="mx-auto max-w-[20ch] text-[clamp(2.5rem,5vw,4rem)] font-bold leading-[1.1] tracking-[-0.045em] text-white [text-wrap:balance] [text-shadow:0_4px_28px_rgba(4,22,42,0.35)]"
-            style={{ fontFamily: "var(--font-display)" }}
+            id="hero-title"
+            className="mt-6 text-balance font-serif text-[clamp(2.6rem,6vw,5rem)] font-medium leading-[1.02] tracking-[-0.03em] text-ink"
           >
-            Advancing clinical psychology and mental health <span className="text-[var(--cpsar-light-blue)]">in Rwanda.</span>
+            Holding space for <em className="font-normal italic text-primary">Rwanda&apos;s</em> mental health, one student at a time.
           </h1>
 
-          <p className="mx-auto mt-6 max-w-[48ch] text-base leading-[1.5] text-white sm:text-lg">
-            CPSAR is a national professional development and advocacy association bringing together clinical psychology students and emerging professionals to advance psychological education, research, collaboration and community mental health initiatives.
+          <p className="mt-7 max-w-[52ch] text-pretty text-lg leading-relaxed text-muted-foreground">
+            CPSAR brings together clinical psychology students and emerging professionals to advance psychological education, research, and community mental health across Rwanda.
           </p>
 
-          <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/membership"
-              className="group inline-flex min-h-14 w-full items-center justify-center gap-4 rounded-full bg-[var(--cpsar-light-blue)] px-7 text-sm font-bold text-[var(--cpsar-navy)] shadow-[0_12px_32px_rgba(3,17,34,0.30)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#82d5ed] hover:shadow-[0_18px_42px_rgba(3,17,34,0.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transform-none motion-reduce:transition-none sm:w-auto"
+              className="group inline-flex min-h-13 items-center justify-center gap-3 rounded-full bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
-              Join CPSAR
+              Become a member
               <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none" />
             </Link>
             <Link
               href="/programs"
-              className="inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full border-2 border-white bg-transparent px-7 text-sm font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transform-none motion-reduce:transition-none sm:w-auto"
+              className="inline-flex min-h-13 items-center justify-center rounded-full border border-ink/20 bg-card px-7 py-4 text-sm font-semibold text-ink transition-colors hover:border-ink/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
-              Our Work
+              See our work
             </Link>
           </div>
 
-          <a
-            href="#home-paths-title"
-            className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-white/85 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none"
-          >
-            <ArrowDown aria-hidden="true" className="size-4" />
-            Explore CPSAR
-          </a>
-        </div>
-      </div>
-
-      <div className="relative z-10 overflow-hidden border-t border-white/20 bg-[#102b4b]/45 py-2.5 backdrop-blur-sm" aria-hidden="true">
-        <div className="cpsar-photo-marquee flex w-max gap-2 px-2">
-          {[...photoStrip, ...photoStrip].map((src, index) => (
-            <div key={`${src}-${index}`} className="relative h-[72px] w-[118px] shrink-0 overflow-hidden rounded-lg bg-[#24578E] ring-1 ring-white/15 sm:h-[96px] sm:w-[158px] lg:h-[108px] lg:w-[176px]">
-              <Image src={src} alt="" fill sizes="(max-width: 640px) 118px, 176px" className="object-cover opacity-85 transition-opacity duration-300 hover:opacity-100" />
+          <dl className="mt-12 grid max-w-lg grid-cols-2 gap-6 border-t border-border pt-6">
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Founded</dt>
+              <dd className="mt-1 font-serif text-2xl text-ink">2002, Huye</dd>
             </div>
-          ))}
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Rooted at</dt>
+              <dd className="mt-1 font-serif text-2xl text-ink">University of Rwanda</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-[520px] lg:mr-0">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-3xl bg-muted shadow-[0_30px_80px_-30px_rgba(15,42,71,0.45)]">
+            <Image
+              src="/images/cpsar-outdoor-conversation.jpg"
+              alt="CPSAR members in conversation outdoors on campus"
+              fill
+              priority
+              sizes="(max-width: 1024px) 90vw, 520px"
+              className="object-cover object-[50%_70%]"
+            />
+          </div>
+
+          <figure className="absolute -bottom-8 -left-4 w-[58%] max-w-[280px] overflow-hidden rounded-2xl border-4 border-background bg-card shadow-xl sm:-left-10">
+            <div className="relative aspect-[4/3]">
+              <Image
+                src="/images/cpsar-workshop-speaker.webp"
+                alt="A speaker presenting at the Inkingi Y'Ubuzima mental health awareness campaign"
+                fill
+                sizes="280px"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+              <span className="font-semibold text-ink">Inkingi Y&apos;Ubuzima</span> — our mental health awareness campaign.
+            </figcaption>
+          </figure>
         </div>
       </div>
-
-      <div aria-hidden="true" className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#9be0f5]/55 to-transparent" />
     </section>
   );
 }

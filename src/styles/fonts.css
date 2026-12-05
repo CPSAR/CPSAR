@@ -1,8 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
-
 :root {
-  --font-display: 'Montserrat', sans-serif;
-  --font-body: 'Montserrat', sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-jakarta), system-ui, sans-serif;
 }
 
 body {
@@ -11,7 +9,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4, h5 {
+h1, h2, h3 {
   font-family: var(--font-display);
+  font-variation-settings: "SOFT" 60;
   letter-spacing: -0.02em;
+}
+
+h4, h5 {
+  font-family: var(--font-body);
 }
