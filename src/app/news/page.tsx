@@ -28,14 +28,14 @@ export default async function Page() {
 
   return (
     <main className="bg-[#f3f8fb] text-[#14365F]">
-      <header className="bg-[#14365F] text-white">
+      <header className="border-b border-[#c7dce9] bg-white text-[#14365F]">
         <div className="mx-auto grid max-w-[1440px] gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:px-10 lg:py-20">
           <div>
-            <p className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-[#9be0f5]"><Newspaper aria-hidden="true" className="size-4" />CPSAR newsroom</p>
+            <p className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-[#24578E]"><Newspaper aria-hidden="true" className="size-4" />CPSAR · News desk</p>
             <h1 className="mt-5 max-w-4xl text-[clamp(2.7rem,5.2vw,5.1rem)] font-bold leading-[0.98] tracking-[-0.05em] [text-wrap:balance]">News and updates.</h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-blue-100 sm:text-lg">Published announcements and stories from CPSAR.</p>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">Announcements and stories published by CPSAR.</p>
           </div>
-          <div className="border-l border-white/20 pl-5"><p className="text-4xl font-semibold tracking-tight text-[#9be0f5]">{articles.length.toString().padStart(2, "0")}</p><p className="mt-1 text-sm text-blue-100">published {articles.length === 1 ? "story" : "stories"}</p></div>
+          <div className="border-l-2 border-[#5BC0DE] pl-5"><p className="text-4xl font-semibold tracking-tight text-[#14365F]">{articles.length.toString().padStart(2, "0")}</p><p className="mt-1 text-sm text-slate-600">published {articles.length === 1 ? "story" : "stories"}</p></div>
         </div>
       </header>
 

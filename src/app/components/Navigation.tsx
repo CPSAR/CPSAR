@@ -170,7 +170,7 @@ export function Navigation() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className={`${isHomePage ? "hidden" : "block"} border-b border-white/10 bg-[#173a60]`}>
+      <div className={`${isHomePage ? "hidden" : "block"} border-b border-white/10 bg-[var(--cpsar-navy)]`}>
         <div className="mx-auto flex h-11 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-8">
           <p className="min-w-0 flex-1 truncate text-[9px] font-medium tracking-[0.06em] text-white/80 sm:text-[11px] sm:tracking-[0.12em]">
             CLINICAL PSYCHOLOGY STUDENTS ASSOCIATION OF RWANDA
@@ -184,7 +184,7 @@ export function Navigation() {
                 aria-label={label}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex size-11 items-center justify-center rounded-full text-[#CFE8F7] transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5BC0DE]"
+                className="inline-flex size-11 items-center justify-center rounded-full text-[var(--cpsar-cyan)] transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cpsar-cyan)]"
               >
                 <Icon aria-hidden="true" className="size-[21px]" />
               </a>
@@ -194,12 +194,12 @@ export function Navigation() {
       </div>
 
       <div className={isHomePage || !isHidden || isMobileOpen ? "overflow-visible" : "overflow-hidden"}>
-        <div className={`transition-[transform,background-color,box-shadow,border-color] duration-300 ease-out motion-reduce:transition-none ${!isHomePage && isHidden && !isMobileOpen ? "-translate-y-full" : "translate-y-0"} ${homeAtTop ? "border-b border-white/15 bg-[linear-gradient(180deg,rgba(16,43,75,0.78)_0%,rgba(16,43,75,0.42)_66%,rgba(16,43,75,0)_100%)] shadow-none" : "border-b border-slate-200/90 bg-white/95 shadow-[0_8px_30px_rgba(16,43,75,0.08)] backdrop-blur-lg"}`}>
+        <div className={`transition-[transform,background-color,box-shadow,border-color] duration-300 ease-out motion-reduce:transition-none ${!isHomePage && isHidden && !isMobileOpen ? "-translate-y-full" : "translate-y-0"} ${homeAtTop ? "border-b border-white/15 bg-[linear-gradient(180deg,rgba(15,45,74,0.78)_0%,rgba(15,45,74,0.42)_66%,rgba(15,45,74,0)_100%)] shadow-none" : "border-b border-slate-200/90 bg-white/95 shadow-[0_8px_30px_rgba(15,45,74,0.08)] backdrop-blur-lg"}`}>
         <nav aria-label="Main navigation" className="mx-auto max-w-[1440px] px-5 sm:px-8">
           <div className="flex h-16 items-center justify-between min-[1200px]:h-[68px]">
             <Link
               href="/"
-              className={`flex shrink-0 items-center rounded-md outline-offset-4 focus-visible:outline focus-visible:outline-2 ${homeAtTop ? "bg-white/95 px-2 py-1.5 shadow-md focus-visible:outline-white" : "focus-visible:outline-[#24578E]"}`}
+              className={`flex shrink-0 items-center rounded-lg outline-offset-4 focus-visible:outline focus-visible:outline-2 ${homeAtTop ? "bg-white/95 px-2 py-1.5 shadow-md focus-visible:outline-white" : "focus-visible:outline-[var(--cpsar-navy)]"}`}
               aria-label="CPSAR home"
             >
               <Image
@@ -234,10 +234,10 @@ export function Navigation() {
                         aria-current={active ? "page" : undefined}
                         onFocus={() => setActiveDropdown(link.name)}
                         onClick={() => setActiveDropdown(open ? null : link.name)}
-                        className={`group relative flex min-h-11 items-center gap-1 whitespace-nowrap rounded-md px-2 py-2 text-[13px] font-semibold uppercase tracking-[0.015em] transition-colors after:absolute after:bottom-0 after:left-2 after:right-2 after:h-0.5 after:rounded-full after:transition-transform after:content-[''] 2xl:px-2.5 2xl:text-[14px] ${homeAtTop ? "after:bg-[#5BC0DE] focus-visible:outline-white" : "after:bg-[#14365F] focus-visible:outline-[#24578E]"} ${
+                        className={`group relative flex min-h-11 items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-[13px] font-semibold uppercase tracking-[0.015em] transition-colors after:absolute after:bottom-0 after:left-2 after:right-2 after:h-0.5 after:rounded-full after:transition-transform after:content-[''] 2xl:px-2.5 2xl:text-[14px] ${homeAtTop ? "after:bg-[var(--cpsar-cyan)] focus-visible:outline-white" : "after:bg-[var(--cpsar-navy)] focus-visible:outline-[var(--cpsar-navy)]"} ${
                           active
-                            ? homeAtTop ? "text-white after:scale-x-100" : "text-[#14365F] after:scale-x-100"
-                            : homeAtTop ? "text-white/90 after:scale-x-0 hover:bg-white/10 hover:text-white hover:after:scale-x-100" : "text-slate-700 after:scale-x-0 hover:bg-[#f2f7fa] hover:text-[#173a60] hover:after:scale-x-100"
+                            ? homeAtTop ? "text-white after:scale-x-100" : "text-[var(--cpsar-navy)] after:scale-x-100"
+                            : homeAtTop ? "text-white/90 after:scale-x-0 hover:bg-white/10 hover:text-white hover:after:scale-x-100" : "text-slate-700 after:scale-x-0 hover:bg-[#f2f7fa] hover:text-[var(--cpsar-navy)] hover:after:scale-x-100"
                         } focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2`}
                       >
                         {link.name}
@@ -247,10 +247,10 @@ export function Navigation() {
                       <Link
                         href={link.path}
                         aria-current={active ? "page" : undefined}
-                        className={`relative flex min-h-11 items-center whitespace-nowrap rounded-md px-2 py-2 text-[13px] font-semibold uppercase tracking-[0.015em] transition-colors after:absolute after:bottom-0 after:left-2 after:right-2 after:h-0.5 after:rounded-full after:transition-transform after:content-[''] 2xl:px-2.5 2xl:text-[14px] ${homeAtTop ? "after:bg-[#5BC0DE] focus-visible:outline-white" : "after:bg-[#14365F] focus-visible:outline-[#24578E]"} ${
+                        className={`relative flex min-h-11 items-center whitespace-nowrap rounded-lg px-2 py-2 text-[13px] font-semibold uppercase tracking-[0.015em] transition-colors after:absolute after:bottom-0 after:left-2 after:right-2 after:h-0.5 after:rounded-full after:transition-transform after:content-[''] 2xl:px-2.5 2xl:text-[14px] ${homeAtTop ? "after:bg-[var(--cpsar-cyan)] focus-visible:outline-white" : "after:bg-[var(--cpsar-navy)] focus-visible:outline-[var(--cpsar-navy)]"} ${
                           active
-                            ? homeAtTop ? "text-white after:scale-x-100" : "text-[#14365F] after:scale-x-100"
-                            : homeAtTop ? "text-white/90 after:scale-x-0 hover:bg-white/10 hover:text-white hover:after:scale-x-100" : "text-slate-700 after:scale-x-0 hover:bg-[#f2f7fa] hover:text-[#173a60] hover:after:scale-x-100"
+                            ? homeAtTop ? "text-white after:scale-x-100" : "text-[var(--cpsar-navy)] after:scale-x-100"
+                            : homeAtTop ? "text-white/90 after:scale-x-0 hover:bg-white/10 hover:text-white hover:after:scale-x-100" : "text-slate-700 after:scale-x-0 hover:bg-[#f2f7fa] hover:text-[var(--cpsar-navy)] hover:after:scale-x-100"
                         } focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2`}
                       >
                         {link.name}

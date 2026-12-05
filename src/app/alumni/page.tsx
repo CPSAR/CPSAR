@@ -16,16 +16,16 @@ export default async function Page() {
 
   return (
     <main className="bg-[#f4f8fb] text-[#14365F]">
-      <header className="bg-[#14365F] text-white">
+      <header className="border-b border-[#c7dce9] bg-white text-[#14365F]">
         <div className="mx-auto grid max-w-[1440px] gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:px-10 lg:py-20">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9be0f5]">CPSAR alumni</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#24578E]">CPSAR alumni · Professional journeys</p>
             <h1 className="mt-5 max-w-4xl text-[clamp(2.7rem,5.3vw,5.2rem)] font-bold leading-[0.98] tracking-[-0.05em] [text-wrap:balance]">Psychology careers, in their own words.</h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-blue-100 sm:text-lg">Professional profiles shared by CPSAR alumni.</p>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">Professional profiles shared by CPSAR alumni.</p>
           </div>
-          <div className="flex items-end gap-4 border-l border-white/20 pl-5">
-            <span className="text-5xl font-semibold leading-none tracking-[-0.05em] text-[#9be0f5]">{String(alumni.length).padStart(2, "0")}</span>
-            <span className="pb-1 text-sm leading-5 text-blue-100">published<br />profiles</span>
+          <div className="flex items-end gap-4 border-l-2 border-[#5BC0DE] pl-5">
+            <span className="text-5xl font-semibold leading-none tracking-[-0.05em] text-[#14365F]">{String(alumni.length).padStart(2, "0")}</span>
+            <span className="pb-1 text-sm leading-5 text-slate-600">published<br />profiles</span>
           </div>
         </div>
       </header>

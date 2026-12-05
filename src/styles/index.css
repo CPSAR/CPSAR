@@ -39,7 +39,60 @@
   will-change: transform;
 }
 
+@keyframes cpsar-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cpsar-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cpsar-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.cpsar-animate-fade-in-up {
+  animation: cpsar-fade-in-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cpsar-animate-fade-in {
+  animation: cpsar-fade-in 0.5s ease-out forwards;
+}
+
+.cpsar-animate-scale-in {
+  animation: cpsar-scale-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cpsar-animate-fade-in-up,
+  .cpsar-animate-fade-in,
+  .cpsar-animate-scale-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .cpsar-photo-marquee:hover {
+  animation-play-state: paused;
+}
+
+.cpsar-photo-marquee:focus-within {
   animation-play-state: paused;
 }
 

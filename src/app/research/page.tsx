@@ -35,7 +35,7 @@ export default async function ResearchPage() {
 
   return (
     <main className="bg-[#eaf4f9] text-[#173a60]">
-      <header className="border-b border-[#c7dce9] bg-white">
+      <header className="border-b border-[#c7dce9] bg-[#eaf4f9]">
         <div className="mx-auto grid max-w-[1440px] gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end lg:gap-16 lg:px-10 lg:py-20">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2877a7]">CPSAR · Academic record</p>

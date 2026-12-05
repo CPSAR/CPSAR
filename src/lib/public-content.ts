@@ -29,12 +29,15 @@ export async function getPublishedBySlug(table: string, slug: string): Promise<P
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_PUBLISHABLE_KEY) return null;
   try {
     const supabase = createSupabaseServerClient();
-    const { data, error } = await supabase
+    let query = supabase
       .from(table)
       .select("*")
       .eq("slug", slug)
-      .eq("published", true)
-      .maybeSingle();
+      .eq("published", true);
+    if (table === "news_articles") {
+      query = query.or(`published_at.is.null,published_at.lte.${new Date().toISOString()}`);
+    }
+    const { data, error } = await query.maybeSingle();
     if (error || !data) return null;
     return data as PublicContentRecord;
   } catch {

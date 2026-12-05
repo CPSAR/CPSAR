@@ -16,10 +16,10 @@ export default async function Page() {
 
   return (
     <main className="bg-[#f4f8fb] text-[#14365F]">
-      <header className="bg-[#14365F] text-white">
+      <header className="border-b border-[#c7dce9] bg-white text-[#14365F]">
         <div className="mx-auto grid max-w-[1440px] gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:px-10 lg:py-20">
-          <div><p className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-[#9be0f5]"><Handshake aria-hidden="true" className="size-4" />CPSAR · Collaboration</p><h1 className="mt-5 max-w-4xl text-[clamp(2.8rem,5.5vw,5.2rem)] font-bold leading-[0.98] tracking-[-0.05em]">Partner directory.</h1><p className="mt-5 max-w-2xl text-base leading-7 text-blue-100 sm:text-lg">Organizations listed by CPSAR.</p></div>
-          <div className="border-l border-white/20 pl-5"><p className="text-4xl font-semibold tracking-tight text-[#9be0f5]">{items.length.toString().padStart(2, "0")}</p><p className="mt-1 text-sm text-blue-100">published {items.length === 1 ? "partner" : "partners"}</p></div>
+          <div><p className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-[#24578E]"><Handshake aria-hidden="true" className="size-4" />CPSAR · Collaboration</p><h1 className="mt-5 max-w-4xl text-[clamp(2.8rem,5.5vw,5.2rem)] font-bold leading-[0.98] tracking-[-0.05em]">Working together.</h1><p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">Organizations listed by CPSAR.</p></div>
+          <div className="border-l-2 border-[#5BC0DE] pl-5"><p className="text-4xl font-semibold tracking-tight text-[#14365F]">{items.length.toString().padStart(2, "0")}</p><p className="mt-1 text-sm text-slate-600">published {items.length === 1 ? "partner" : "partners"}</p></div>
         </div>
       </header>
 

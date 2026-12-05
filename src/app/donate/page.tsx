@@ -51,7 +51,7 @@ export default function DonatePage() {
               </a>
             </div>
           </DonateMotion>
-          <DonateMotion as="div" className="relative min-h-72 overflow-hidden rounded-3xl border border-white/15 shadow-2xl shadow-[#061a32]/30 sm:min-h-96" kind="hero-image">
+          <DonateMotion as="div" className="relative min-h-72 overflow-hidden border border-white/15 sm:min-h-96" kind="hero-image">
             <Image
               src="/images/HagyImagesStudio0782569627(90).jpg"
               alt="CPSAR community members taking part in an activity together"

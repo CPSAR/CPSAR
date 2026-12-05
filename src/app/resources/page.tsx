@@ -21,18 +21,18 @@ export default async function Page() {
 
   return (
     <main className="bg-[#eaf4f9] text-[#173a60]">
-      <header className="bg-[#14365F] text-white">
+      <header className="border-b border-[#c7dce9] bg-white text-[#14365F]">
         <div className="mx-auto grid max-w-[1440px] gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end lg:gap-16 lg:px-10 lg:py-20">
           <div>
-            <p className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-[#9be0f5]"><BookOpenText aria-hidden="true" className="size-4" />CPSAR learning library</p>
+            <p className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-[#24578E]"><BookOpenText aria-hidden="true" className="size-4" />CPSAR learning library</p>
             <h1 className="mt-5 max-w-4xl text-[clamp(2.7rem,5.2vw,5.1rem)] font-bold leading-[0.98] tracking-[-0.05em] [text-wrap:balance]">Resources for learning and reflection.</h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-blue-100 sm:text-lg">Self-check tools and materials published by CPSAR.</p>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">Self-check tools and materials published by CPSAR.</p>
           </div>
-          <nav aria-label="Resource sections" className="border-l border-white/20 pl-5">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#9be0f5]">On this page</p>
-            <a href="#self-check-tools" className="mt-3 flex min-h-10 items-center justify-between gap-3 border-b border-white/15 text-sm font-semibold text-white hover:text-[#9be0f5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Self-check tools<span aria-hidden="true">↓</span></a>
-            <a href="#resource-library" className="flex min-h-10 items-center justify-between gap-3 border-b border-white/15 text-sm font-semibold text-white hover:text-[#9be0f5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Published materials<span aria-hidden="true">↓</span></a>
-            <Link href="/research" className="flex min-h-10 items-center justify-between gap-3 text-sm font-semibold text-white hover:text-[#9be0f5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Research catalogue<span aria-hidden="true">↗</span></Link>
+          <nav aria-label="Resource sections" className="border-l-2 border-[#5BC0DE] pl-5">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24578E]">On this page</p>
+            <a href="#self-check-tools" className="mt-3 flex min-h-10 items-center justify-between gap-3 border-b border-[#d5e3ec] text-sm font-semibold text-[#14365F] hover:text-[#24578E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24578E]">Self-check tools<span aria-hidden="true">↓</span></a>
+            <a href="#resource-library" className="flex min-h-10 items-center justify-between gap-3 border-b border-[#d5e3ec] text-sm font-semibold text-[#14365F] hover:text-[#24578E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24578E]">Published materials<span aria-hidden="true">↓</span></a>
+            <Link href="/research" className="flex min-h-10 items-center justify-between gap-3 text-sm font-semibold text-[#14365F] hover:text-[#24578E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24578E]">Research catalogue<span aria-hidden="true">↗</span></Link>
           </nav>
         </div>
       </header>

@@ -63,7 +63,7 @@ export function PublicPageHeader({
       ) : (
         <div className={`mx-auto grid max-w-[1440px] gap-8 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,0.62fr)] lg:items-center lg:gap-14 lg:px-10 ${compact ? "py-11 sm:py-14" : "py-14 sm:py-18 lg:py-20"}`}>
           {mainCopy}
-          <aside className={`relative isolate overflow-hidden rounded-2xl border shadow-[0_14px_36px_rgba(18,44,75,0.12)] ${imageSrc ? "min-h-64 sm:min-h-72" : `p-5 sm:p-6 ${editorial ? "border-[#c7dce9] bg-white" : "border-white/15 bg-white/[0.06]"}`}`}>
+          <aside className={`relative isolate overflow-hidden border ${imageSrc ? "min-h-64 border-[#c7dce9] sm:min-h-72" : `p-5 sm:p-6 ${editorial ? "border-[#c7dce9] bg-white" : "border-white/15 bg-white/[0.06]"}`}`}>
             {imageSrc && <>
               <Image src={imageSrc} alt={imageAlt} fill sizes="(max-width: 1024px) 100vw, 42vw" className="-z-10 object-cover" />
               <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#071d35]/90 via-[#0b2948]/35 to-[#0b2948]/10" />

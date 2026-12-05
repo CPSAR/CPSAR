@@ -61,11 +61,11 @@ export default async function Page() {
   const [lead, ...team] = members;
 
   return (
-    <main className="bg-[#14365F] text-white">
-      <header className="border-b border-white/15 bg-[#14365F]">
+    <main className="bg-[#eaf4f9] text-[#14365F]">
+      <header className="border-b border-[#c7dce9] bg-white">
         <div className="mx-auto grid max-w-[1440px] gap-7 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:px-10 lg:py-20">
-          <div><p className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-[#9be0f5]"><UsersRound aria-hidden="true" className="size-4" />CPSAR · Leadership</p><h1 className="mt-5 max-w-4xl text-[clamp(2.7rem,5.2vw,5rem)] font-bold leading-[0.98] tracking-[-0.05em] [text-wrap:balance]">People behind the association.</h1><p className="mt-5 max-w-2xl text-base leading-7 text-blue-100 sm:text-lg">Leadership profiles currently published by CPSAR.</p></div>
-          <div className="border-l border-white/20 pl-5"><p className="text-4xl font-semibold tracking-tight text-[#9be0f5]">{members.length.toString().padStart(2, "0")}</p><p className="mt-1 text-sm text-blue-100">published {members.length === 1 ? "profile" : "profiles"}</p></div>
+          <div><p className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-[#24578E]"><UsersRound aria-hidden="true" className="size-4" />CPSAR · Leadership</p><h1 className="mt-5 max-w-4xl text-[clamp(2.7rem,5.2vw,5rem)] font-bold leading-[0.98] tracking-[-0.05em] text-[#14365F] [text-wrap:balance]">People behind the association.</h1><p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">Leadership profiles currently published by CPSAR.</p></div>
+          <div className="border-l-2 border-[#5BC0DE] pl-5"><p className="text-4xl font-semibold tracking-tight text-[#14365F]">{members.length.toString().padStart(2, "0")}</p><p className="mt-1 text-sm text-slate-600">published {members.length === 1 ? "profile" : "profiles"}</p></div>
         </div>
       </header>
 
@@ -113,7 +113,7 @@ export default async function Page() {
         </div>
       </section>
 
-      <footer className="border-t border-white/10 bg-[#102d50]"><div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-5 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10"><p className="text-sm leading-6 text-blue-100">For leadership or profile enquiries, contact CPSAR.</p><Link href="/contact" className="inline-flex min-h-11 items-center gap-2 self-start border-b border-[#9be0f5] pb-1 text-sm font-bold text-[#9be0f5] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:self-auto">Contact CPSAR<ArrowRight aria-hidden="true" className="size-4" /></Link></div></footer>
+      <footer className="border-t border-[#c7dce9] bg-[#dcecf4]"><div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-5 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10"><p className="text-sm leading-6 text-[#355a7e]">For leadership or profile enquiries, contact CPSAR.</p><Link href="/contact" className="inline-flex min-h-11 items-center gap-2 self-start border-b border-[#24578E] pb-1 text-sm font-bold text-[#24578E] hover:text-[#14365F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24578E] sm:self-auto">Contact CPSAR<ArrowRight aria-hidden="true" className="size-4" /></Link></div></footer>
     </main>
   );
 }

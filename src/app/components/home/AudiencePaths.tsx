@@ -51,41 +51,41 @@ const pathways = [
 
 export function AudiencePaths() {
   return (
-    <section aria-labelledby="home-paths-title" className="relative overflow-hidden bg-[#14365F] py-12 sm:py-16 lg:py-20">
-      <div aria-hidden="true" className="absolute -right-28 -top-40 size-[28rem] rounded-full border border-white/[0.08]" />
-      <div aria-hidden="true" className="absolute -right-12 -top-24 size-[22rem] rounded-full border border-white/[0.08]" />
+    <section aria-labelledby="home-paths-title" className="relative overflow-hidden bg-[var(--cpsar-navy)] py-14 sm:py-18 lg:py-24">
+      <div aria-hidden="true" className="absolute -right-28 -top-40 size-[28rem] rounded-full border border-[var(--cpsar-cyan)]/[0.08]" />
+      <div aria-hidden="true" className="absolute -right-12 -top-24 size-[22rem] rounded-full border border-[var(--cpsar-cyan)]/[0.08]" />
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-        <header className="mb-9 flex flex-col gap-4 border-b border-white/20 pb-7 sm:mb-12 min-[1200px]:flex-row min-[1200px]:items-end min-[1200px]:justify-between">
+        <header className="mb-10 flex flex-col gap-4 border-b border-white/15 pb-8 sm:mb-14 min-[1200px]:flex-row min-[1200px]:items-end min-[1200px]:justify-between">
           <div>
             <h2 id="home-paths-title" className="max-w-4xl text-[clamp(2.5rem,4.1vw,4rem)] font-bold leading-[1.04] tracking-[-0.045em] text-white [text-wrap:balance]">
               Find what you came for.
             </h2>
           </div>
-          <p className="max-w-md pb-1 text-base leading-7 text-[#d7e8f5] sm:text-right sm:text-lg">
+          <p className="max-w-md pb-1 text-base leading-7 text-white/80 sm:text-right sm:text-lg">
             Choose a path to explore the association, its work, and ways to take part.
           </p>
         </header>
 
-        <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {pathways.map(({ number, icon: Icon, title, description, links }) => (
             <article
               key={number}
-              className="group relative flex min-h-[24rem] flex-col overflow-hidden rounded-2xl border border-[#2F78AA] bg-[#07558E] p-6 shadow-[0_12px_34px_rgba(18,44,75,0.12)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#5BC0DE] hover:shadow-[0_18px_42px_rgba(8,32,58,0.2)] motion-reduce:transform-none motion-reduce:transition-none sm:min-h-[25rem] sm:p-7 lg:min-h-[27rem] lg:p-5 xl:p-7"
+              className="group relative flex min-h-[26rem] flex-col overflow-hidden rounded-2xl border border-[var(--cpsar-navy-light)] bg-gradient-to-br from-[var(--cpsar-navy-light)] to-[var(--cpsar-navy)] p-6 shadow-[0_12px_34px_rgba(15,45,74,0.15)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[var(--cpsar-cyan)]/50 hover:shadow-[0_20px_48px_rgba(15,45,74,0.25)] motion-reduce:transform-none motion-reduce:transition-none sm:min-h-[27rem] sm:p-7 lg:min-h-[29rem] lg:p-6 xl:p-7"
             >
-              <span aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 size-48 rounded-full bg-[#5BC0DE]/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none" />
+              <span aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 size-48 rounded-full bg-[var(--cpsar-cyan)]/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none" />
               <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold tracking-[0.16em] text-[#CFE8F7]">{number}</span>
-                <span className="flex size-14 items-center justify-center rounded-lg bg-white/15 text-white transition duration-300 group-hover:rotate-3 group-hover:bg-white/25 motion-reduce:transform-none motion-reduce:transition-none">
+                <span className="text-sm font-semibold tracking-[0.16em] text-[var(--cpsar-cyan)]">{number}</span>
+                <span className="flex size-14 items-center justify-center rounded-xl bg-white/15 text-white transition-all duration-300 group-hover:rotate-6 group-hover:bg-white/25 motion-reduce:transform-none motion-reduce:transition-none">
                   <Icon aria-hidden="true" className="size-6" />
                 </span>
               </div>
               <h3 className="relative mt-8 text-xl font-bold leading-tight tracking-tight text-white sm:text-2xl lg:text-xl xl:text-2xl">{title}</h3>
-              <p className="mt-3 min-h-14 text-base leading-7 text-[#E7F3FA] lg:text-[0.94rem] xl:text-base">{description}</p>
-              <ul className="mt-auto grid min-h-36 grid-cols-2 content-start gap-x-3 gap-y-3 border-t border-white/20 pt-6">
+              <p className="mt-3 min-h-14 text-base leading-7 text-white/85 lg:text-[0.94rem] xl:text-base">{description}</p>
+              <ul className="mt-auto grid min-h-36 grid-cols-2 content-start gap-x-3 gap-y-3 border-t border-white/15 pt-6">
                 {links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-white underline-offset-4 transition-colors hover:text-[#CFE8F7] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none sm:text-base">
-                      {link.label}<ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+                    <Link href={link.href} className="inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-white underline-offset-4 transition-all duration-200 hover:text-[var(--cpsar-cyan)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none sm:text-base">
+                      {link.label}<ArrowRight aria-hidden="true" className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
                     </Link>
                   </li>
                 ))}

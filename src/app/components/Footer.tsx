@@ -67,14 +67,14 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-white/10 bg-[#14365F] text-white">
+    <footer className="border-t border-[#5BC0DE]/40 bg-[var(--cpsar-navy)] text-white">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
 
         {/* Newsletter band */}
         <div className="grid gap-7 border-b border-white/15 py-10 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,26rem)] lg:items-center lg:gap-12">
           <div className="max-w-lg">
-            <p
-              className="mb-1 text-xl font-bold text-white"
+              <p
+              className="mb-1 text-xl font-bold tracking-tight text-white"
               style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.02em" }}
             >
               Stay in the loop.
@@ -83,7 +83,7 @@ export function Footer() {
           </div>
           <div className="w-full lg:justify-self-end">
             {done ? (
-              <p role="status" className="rounded-lg border border-[#5BC0DE]/35 bg-white/10 px-4 py-3 text-sm font-medium text-[#CFE8F7]">You&apos;re subscribed ✓</p>
+              <p role="status" className="rounded-lg border border-[var(--cpsar-cyan)]/35 bg-white/10 px-4 py-3 text-sm font-medium text-[var(--cpsar-cyan)]">You&apos;re subscribed ✓</p>
             ) : (
               <form onSubmit={handleNewsletterSubmit} className="w-full">
                 <div className="absolute h-px w-px overflow-hidden" aria-hidden="true">
@@ -100,13 +100,13 @@ export function Footer() {
                     onChange={(e) => setEmail(e.target.value)}
                     required
                     aria-label="Email address for newsletter"
-                    className="min-h-11 min-w-0 flex-1 rounded-md border border-white/25 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-white/65 transition-colors focus:border-[#5BC0DE] focus:outline-none focus:ring-2 focus:ring-[#5BC0DE]/35"
+                    className="min-h-11 min-w-0 flex-1 rounded-lg border border-white/25 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-white/65 transition-all duration-200 focus:border-[var(--cpsar-cyan)] focus:outline-none focus:ring-2 focus:ring-[var(--cpsar-cyan)]/35"
                   />
                   <button
                     type="submit"
                     disabled={isSubmitting}
                     aria-label="Subscribe to newsletter"
-                    className="flex min-h-11 min-w-11 flex-shrink-0 items-center justify-center rounded-md bg-[#5BC0DE] text-[#14365F] transition-colors hover:bg-[#8bd8eb] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-wait disabled:opacity-70"
+                    className="flex min-h-11 min-w-11 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-r from-[var(--cpsar-cyan)] to-[var(--cpsar-light-blue)] text-[var(--cpsar-navy)] transition-all duration-200 hover:shadow-lg hover:shadow-[var(--cpsar-cyan)]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-wait disabled:opacity-70"
                   >
                     <ArrowRight className="size-4" />
                   </button>
@@ -118,11 +118,11 @@ export function Footer() {
         </div>
 
         {/* Main footer grid */}
-        <div className="grid grid-cols-1 gap-10 py-10 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-12 lg:grid-cols-[minmax(0,1.7fr)_repeat(3,minmax(0,1fr))] lg:gap-12 lg:py-14">
+        <div className="grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-12 lg:grid-cols-[minmax(0,1.7fr)_repeat(3,minmax(0,1fr))] lg:gap-12 lg:py-16">
           {/* Brand */}
           <div className="col-span-full lg:col-span-1">
-            <Link href="/" aria-label="CPSAR home" className="mb-6 inline-flex rounded-md outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5BC0DE]">
-              <span className="flex h-12 w-[200px] items-center justify-center rounded-md bg-white px-2 py-1 shadow-sm shadow-black/10">
+            <Link href="/" aria-label="CPSAR home" className="mb-6 inline-flex rounded-lg outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cpsar-cyan)]">
+              <span className="flex h-12 w-[200px] items-center justify-center rounded-md bg-white px-2 py-1">
                 <Image
                   src="/cpsar-logo.png"
                   alt="CPSAR — Clinical Psychology Students’ Association of Rwanda"
@@ -143,7 +143,7 @@ export function Footer() {
                   aria-label={label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex size-11 items-center justify-center rounded-lg border border-white/20 text-white/75 transition-all hover:border-[#5BC0DE] hover:bg-[#5BC0DE]/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5BC0DE]"
+                  className="flex size-11 items-center justify-center rounded-xl border border-white/20 text-white/75 transition-all duration-200 hover:border-[var(--cpsar-cyan)] hover:bg-[var(--cpsar-cyan)]/15 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cpsar-cyan)]"
                 >
                   <Icon className="size-4" />
                 </a>
@@ -155,7 +155,7 @@ export function Footer() {
           {Object.entries(links).map(([section, items]) => (
             <div key={section}>
               <p
-                className="mb-5 text-xs font-semibold uppercase tracking-widest text-[#5BC0DE]"
+                className="mb-5 text-xs font-semibold uppercase tracking-widest text-[var(--cpsar-cyan)]"
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 {section}
@@ -165,7 +165,7 @@ export function Footer() {
                   <li key={item.label}>
                     <Link
                       href={item.path}
-                      className="text-sm text-white/75 transition-colors duration-150 hover:text-white focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5BC0DE]"
+                    className="text-sm text-white/75 underline-offset-4 transition-colors duration-200 hover:text-white hover:underline focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cpsar-cyan)]"
                     >
                       {item.label}
                     </Link>
@@ -187,7 +187,7 @@ export function Footer() {
               { label: "Terms of Service", href: "/terms" },
               { label: "Accessibility", href: "/accessibility" },
             ].map((item) => (
-              <Link key={item.href} href={item.href} className="text-xs text-white/65 transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5BC0DE]">
+              <Link key={item.href} href={item.href} className="text-xs text-white/65 transition-all duration-200 hover:text-white focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cpsar-cyan)]">
                 {item.label}
               </Link>
             ))}

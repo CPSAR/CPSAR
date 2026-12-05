@@ -12,7 +12,7 @@ export function InboxManager() {
   const [notice, setNotice] = useState("");
   const load = useCallback(async () => {
     setLoading(true); setError("");
-    try { const response = await fetch(`/api/admin/messages?filter=${view}`); const result = await response.json(); if (!response.ok) throw new Error(result.error || "Could not load messages."); setItems(result.messages ?? []); }
+    try { const response = await fetch(`/api/admin/messages?view=${view}`); const result = await response.json(); if (!response.ok) throw new Error(result.error || "Could not load messages."); setItems(result.items ?? []); }
     catch (cause) { setError(cause instanceof Error ? cause.message : "Could not load messages."); }
     finally { setLoading(false); }
   }, [view]);

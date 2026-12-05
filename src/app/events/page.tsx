@@ -34,17 +34,17 @@ export default async function Page() {
   const [featured, ...nextEvents] = upcoming;
 
   return (
-    <main className="bg-[#f4f8fb] text-[#14365F]">
-      <header className="relative isolate overflow-hidden bg-[#14365F] text-white">
-        <div aria-hidden="true" className="absolute inset-y-0 right-0 w-[38%] border-l border-white/10 bg-[#07558E]/35" />
+      <main className="bg-[#f4f8fb] text-[#14365F]">
+      <header className="relative isolate overflow-hidden border-b border-[#c7dce9] bg-white text-[#14365F]">
+        <div aria-hidden="true" className="absolute inset-y-0 right-0 w-[30%] border-l border-[#c7dce9] bg-[#eaf4f9]" />
         <div className="relative mx-auto grid max-w-[1440px] gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:px-10 lg:py-20">
           <div>
-            <p className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-[#9be0f5]"><CalendarDays aria-hidden="true" className="size-4" />CPSAR calendar</p>
-            <h1 className="mt-5 max-w-4xl text-[clamp(2.7rem,5.2vw,5.1rem)] font-bold leading-[0.98] tracking-[-0.05em] [text-wrap:balance]">Events, sessions, and shared work.</h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-blue-100 sm:text-lg">Browse activities published by CPSAR, from upcoming dates to past gatherings.</p>
+            <p className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-[#24578E]"><CalendarDays aria-hidden="true" className="size-4" />CPSAR · Calendar</p>
+            <h1 className="mt-5 max-w-4xl text-[clamp(2.7rem,5.2vw,5.1rem)] font-bold leading-[0.98] tracking-[-0.05em] [text-wrap:balance]">Events and gatherings.</h1>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">Find upcoming CPSAR activities or browse earlier gatherings.</p>
           </div>
           <nav aria-label="Event sections" className="flex flex-wrap gap-2 lg:max-w-64 lg:justify-end">
-            {[...(upcoming.length ? [{ label: "Upcoming", href: "#upcoming" }] : []), ...(undated.length ? [{ label: "Dates pending", href: "#dates-pending" }] : []), ...(past.length ? [{ label: "Past events", href: "#past" }] : [])].map((item) => <a key={item.href} href={item.href} className="inline-flex min-h-10 items-center border border-white/25 px-3 text-sm font-semibold text-white transition-colors hover:border-[#9be0f5] hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">{item.label}</a>)}
+            {[...(upcoming.length ? [{ label: "Upcoming", href: "#upcoming" }] : []), ...(undated.length ? [{ label: "Dates pending", href: "#dates-pending" }] : []), ...(past.length ? [{ label: "Past events", href: "#past" }] : [])].map((item) => <a key={item.href} href={item.href} className="inline-flex min-h-10 items-center border border-[#9ab7cb] px-3 text-sm font-semibold text-[#14365F] transition-colors hover:border-[#24578E] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24578E]">{item.label}</a>)}
           </nav>
         </div>
       </header>

@@ -144,9 +144,9 @@ export function Contact() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: reduceMotion ? 0 : i * 0.07, duration: reduceMotion ? 0 : 0.35 }}
-                  className="group flex min-h-24 items-center gap-4 rounded-2xl border border-[#d7e8f0] bg-white px-5 py-5 shadow-sm shadow-[#14365F]/5 transition duration-200 hover:-translate-y-1 hover:border-[#5BC0DE]/70 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14365F] sm:px-5"
+                  className="group flex min-h-24 items-center gap-4 border-b border-[#c7dce9] bg-white px-5 py-5 transition-colors duration-200 hover:border-[#5BC0DE] hover:bg-[#f8fcfe] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14365F] sm:px-5"
                 >
-                  <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#5BC0DE]/15 transition-colors group-hover:bg-[#5BC0DE]/25">
+                  <div className="flex size-11 shrink-0 items-center justify-center bg-[#eaf4f9] transition-colors group-hover:bg-[#d9f2fa]">
                     <c.icon aria-hidden="true" className="size-5 text-[#14365F]" />
                   </div>
                   <div>
