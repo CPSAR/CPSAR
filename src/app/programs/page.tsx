@@ -5,9 +5,10 @@ import { PublicPageHeader } from "@/app/components/PublicPageHeader";
 import { getPublishedContent, type PublicContentRecord } from "@/lib/public-content";
 import { getContentGalleryImages } from "@/lib/programme-images";
 import { getProgrammeFacts } from "@/lib/programme-metadata";
-import { getProgrammeVideoEmbedUrl } from "@/lib/programme-videos";
+import { getProgrammeVideoEmbedUrl, getProgrammeVideoStorageUrl } from "@/lib/programme-videos";
 
 export const metadata: Metadata = { title: "Programmes" };
+export const dynamic = "force-dynamic";
 
 function text(item: PublicContentRecord, field: string) {
   return typeof item[field] === "string" ? item[field] as string : "";
@@ -32,18 +33,21 @@ export default async function Page() {
       images: getContentGalleryImages(program),
     };
   });
-  const videoGroups = programs.map((program) => ({
+  const videoGroups = (await Promise.all(programs.map(async (program) => ({
     programmeTitle: text(program, "title"),
     programmeSlug: text(program, "slug"),
-    videos: videos
+    videos: (await Promise.all(videos
       .filter((video) => video.programme_id === program.id)
       .sort((a, b) => Number(a.display_order ?? 0) - Number(b.display_order ?? 0))
-      .flatMap((video) => {
+      .map(async (video) => {
         const title = text(video, "title");
-        const url = getProgrammeVideoEmbedUrl(text(video, "video_url"));
-        return title && url ? [{ title, url }] : [];
-      }),
-  })).filter((group) => group.videos.length > 0);
+        const storagePath = text(video, "storage_path");
+        const fileUrl = storagePath ? await getProgrammeVideoStorageUrl(storagePath) : null;
+        if (title && fileUrl) return [{ title, url: fileUrl, kind: "file" as const }];
+        const embedUrl = getProgrammeVideoEmbedUrl(text(video, "video_url"));
+        return title && embedUrl ? [{ title, url: embedUrl, kind: "embed" as const }] : [];
+      }))).flat(),
+  })))).filter((group) => group.videos.length > 0);
 
   return (
     <main className="bg-[var(--cpsar-navy)] text-white">

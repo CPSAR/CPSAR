@@ -32,7 +32,7 @@ export function ProgrammeVideoHighlights({ groups }: { groups: ProgrammeVideoGro
         {highlights.map((highlight) => (
           <li key={highlight.key} className="overflow-hidden rounded-2xl border border-[#c8dce8] bg-white shadow-[0_8px_28px_rgba(20,54,95,0.06)]">
             <div className="aspect-video bg-[#0d2746]">
-              <iframe
+              {highlight.kind === "embed" ? <iframe
                 src={highlight.url}
                 title={`${highlight.title} — ${highlight.programmeTitle}`}
                 loading="lazy"
@@ -40,7 +40,10 @@ export function ProgrammeVideoHighlights({ groups }: { groups: ProgrammeVideoGro
                 allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
                 className="size-full"
-              />
+              /> : <video controls playsInline preload="metadata" className="size-full" aria-label={`${highlight.title} — ${highlight.programmeTitle}`}>
+                <source src={highlight.url} />
+                Your browser does not support the video element.
+              </video>}
             </div>
             <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-end sm:justify-between sm:p-6">
               <div className="min-w-0">

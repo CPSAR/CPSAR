@@ -2,12 +2,13 @@
 
 import { useCallback, useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from "react";
 import Image from "next/image";
+import { createClient } from "@supabase/supabase-js";
 import { cmsCollections, type CmsCollection } from "@/lib/admin-cms";
 import { getProgrammeFacts, setProgrammeFacts } from "@/lib/programme-metadata";
 
 type Item = Record<string, unknown> & { id: string };
 const labels: Record<string, string> = {
-  title: "Title", name: "Name", slug: "URL slug", summary: "Summary", body: "Description / abstract", category: "Category", location: "Location", starts_at: "Starts", ends_at: "Ends", published_at: "Publish date", publication_date: "Publication date", authors: "Authors", journal: "Journal or conference", doi: "DOI", author: "Author", role: "Role", bio: "Biography", quote: "Story / quote", image_url: "Content image", gallery_images: "Photo gallery", logo_url: "Logo URL", website: "Website", resource_url: "Document URL or PDF", video_url: "YouTube or Vimeo link", programme_id: "Programme", graduation_year: "Graduation year", current_role: "Current role", display_order: "Display order",
+  title: "Title", name: "Name", slug: "URL slug", summary: "Summary", body: "Description / abstract", category: "Category", location: "Location", starts_at: "Starts", ends_at: "Ends", published_at: "Publish date", publication_date: "Publication date", authors: "Authors", journal: "Journal or conference", doi: "DOI", author: "Author", role: "Role", bio: "Biography", quote: "Story / quote", image_url: "Content image", gallery_images: "Photo gallery", logo_url: "Logo URL", website: "Website", resource_url: "Document URL or PDF", storage_path: "Video file", programme_id: "Programme", graduation_year: "Graduation year", current_role: "Current role", display_order: "Display order",
 };
 const multiline = new Set(["body", "bio", "summary", "quote"]);
 const booleans = new Set(["published", "featured"]);
@@ -97,6 +98,74 @@ function ContentGalleryField({
   );
 }
 
+function ProgrammeVideoFileField({
+  inputId,
+  path,
+  busy,
+  onChange,
+  onBusyChange,
+  onError,
+}: {
+  inputId: string;
+  path: string;
+  busy: boolean;
+  onChange: (path: string) => void;
+  onBusyChange: (busy: boolean) => void;
+  onError: (message: string) => void;
+}) {
+  async function uploadVideo(event: ChangeEvent<HTMLInputElement>) {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    input.value = "";
+    if (!file) return;
+    const allowed = new Set(["video/mp4", "video/webm", "video/quicktime"]);
+    if (!allowed.has(file.type) || file.size > 100 * 1024 * 1024) {
+      onError("Choose an MP4, WebM, or MOV video up to 100 MB.");
+      return;
+    }
+    const header = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+    const signatureMatches = file.type === "video/webm"
+      ? header[0] === 0x1a && header[1] === 0x45 && header[2] === 0xdf && header[3] === 0xa3
+      : String.fromCharCode(...header.slice(4, 8)) === "ftyp";
+    if (!signatureMatches) {
+      onError("This file does not appear to match its MP4, WebM, or MOV format.");
+      return;
+    }
+
+    onBusyChange(true);
+    onError("");
+    try {
+      const signedResponse = await fetch("/api/admin/video-upload", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: file.name, contentType: file.type, size: file.size }),
+      });
+      const signed = await signedResponse.json();
+      if (!signedResponse.ok) throw new Error(signed.error || "Could not prepare this video upload.");
+      const supabase = createClient(signed.supabaseUrl, signed.publishableKey, {
+        auth: { autoRefreshToken: false, detectSessionInUrl: false, persistSession: false },
+      });
+      const { error: uploadError } = await supabase.storage
+        .from(signed.bucket)
+        .uploadToSignedUrl(signed.path, signed.token, file, { contentType: file.type, cacheControl: "31536000" });
+      if (uploadError) throw new Error("The video could not be uploaded. Check the video storage migration and try again.");
+      onChange(signed.path);
+    } catch (cause) {
+      onError(cause instanceof Error ? cause.message : "Video upload failed.");
+    } finally {
+      onBusyChange(false);
+    }
+  }
+
+  return <div className="mt-1.5 space-y-3 sm:col-span-2">
+    <input type="hidden" name="storage_path" value={path} required />
+    <input id={inputId} type="file" accept="video/mp4,video/webm,video/quicktime" disabled={busy} aria-label="Upload programme video file" className="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-blue-50 file:px-3 file:py-2 file:font-semibold file:text-[#173a60]" onChange={uploadVideo} />
+    <p className="text-xs leading-5 text-slate-500">MP4, WebM, or MOV up to 100 MB. The video file is uploaded to CPSAR’s Supabase media storage; its storage path and details are saved in the database.</p>
+    {busy && <p role="status" className="text-sm font-medium text-[#24578E]">Uploading video… Keep this page open until the upload finishes.</p>}
+    {path && <p className="break-all rounded-lg bg-emerald-50 px-3 py-2 text-xs text-emerald-800">Video uploaded and ready to save: {path.split("/").at(-1)}</p>}
+  </div>;
+}
+
 export function ContentManager({ collection }: { collection: CmsCollection }) {
   const config = cmsCollections[collection];
   const [items, setItems] = useState<Item[]>([]);
@@ -184,7 +253,7 @@ export function ContentManager({ collection }: { collection: CmsCollection }) {
   }
 
   return <>
-    <header className="mb-6 flex flex-wrap items-end justify-between gap-4"><div><p className="text-sm font-semibold uppercase tracking-wider text-[#24578E]">Website content</p><h1 className="mt-1 text-3xl font-bold">{config.label}</h1><p className="mt-2 text-slate-600">{collection === "programme_videos" ? "Manage all programme videos in one place. Published highlights appear below the programme directory." : `Create, edit, publish, or remove ${config.label.toLowerCase()}.`}</p></div><button onClick={newItem} className="rounded-lg bg-[#24578E] px-4 py-2.5 font-semibold text-white">Add {collection === "programme_videos" ? "Video highlight" : config.label.replace(/s$/, "")}</button></header>
+    <header className="mb-6 flex flex-wrap items-end justify-between gap-4"><div><p className="text-sm font-semibold uppercase tracking-wider text-[#24578E]">Website content</p><h1 className="mt-1 text-3xl font-bold">{config.label}</h1><p className="mt-2 text-slate-600">{collection === "programme_videos" ? "Upload video files for any programme here. Published highlights appear below the programme directory." : `Create, edit, publish, or remove ${config.label.toLowerCase()}.`}</p></div><button onClick={newItem} disabled={collection === "programme_videos" && programmeOptions.length === 0} title={collection === "programme_videos" && programmeOptions.length === 0 ? "Add a programme first" : undefined} className="rounded-lg bg-[#24578E] px-4 py-2.5 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">Add {collection === "programme_videos" ? "Video highlight" : config.label.replace(/s$/, "")}</button></header>
     {error && <p role="alert" className="mb-4 rounded-lg bg-red-50 p-3 text-red-800">{error}</p>}{notice && <p role="status" className="mb-4 rounded-lg bg-green-50 p-3 text-green-800">{notice}</p>}
     {editing && <form onSubmit={save} className="mb-7 grid gap-4 rounded-xl bg-white p-5 shadow-sm sm:grid-cols-2">
       <h2 className="text-xl font-bold sm:col-span-2">{editing.id ? "Edit item" : "New item"}</h2>
@@ -206,12 +275,12 @@ export function ContentManager({ collection }: { collection: CmsCollection }) {
       {fields.map((field) => {
         if (booleans.has(field)) return <label key={field} className="flex items-center gap-2 text-sm font-medium sm:col-span-2"><input type="checkbox" name={field} defaultChecked={Boolean(editing[field])} className="size-4 accent-[#24578E]" />{field === "published" ? "Published on the public website" : "Feature this item"}</label>;
         const fieldId = `content-${collection}-${field}`;
-        const fullWidth = multiline.has(field) || field === "gallery_images";
+        const fullWidth = multiline.has(field) || field === "gallery_images" || field === "storage_path";
         return <div key={field} className={`text-sm font-medium text-slate-700 ${fullWidth ? "sm:col-span-2" : ""}`}>
           {field !== "gallery_images" && <label htmlFor={fieldId}>{field === "body" && collection === "programmes" ? "Programme details" : labels[field] ?? field}</label>}
           {field === "gallery_images" && (collection === "programmes" || collection === "events") ? <ContentGalleryField images={Array.isArray(editing.gallery_images) ? editing.gallery_images.filter((image): image is string => typeof image === "string") : typeof editing.image_url === "string" && editing.image_url ? [editing.image_url] : []} busy={busy} upload={upload} onChange={(images) => setEditing((current) => current ? { ...current, gallery_images: images } : current)} onBusyChange={setBusy} onError={setError} />
-            : field === "programme_id" && collection === "programme_videos" ? <select id={fieldId} name={field} defaultValue={String(editing[field] ?? "")} required className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2"><option value="">Choose a programme</option>{programmeOptions.map((programme) => <option key={programme.id} value={programme.id}>{programme.title}</option>)}</select>
-            : field === "video_url" && collection === "programme_videos" ? <div><input id={fieldId} name={field} type="url" defaultValue={String(editing[field] ?? "")} placeholder="https://youtu.be/..." maxLength={2048} required className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2" /><p className="mt-2 text-xs font-normal leading-5 text-slate-500">Paste a public YouTube or Vimeo link. The video stays hosted there; its title and link are stored in CPSAR’s database.</p></div>
+            : field === "programme_id" && collection === "programme_videos" ? <div><select id={fieldId} name={field} defaultValue={String(editing[field] ?? "")} required disabled={!programmeOptions.length} className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 disabled:bg-slate-100"><option value="">Choose a programme</option>{programmeOptions.map((programme) => <option key={programme.id} value={programme.id}>{programme.title}</option>)}</select>{!programmeOptions.length && <p className="mt-2 text-xs font-normal text-amber-700">Create a programme first, then add a highlight for it here.</p>}</div>
+            : field === "storage_path" && collection === "programme_videos" ? <ProgrammeVideoFileField inputId={fieldId} path={String(editing.storage_path ?? "")} busy={busy} onChange={(path) => setEditing((current) => current ? { ...current, storage_path: path } : current)} onBusyChange={setBusy} onError={setError} />
             : field === "image_url" ? <div className="mt-1.5 space-y-3"><input id={fieldId} name={field} defaultValue={String(editing[field] ?? "")} placeholder="Paste an image URL or upload a file below" className="w-full rounded-lg border border-slate-300 px-3 py-2" required={config.required.includes(field as never)} /><p className="text-xs font-semibold text-[#173a60]">Upload an image from your device</p><input type="file" accept="image/png,image/jpeg,image/webp" aria-label="Upload image" className="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-blue-50 file:px-3 file:py-2 file:font-semibold file:text-[#173a60]" onChange={async (event) => { const file = event.currentTarget.files?.[0]; if (!file) return; const input = event.currentTarget.form?.elements.namedItem(field) as HTMLInputElement; setBusy(true); setError(""); try { const url = await upload(file, "image"); if (input) input.value = url; setEditing((current) => current ? { ...current, image_url: url } : current); } catch (cause) { setError(cause instanceof Error ? cause.message : "Upload failed."); } finally { setBusy(false); } }} />{typeof editing.image_url === "string" && editing.image_url && <Image src={editing.image_url} alt={`${String(editing.name ?? editing.title ?? "Content")} preview`} width={720} height={480} unoptimized className="max-h-56 w-auto rounded-xl border border-slate-200 object-cover" />}<p className="text-xs text-slate-500">JPG, PNG, or WebP. Large photos are optimized automatically before upload.</p></div>
             : field === "resource_url" ? <div className="mt-1.5 space-y-2"><input id={fieldId} name={field} defaultValue={String(editing[field] ?? "")} placeholder="https://… or /path" className="w-full rounded-lg border border-slate-300 px-3 py-2" /><input type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="Upload document" className="block w-full text-sm" onChange={async (event) => { const file = event.currentTarget.files?.[0]; if (!file) return; const input = event.currentTarget.form?.elements.namedItem(field) as HTMLInputElement; setBusy(true); setError(""); try { const url = await upload(file); if (input) input.value = url; } catch (cause) { setError(cause instanceof Error ? cause.message : "Upload failed."); } finally { setBusy(false); } }} /></div>
             : field === "logo_url" && collection === "partners" ? <div className="mt-1.5 space-y-3"><input id={fieldId} name={field} defaultValue={String(editing[field] ?? "")} placeholder="Logo URL (or upload below)" className="w-full rounded-lg border border-slate-300 px-3 py-2" /><input type="file" accept="image/png,image/jpeg,image/webp" aria-label="Upload partner logo" className="block w-full text-sm" onChange={async (event) => { const file = event.currentTarget.files?.[0]; if (!file) return; const input = event.currentTarget.form?.elements.namedItem(field) as HTMLInputElement; setBusy(true); setError(""); try { const url = await upload(file, "partner-logo"); if (input) input.value = url; setEditing((current) => current ? { ...current, logo_url: url } : current); } catch (cause) { setError(cause instanceof Error ? cause.message : "Upload failed."); } finally { setBusy(false); } }} />{typeof editing.logo_url === "string" && editing.logo_url && <Image src={editing.logo_url} alt="Current partner logo preview" width={192} height={64} unoptimized className="h-16 max-w-48 rounded border border-slate-200 bg-white p-2 object-contain" />}<p className="text-xs text-slate-500">PNG, JPG, or WebP, up to 5 MB. Uploaded files are stored in CPSAR media storage.</p></div>
@@ -221,6 +290,6 @@ export function ContentManager({ collection }: { collection: CmsCollection }) {
       })}
       <div className="flex gap-3 sm:col-span-2"><button disabled={busy} className="rounded-lg bg-[#24578E] px-4 py-2 text-white disabled:opacity-60">{busy ? "Saving…" : "Save"}</button><button type="button" onClick={() => setEditing(null)} className="rounded-lg border px-4 py-2">Cancel</button></div>
     </form>}
-    {loading ? <p role="status" className="text-slate-600">Loading content…</p> : items.length === 0 ? <p className="rounded-xl bg-white p-8 text-center text-slate-600">No content yet. Add the first item when it is ready for the website.</p> : <div className="space-y-3">{items.map((item) => <article key={item.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white p-4 shadow-sm"><div className="min-w-0"><h2 className="truncate font-semibold">{String(item.title ?? item.name ?? "Untitled")}</h2><p className="mt-1 text-sm text-slate-600">{String(item.summary ?? item.role ?? item.category ?? "")}</p></div><div className="flex items-center gap-3"><span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${item.published ? "bg-green-100 text-green-800" : "bg-slate-100 text-slate-600"}`}>{item.published ? "Published" : "Draft"}</span><button onClick={() => { const facts = collection === "programmes" ? getProgrammeFacts(String(item.body ?? "")) : null; setEditing({ ...item, ...(facts ? { body: facts.body, programme_audience: facts.audience, programme_cadence: facts.cadence, programme_scale: facts.scale } : {}) }); setNotice(""); setError(""); }} className="text-sm font-medium text-[#24578E] underline">Edit</button><button disabled={busy} onClick={() => void remove(item)} className="text-sm font-medium text-red-700 underline disabled:opacity-50">Delete</button></div></article>)}</div>}
+    {loading ? <p role="status" className="text-slate-600">Loading content…</p> : items.length === 0 ? <p className="rounded-xl bg-white p-8 text-center text-slate-600">No content yet. Add the first item when it is ready for the website.</p> : <div className="space-y-3">{items.map((item) => <article key={item.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white p-4 shadow-sm"><div className="min-w-0"><h2 className="truncate font-semibold">{String(item.title ?? item.name ?? "Untitled")}</h2><p className="mt-1 text-sm text-slate-600">{collection === "programme_videos" ? `Programme: ${programmeOptions.find((programme) => programme.id === item.programme_id)?.title ?? "Unavailable"}` : String(item.summary ?? item.role ?? item.category ?? "")}</p></div><div className="flex items-center gap-3"><span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${item.published ? "bg-green-100 text-green-800" : "bg-slate-100 text-slate-600"}`}>{item.published ? "Published" : "Draft"}</span><button onClick={() => { const facts = collection === "programmes" ? getProgrammeFacts(String(item.body ?? "")) : null; setEditing({ ...item, ...(facts ? { body: facts.body, programme_audience: facts.audience, programme_cadence: facts.cadence, programme_scale: facts.scale } : {}) }); setNotice(""); setError(""); }} className="text-sm font-medium text-[#24578E] underline">Edit</button><button disabled={busy} onClick={() => void remove(item)} className="text-sm font-medium text-red-700 underline disabled:opacity-50">Delete</button></div></article>)}</div>}
   </>;
 }

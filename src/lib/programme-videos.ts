@@ -1,6 +1,9 @@
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+
 export type ProgrammeVideoHighlight = {
   title: string;
   url: string;
+  kind?: "file" | "embed";
 };
 
 /** Return a provider-controlled embed URL; never render arbitrary editor URLs in an iframe. */
@@ -34,5 +37,15 @@ export function getProgrammeVideoEmbedUrl(value: string): string | null {
   }
 
   return null;
+}
+
+export async function getProgrammeVideoStorageUrl(path: string): Promise<string | null> {
+  if (!/^programme-videos\/[a-f\d-]{36}-[a-zA-Z0-9._-]{1,100}$/i.test(path)) return null;
+  try {
+    const { data, error } = await createSupabaseServerClient().storage.from("cpsar-programme-videos").createSignedUrl(path, 86400);
+    return error ? null : data.signedUrl;
+  } catch {
+    return null;
+  }
 }
 

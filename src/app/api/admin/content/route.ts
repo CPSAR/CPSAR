@@ -4,7 +4,6 @@ import { getAdminSession, isSameOrigin, isSafeReadOrigin } from "@/lib/admin-aut
 import { cmsCollections, isCmsCollection } from "@/lib/admin-cms";
 import { readJsonObject } from "@/lib/read-json-object";
 import { safePublicUrl } from "@/lib/safe-public-url";
-import { getProgrammeVideoEmbedUrl } from "@/lib/programme-videos";
 
 export const runtime = "nodejs";
 
@@ -22,11 +21,11 @@ function normalizeRecord(collection: keyof typeof cmsCollections, input: Record<
       output[field] = value;
       continue;
     }
-    if (field === "video_url" && collection === "programme_videos") {
-      if (typeof value !== "string" || value.trim().length > 2048 || !getProgrammeVideoEmbedUrl(value)) {
-        return { error: "Enter a valid HTTPS link from YouTube or Vimeo." };
+    if (field === "storage_path" && collection === "programme_videos") {
+      if (typeof value !== "string" || !/^programme-videos\/[a-f\d-]{36}-[a-zA-Z0-9._-]{1,100}$/i.test(value)) {
+        return { error: "Upload a valid programme video file before saving." };
       }
-      output[field] = value.trim();
+      output[field] = value;
       continue;
     }
     if (field === "gallery_images" && (collection === "programmes" || collection === "events")) {
@@ -168,10 +167,19 @@ export async function PATCH(request: Request) {
   }
   const normalized = normalizeRecord(collection, parsed.value.data as Record<string, unknown>);
   if ("error" in normalized) return NextResponse.json({ error: normalized.error }, { status: 400 });
+  const previousVideo = collection === "programme_videos"
+    ? await auth.session.client.from("programme_video_highlights").select("storage_path").eq("id", id).maybeSingle()
+    : null;
   const { data, error } = await auth.session.client.from(cmsCollections[collection].table).update(normalized.data).eq("id", id).select("*").single();
   if (error) {
     console.error("Admin content update failed", { collection, code: error.code, message: error.message });
     return NextResponse.json({ error: error.code === "23505" ? "That slug is already in use." : `Could not update this item${error.code ? ` (${error.code})` : ""}. Check that the latest CMS database migration has been applied.` }, { status: 400 });
+  }
+  const newVideoPath = collection === "programme_videos" && typeof normalized.data.storage_path === "string" ? normalized.data.storage_path : null;
+  const oldVideoPath = previousVideo?.data?.storage_path;
+  if (typeof oldVideoPath === "string" && newVideoPath && oldVideoPath !== newVideoPath) {
+    const { error: cleanupError } = await auth.session.client.storage.from("cpsar-programme-videos").remove([oldVideoPath]);
+    if (cleanupError) console.error("Replaced programme video storage cleanup failed", { code: cleanupError.name });
   }
   revalidateCollection(collection);
   return NextResponse.json({ item: data });
@@ -185,6 +193,17 @@ export async function DELETE(request: Request) {
   const collection = typeof parsed.value.collection === "string" ? parsed.value.collection : "";
   const id = typeof parsed.value.id === "string" ? parsed.value.id : "";
   if (!isCmsCollection(collection) || !id) return NextResponse.json({ error: "Choose a valid item to delete." }, { status: 400 });
+  if (collection === "programme_videos") {
+    const { data: video } = await auth.session.client.from("programme_video_highlights").select("storage_path").eq("id", id).maybeSingle();
+    const { error: deleteError } = await auth.session.client.from(cmsCollections[collection].table).delete().eq("id", id);
+    if (deleteError) return NextResponse.json({ error: "Could not delete this video highlight." }, { status: 400 });
+    if (typeof video?.storage_path === "string") {
+      const { error: storageError } = await auth.session.client.storage.from("cpsar-programme-videos").remove([video.storage_path]);
+      if (storageError) console.error("Programme video storage cleanup failed", { code: storageError.name });
+    }
+    revalidateCollection(collection);
+    return NextResponse.json({ ok: true });
+  }
   const { error } = await auth.session.client.from(cmsCollections[collection].table).delete().eq("id", id);
   if (error) return NextResponse.json({ error: "Could not delete this item." }, { status: 400 });
   revalidateCollection(collection);
