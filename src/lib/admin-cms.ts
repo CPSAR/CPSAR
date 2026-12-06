@@ -2,7 +2,7 @@ export const cmsCollections = {
   programmes: {
     label: "Programmes",
     table: "programmes",
-    fields: ["title", "slug", "summary", "body", "gallery_images", "video_highlights", "published"],
+    fields: ["title", "slug", "summary", "body", "gallery_images", "published"],
     required: ["title", "slug"],
   },
   events: {
@@ -10,6 +10,12 @@ export const cmsCollections = {
     table: "events",
     fields: ["title", "slug", "summary", "body", "category", "location", "starts_at", "ends_at", "image_url", "gallery_images", "featured", "published"],
     required: ["title", "slug"],
+  },
+  programme_videos: {
+    label: "Programme video highlights",
+    table: "programme_video_highlights",
+    fields: ["programme_id", "title", "video_url", "display_order", "published"],
+    required: ["programme_id", "title", "video_url"],
   },
   articles: {
     label: "Articles",

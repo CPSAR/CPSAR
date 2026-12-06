@@ -15,24 +15,18 @@ function normalizeRecord(collection: keyof typeof cmsCollections, input: Record<
   for (const field of config.fields) {
     if (!(field in input)) continue;
     const value = input[field];
-    if (field === "video_highlights" && collection === "programmes") {
-      if (!Array.isArray(value) || value.length > 12) {
-        return { error: "Add up to 12 video highlights to a programme." };
+    if (field === "programme_id" && collection === "programme_videos") {
+      if (typeof value !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value)) {
+        return { error: "Choose a valid programme for this video." };
       }
-      const videos: { title: string; url: string }[] = [];
-      for (const entry of value) {
-        if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
-          return { error: "Each video needs a title and a YouTube or Vimeo link." };
-        }
-        const video = entry as Record<string, unknown>;
-        const title = typeof video.title === "string" ? video.title.trim() : "";
-        const url = typeof video.url === "string" ? video.url.trim() : "";
-        if (!title || title.length > 120 || url.length > 2048 || !getProgrammeVideoEmbedUrl(url)) {
-          return { error: "Each video needs a title (up to 120 characters) and a valid HTTPS YouTube or Vimeo link." };
-        }
-        videos.push({ title, url });
+      output[field] = value;
+      continue;
+    }
+    if (field === "video_url" && collection === "programme_videos") {
+      if (typeof value !== "string" || value.trim().length > 2048 || !getProgrammeVideoEmbedUrl(value)) {
+        return { error: "Enter a valid HTTPS link from YouTube or Vimeo." };
       }
-      output[field] = videos;
+      output[field] = value.trim();
       continue;
     }
     if (field === "gallery_images" && (collection === "programmes" || collection === "events")) {
@@ -65,7 +59,7 @@ function normalizeRecord(collection: keyof typeof cmsCollections, input: Record<
     }
     if (typeof value !== "string") return { error: `${field} must be text.` };
     const text = value.trim();
-    const maxLength = field === "body" && collection === "programmes" ? 22_000 : field === "body" || field === "bio" || field === "summary" || field === "quote" ? 20_000 : field === "authors" || field === "journal" ? 2_000 : 500;
+    const maxLength = field === "body" && collection === "programmes" ? 22_000 : field === "title" && collection === "programme_videos" ? 120 : field === "body" || field === "bio" || field === "summary" || field === "quote" ? 20_000 : field === "authors" || field === "journal" ? 2_000 : 500;
     if (text.length > maxLength) return { error: `${field} is too long.` };
     if (["starts_at", "ends_at", "published_at", "publication_date"].includes(field) && text && Number.isNaN(Date.parse(text))) {
       return { error: `${field} must be a valid date and time.` };
@@ -105,6 +99,7 @@ function normalizeRecord(collection: keyof typeof cmsCollections, input: Record<
 function revalidateCollection(collection: keyof typeof cmsCollections) {
   const paths: Partial<Record<keyof typeof cmsCollections, string[]>> = {
     programmes: ["/programs", "/programs/[slug]", "/"],
+    programme_videos: ["/programs"],
     events: ["/events", "/events/[slug]", "/"],
     articles: ["/news", "/"],
     resources: ["/resources", "/"],
@@ -130,9 +125,14 @@ export async function GET(request: Request) {
   if (!isCmsCollection(collection)) return NextResponse.json({ error: "Unknown content type." }, { status: 400 });
 
   const config = cmsCollections[collection];
-  const orderColumn = collection === "team" || collection === "partners" ? "display_order" : "created_at";
+  const orderColumn = collection === "team" || collection === "partners" || collection === "programme_videos" ? "display_order" : "created_at";
   const { data, error } = await auth.session.client.from(config.table).select("*").order(orderColumn, { ascending: orderColumn === "display_order" }).limit(200);
   if (error) return NextResponse.json({ error: "Could not load content. Check that the CMS migration has been applied." }, { status: 503 });
+  if (collection === "programme_videos") {
+    const { data: programmes, error: programmeError } = await auth.session.client.from("programmes").select("id,title").order("title", { ascending: true }).limit(200);
+    if (programmeError) return NextResponse.json({ error: "Could not load the programme list." }, { status: 503 });
+    return NextResponse.json({ items: data ?? [], programmes: programmes ?? [] });
+  }
   return NextResponse.json({ items: data ?? [] });
 }
 

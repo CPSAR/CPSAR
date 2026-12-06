@@ -36,14 +36,3 @@ export function getProgrammeVideoEmbedUrl(value: string): string | null {
   return null;
 }
 
-export function getProgrammeVideoHighlights(value: unknown): ProgrammeVideoHighlight[] {
-  if (!Array.isArray(value)) return [];
-  return value.flatMap((entry) => {
-    if (!entry || typeof entry !== "object" || Array.isArray(entry)) return [];
-    const record = entry as Record<string, unknown>;
-    if (typeof record.title !== "string" || typeof record.url !== "string") return [];
-    const title = record.title.trim();
-    const embedUrl = getProgrammeVideoEmbedUrl(record.url);
-    return title && embedUrl ? [{ title, url: embedUrl }] : [];
-  });
-}

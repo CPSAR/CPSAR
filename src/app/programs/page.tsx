@@ -5,7 +5,7 @@ import { PublicPageHeader } from "@/app/components/PublicPageHeader";
 import { getPublishedContent, type PublicContentRecord } from "@/lib/public-content";
 import { getContentGalleryImages } from "@/lib/programme-images";
 import { getProgrammeFacts } from "@/lib/programme-metadata";
-import { getProgrammeVideoHighlights } from "@/lib/programme-videos";
+import { getProgrammeVideoEmbedUrl } from "@/lib/programme-videos";
 
 export const metadata: Metadata = { title: "Programmes" };
 
@@ -14,7 +14,10 @@ function text(item: PublicContentRecord, field: string) {
 }
 
 export default async function Page() {
-  const programs = await getPublishedContent("programmes", 100);
+  const [programs, videos] = await Promise.all([
+    getPublishedContent("programmes", 100),
+    getPublishedContent("programme_video_highlights", 200),
+  ]);
   const programmeCards = programs.map((program) => {
     const facts = getProgrammeFacts(text(program, "body"));
     return {
@@ -32,7 +35,14 @@ export default async function Page() {
   const videoGroups = programs.map((program) => ({
     programmeTitle: text(program, "title"),
     programmeSlug: text(program, "slug"),
-    videos: getProgrammeVideoHighlights(program.video_highlights),
+    videos: videos
+      .filter((video) => video.programme_id === program.id)
+      .sort((a, b) => Number(a.display_order ?? 0) - Number(b.display_order ?? 0))
+      .flatMap((video) => {
+        const title = text(video, "title");
+        const url = getProgrammeVideoEmbedUrl(text(video, "video_url"));
+        return title && url ? [{ title, url }] : [];
+      }),
   })).filter((group) => group.videos.length > 0);
 
   return (

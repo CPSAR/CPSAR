@@ -3,7 +3,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 export type PublicContentRecord = Record<string, unknown> & { id: string };
 
 const publicTables = new Set([
-  "programmes", "events", "news_articles", "resources", "leadership_members", "partners", "testimonials", "alumni_members", "gallery_items",
+  "programmes", "programme_video_highlights", "events", "news_articles", "resources", "leadership_members", "partners", "testimonials", "alumni_members", "gallery_items",
 ]);
 
 export async function getPublishedContent(table: string, limit = 50): Promise<PublicContentRecord[]> {
