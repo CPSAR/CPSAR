@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import { Globe, Phone, Instagram, Twitter, Facebook, Linkedin, Send, ChevronDown, CheckCircle2, ArrowRight } from "lucide-react";
+import { Globe, Phone, Instagram, Twitter, Facebook, Linkedin, Send, ChevronDown, CheckCircle2, ArrowRight, MapPin } from "lucide-react";
 
 const contactDetails = [
   { icon: Globe, label: "Website", value: "www.cpsarwanda.org", href: "https://www.cpsarwanda.org" },
@@ -328,6 +328,29 @@ export function Contact() {
                   or reach out through our official social channels.
                 </p>
               </div>
+
+              <section aria-labelledby="contact-map-title" className="mt-5 overflow-hidden rounded-3xl border border-[#d7e8f0] bg-white shadow-sm shadow-[#14365F]/5">
+                <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+                  <div className="flex items-start gap-3">
+                    <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#eaf4f9] text-[#14365F]"><MapPin className="size-5" /></span>
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#2877a7]">CPSAR office</p>
+                      <h3 id="contact-map-title" className="mt-1 text-lg font-bold text-[#14365F]">University of Rwanda, Huye Campus</h3>
+                      <p className="mt-1 text-xs leading-5 text-slate-600">RN1, Butare, Rwanda</p>
+                    </div>
+                  </div>
+                  <a href="https://www.google.com/maps/dir/?api=1&destination=University%20of%20Rwanda%20Huye%20Campus%2C%20RN1%2C%20Butare%2C%20Rwanda" target="_blank" rel="noreferrer" className="inline-flex min-h-10 shrink-0 items-center gap-2 self-start text-sm font-bold text-[#24578E] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14365F] sm:self-center">
+                    Get directions <ArrowRight aria-hidden="true" className="size-4" />
+                  </a>
+                </div>
+                <iframe
+                  title="Google Map showing the CPSAR office at the University of Rwanda Huye Campus"
+                  src="https://www.google.com/maps?q=University%20of%20Rwanda%20Huye%20Campus%2C%20RN1%2C%20Butare%2C%20Rwanda&output=embed"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="block aspect-[16/9] w-full border-t border-[#d7e8f0] bg-[#eaf4f9] sm:aspect-[2/1]"
+                />
+              </section>
             </motion.div>
           </div>
         </div>

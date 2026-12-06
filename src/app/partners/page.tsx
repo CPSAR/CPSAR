@@ -39,6 +39,33 @@ export default async function Page() {
         </ol> : <div className="grid gap-4 border-y border-[#bfd5e3] py-10 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:py-12"><div><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#2877a7]">Directory</p><h2 className="mt-2 text-2xl font-bold">No partners have been published here yet.</h2><p className="mt-2 max-w-2xl leading-7 text-slate-600">Partner details will appear after CPSAR publishes them.</p></div></div>}
       </section>
 
+      <section aria-labelledby="partner-benefits-title" className="bg-[#14365F] text-white">
+        <div className="mx-auto grid max-w-[1280px] gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 lg:py-20">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#5BC0DE]">For prospective collaborators</p>
+            <h2 id="partner-benefits-title" className="mt-4 max-w-xl text-3xl font-bold leading-tight tracking-[-0.035em] sm:text-4xl">What a partnership can make possible.</h2>
+            <p className="mt-5 max-w-lg leading-7 text-blue-100">CPSAR welcomes collaboration that strengthens student development, psychological research, and community mental health engagement.</p>
+            <Link href="/contact" className="mt-7 inline-flex min-h-11 items-center gap-2 border-b border-[#5BC0DE] pb-1 text-sm font-bold text-[#5BC0DE] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+              Discuss a partnership <ArrowUpRight aria-hidden="true" className="size-4" />
+            </Link>
+          </div>
+          <ol className="divide-y divide-white/15 border-y border-white/15">
+            <li className="grid gap-3 py-5 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:gap-5 sm:py-6">
+              <span className="text-sm font-semibold tracking-[0.14em] text-[#5BC0DE]">01</span>
+              <div><h3 className="text-lg font-bold text-white">Develop future practitioners</h3><p className="mt-2 leading-7 text-blue-100">Create opportunities for learning, knowledge exchange, and professional development with clinical psychology students.</p></div>
+            </li>
+            <li className="grid gap-3 py-5 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:gap-5 sm:py-6">
+              <span className="text-sm font-semibold tracking-[0.14em] text-[#5BC0DE]">02</span>
+              <div><h3 className="text-lg font-bold text-white">Strengthen research and evidence</h3><p className="mt-2 leading-7 text-blue-100">Explore shared research questions and ways to exchange knowledge in psychology and mental health.</p></div>
+            </li>
+            <li className="grid gap-3 py-5 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:gap-5 sm:py-6">
+              <span className="text-sm font-semibold tracking-[0.14em] text-[#5BC0DE]">03</span>
+              <div><h3 className="text-lg font-bold text-white">Extend community engagement</h3><p className="mt-2 leading-7 text-blue-100">Work together on mental health awareness and community-focused activities.</p></div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
       <footer className="border-t border-[#bfd5e3] bg-[#e5f0f6]">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-4 px-5 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p className="max-w-2xl leading-7 text-[#355a7e]">For questions about CPSAR partnerships, contact the association directly.</p>

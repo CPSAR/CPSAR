@@ -4,6 +4,7 @@ import { getAdminSession, isSameOrigin, isSafeReadOrigin } from "@/lib/admin-aut
 import { cmsCollections, isCmsCollection } from "@/lib/admin-cms";
 import { readJsonObject } from "@/lib/read-json-object";
 import { safePublicUrl } from "@/lib/safe-public-url";
+import { getProgrammeVideoEmbedUrl } from "@/lib/programme-videos";
 
 export const runtime = "nodejs";
 
@@ -14,6 +15,26 @@ function normalizeRecord(collection: keyof typeof cmsCollections, input: Record<
   for (const field of config.fields) {
     if (!(field in input)) continue;
     const value = input[field];
+    if (field === "video_highlights" && collection === "programmes") {
+      if (!Array.isArray(value) || value.length > 12) {
+        return { error: "Add up to 12 video highlights to a programme." };
+      }
+      const videos: { title: string; url: string }[] = [];
+      for (const entry of value) {
+        if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+          return { error: "Each video needs a title and a YouTube or Vimeo link." };
+        }
+        const video = entry as Record<string, unknown>;
+        const title = typeof video.title === "string" ? video.title.trim() : "";
+        const url = typeof video.url === "string" ? video.url.trim() : "";
+        if (!title || title.length > 120 || url.length > 2048 || !getProgrammeVideoEmbedUrl(url)) {
+          return { error: "Each video needs a title (up to 120 characters) and a valid HTTPS YouTube or Vimeo link." };
+        }
+        videos.push({ title, url });
+      }
+      output[field] = videos;
+      continue;
+    }
     if (field === "gallery_images" && (collection === "programmes" || collection === "events")) {
       if (!Array.isArray(value) || value.length > 24 || value.some((image) => typeof image !== "string" || image.length > 2048 || !safePublicUrl(image))) {
         return { error: "The photo gallery must contain up to 24 valid HTTPS image URLs or local paths." };

@@ -63,10 +63,16 @@ export default function AboutPage() {
               A shared home for psychology students.
             </h2>
             <div className="mt-6 max-w-2xl space-y-4 text-base leading-7 text-blue-100 sm:text-lg sm:leading-8">
-              <p className="text-white/95">CPSAR is a student-led association connecting clinical psychology students in Rwanda.</p>
-              <p>Its work brings together professional development, research, advocacy, and community mental health activity.</p>
+              <p className="text-white/95">CPSAR is a student-led association connecting clinical psychology students across Rwanda.</p>
+              <p>Today, that community supports professional development, research, mental health advocacy, and community engagement.</p>
             </div>
-            <div className="mt-7 flex items-center gap-3 border-l-2 border-[var(--cpsar-cyan)] bg-gradient-to-r from-[var(--cpsar-cyan)]/10 to-transparent py-2 pl-4 text-sm font-semibold leading-6 text-white sm:text-base rounded-r-lg">Learning together. Serving communities. Advancing mental health.</div>
+            <div className="mt-8 inline-flex items-center gap-4 rounded-2xl border border-white/15 bg-white/[0.06] px-5 py-4 shadow-lg shadow-black/10">
+              <span aria-hidden="true" className="h-10 w-1 rounded-full bg-[var(--cpsar-cyan)]" />
+              <span>
+                <span className="block text-[0.68rem] font-bold uppercase tracking-[0.16em] text-blue-200">Our beginning</span>
+                <strong className="mt-1 block text-lg font-bold text-white sm:text-xl">August 2002</strong>
+              </span>
+            </div>
           </motion.div>
           <motion.figure 
             initial={{ opacity: 0, x: 30 }}
@@ -87,7 +93,7 @@ export default function AboutPage() {
                   <Image key={src} src={src} alt={alt} aria-hidden="true" fill priority={index === 0} sizes="(max-width: 1024px) 100vw, 48vw" className="about-story-slide object-cover" />
                 ))}
                 <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[var(--cpsar-navy)]/90 via-transparent to-[var(--cpsar-navy)]/10" />
-                <div className="absolute bottom-4 left-4 rounded-full border border-white/20 bg-[var(--cpsar-navy-light)]/85 px-4 py-2 text-xs font-semibold tracking-wide text-white backdrop-blur sm:bottom-6 sm:left-6 sm:text-sm">CPSAR in action</div>
+                <div className="absolute bottom-4 left-4 rounded-full border border-white/20 bg-[var(--cpsar-navy-light)]/85 px-4 py-2 text-xs font-semibold tracking-wide text-white backdrop-blur sm:bottom-6 sm:left-6 sm:text-sm">Students learning and connecting</div>
                 <div aria-hidden="true" className="absolute bottom-6 right-5 flex gap-1.5 sm:bottom-8 sm:right-7">
                   {[0, 1, 2, 3].map((slide) => <span key={slide} className="size-1.5 rounded-full bg-white/80" />)}
                 </div>

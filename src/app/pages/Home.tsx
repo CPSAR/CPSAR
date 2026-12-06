@@ -95,7 +95,7 @@ export function Home() {
               transition={{ duration: 0.8 }}
             >
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-5 leading-[1.08] tracking-tight">
-                Advancing Mental Health in{" "}
+                Advancing Clinical Psychology and Mental Health in{" "}
                 <span className="text-[#71C0DF]">
                   Rwanda
                 </span>

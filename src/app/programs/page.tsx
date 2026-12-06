@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { ProgrammesExplorer } from "@/app/components/ProgrammesExplorer";
+import { ProgrammeVideoHighlights } from "@/app/components/ProgrammeVideoHighlights";
 import { PublicPageHeader } from "@/app/components/PublicPageHeader";
 import { getPublishedContent, type PublicContentRecord } from "@/lib/public-content";
 import { getContentGalleryImages } from "@/lib/programme-images";
 import { getProgrammeFacts } from "@/lib/programme-metadata";
+import { getProgrammeVideoHighlights } from "@/lib/programme-videos";
 
 export const metadata: Metadata = { title: "Programmes" };
 
@@ -13,6 +15,25 @@ function text(item: PublicContentRecord, field: string) {
 
 export default async function Page() {
   const programs = await getPublishedContent("programmes", 100);
+  const programmeCards = programs.map((program) => {
+    const facts = getProgrammeFacts(text(program, "body"));
+    return {
+      id: program.id,
+      title: text(program, "title"),
+      slug: text(program, "slug"),
+      summary: text(program, "summary"),
+      audience: facts.audience,
+      cadence: facts.cadence,
+      scale: facts.scale,
+      searchText: [facts.body, facts.audience, facts.cadence, facts.scale].join(" "),
+      images: getContentGalleryImages(program),
+    };
+  });
+  const videoGroups = programs.map((program) => ({
+    programmeTitle: text(program, "title"),
+    programmeSlug: text(program, "slug"),
+    videos: getProgrammeVideoHighlights(program.video_highlights),
+  })).filter((group) => group.videos.length > 0);
 
   return (
     <main className="bg-[var(--cpsar-navy)] text-white">
@@ -32,20 +53,10 @@ export default async function Page() {
       <section aria-label="CPSAR programmes" className="bg-gradient-to-b from-[#f0f9ff] to-[#e0f2fe] text-[var(--cpsar-navy)]">
         <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-22 lg:px-10 lg:py-28">
         {programs.length ? (
-          <ProgrammesExplorer programmes={programs.map((program) => {
-            const facts = getProgrammeFacts(text(program, "body"));
-            return {
-              id: program.id,
-              title: text(program, "title"),
-              slug: text(program, "slug"),
-              summary: text(program, "summary"),
-              audience: facts.audience,
-              cadence: facts.cadence,
-              scale: facts.scale,
-              searchText: [facts.body, facts.audience, facts.cadence, facts.scale].join(" "),
-              images: getContentGalleryImages(program),
-            };
-          })} />
+          <>
+            <ProgrammesExplorer programmes={programmeCards} />
+            <ProgrammeVideoHighlights groups={videoGroups} />
+          </>
         ) : (
           <p className="max-w-2xl rounded-r-xl border-l-4 border-[#5BC0DE] bg-white px-6 py-5 leading-7 text-slate-600 shadow-sm">Programme information will appear here once published.</p>
         )}

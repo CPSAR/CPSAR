@@ -26,37 +26,36 @@ const photoStrip = [
 
 export function HeroSection() {
   return (
-    <section className="relative isolate flex min-h-[720px] flex-col overflow-hidden bg-[var(--cpsar-navy)] text-white sm:min-h-[780px] lg:min-h-[min(900px,calc(100svh-68px))]">
+    <section className="relative isolate flex min-h-[760px] flex-col overflow-hidden bg-[var(--cpsar-navy)] text-white sm:min-h-[800px] lg:min-h-[min(940px,calc(100svh-68px))]">
       <HeroBackgroundSlideshow />
 
       {/* A deep blue veil protects text contrast while preserving the photo. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(90deg,rgba(15,45,74,0.40)_0%,rgba(15,45,74,0.78)_45%,rgba(15,45,74,0.95)_100%)] max-lg:bg-[linear-gradient(180deg,rgba(15,45,74,0.45)_0%,rgba(15,45,74,0.70)_38%,rgba(15,45,74,0.96)_100%)]"
+        className="absolute inset-0 bg-[linear-gradient(90deg,rgba(15,45,74,0.88)_0%,rgba(15,45,74,0.76)_48%,rgba(15,45,74,0.50)_100%)] max-lg:bg-[linear-gradient(180deg,rgba(15,45,74,0.60)_0%,rgba(15,45,74,0.78)_48%,rgba(15,45,74,0.94)_100%)]"
       />
       <div aria-hidden="true" className="absolute -right-56 top-1/2 size-[38rem] -translate-y-1/2 rounded-full border border-[var(--cpsar-cyan)]/15" />
       <div aria-hidden="true" className="absolute -right-36 top-1/2 size-[28rem] -translate-y-1/2 rounded-full border border-[var(--cpsar-cyan)]/15" />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 items-center justify-center px-5 pb-14 pt-32 sm:px-8 sm:pt-36 lg:px-12 lg:pb-20 lg:pt-40 xl:px-20">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 items-center px-5 pb-12 pt-32 sm:px-8 sm:pt-36 lg:px-12 lg:pb-16 lg:pt-40 xl:px-20">
         <div className="mx-auto w-full max-w-4xl text-center">
-          <p className="mb-8 inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-full bg-white/10 px-5 py-2.5 text-[clamp(0.75rem,2.2vw,0.875rem)] font-bold uppercase leading-none tracking-[0.18em] text-[var(--cpsar-cyan)] backdrop-blur-sm sm:gap-4 sm:text-[0.875rem]">
-            <span aria-hidden="true" className="h-px w-4 shrink-0 bg-[var(--cpsar-cyan)] sm:w-10" />
-            CLINICAL PSYCHOLOGY STUDENTS ASSOCIATION
-            <span aria-hidden="true" className="h-px w-4 shrink-0 bg-[var(--cpsar-cyan)] sm:w-10" />
+          <p className="mx-auto mb-7 inline-flex items-center justify-center gap-3 rounded-full border border-white/20 bg-[#102d50]/45 px-4 py-2.5 text-[clamp(0.68rem,2vw,0.8rem)] font-bold uppercase leading-none tracking-[0.16em] text-[var(--cpsar-cyan)] backdrop-blur-sm sm:gap-4 sm:px-5">
+            <span aria-hidden="true" className="h-px w-7 shrink-0 bg-[var(--cpsar-cyan)] sm:w-10" />
+            Clinical Psychology Students Association of Rwanda
           </p>
 
           <h1
-            className="mx-auto max-w-[22ch] text-[clamp(2.75rem,5.5vw,4.5rem)] font-bold leading-[1.08] tracking-[-0.05em] text-white [text-wrap:balance] [text-shadow:0_4px_32px_rgba(15,45,74,0.45)]"
+            className="mx-auto max-w-[21ch] text-[clamp(2.8rem,6.2vw,5.5rem)] font-bold leading-[1.02] tracking-[-0.055em] text-white [text-wrap:balance] [text-shadow:0_4px_32px_rgba(15,45,74,0.45)]"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Advancing clinical psychology and mental health <span className="bg-gradient-to-r from-[var(--cpsar-cyan)] to-[var(--cpsar-light-blue)] bg-clip-text text-transparent">in Rwanda.</span>
+            Advancing clinical psychology and mental health in <span className="bg-gradient-to-r from-[var(--cpsar-cyan)] to-[var(--cpsar-light-blue)] bg-clip-text text-transparent">Rwanda.</span>
           </h1>
 
-          <p className="mx-auto mt-8 max-w-[52ch] text-lg leading-[1.6] text-white/90 sm:text-xl">
-            CPSAR is a national professional development and advocacy association bringing together clinical psychology students and emerging professionals to advance psychological education, research, collaboration and community mental health initiatives.
+          <p className="mx-auto mt-7 max-w-[54ch] text-base leading-[1.7] text-white/90 sm:text-lg">
+            CPSAR is a national professional development and advocacy association bringing together clinical psychology students and emerging professionals to advance psychological education, research, collaboration, and community mental health initiatives.
           </p>
 
-          <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               href="/membership"
               className="group inline-flex min-h-14 w-full items-center justify-center gap-4 rounded-full bg-gradient-to-r from-[var(--cpsar-cyan)] to-[var(--cpsar-light-blue)] px-8 text-sm font-bold text-[var(--cpsar-navy)] shadow-[0_14px_36px_rgba(15,45,74,0.35)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(15,45,74,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transform-none motion-reduce:transition-none sm:w-auto"
@@ -72,13 +71,13 @@ export function HeroSection() {
             </Link>
           </div>
 
-          <a
-            href="#home-paths-title"
-            className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-white/85 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none"
-          >
-            <ArrowDown aria-hidden="true" className="size-4" />
-            Explore CPSAR
-          </a>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-white/20 pt-5 text-sm text-white/85">
+            <p className="inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 backdrop-blur-sm"><span aria-hidden="true" className="size-2 rounded-full bg-[var(--cpsar-cyan)] shadow-[0_0_12px_rgba(91,192,222,0.8)]" /><span className="text-xs font-bold uppercase tracking-[0.14em] text-white/75">Established</span><strong className="font-semibold text-white">August 2002</strong></p>
+            <span aria-hidden="true" className="hidden h-5 w-px bg-white/25 sm:block" />
+            <a href="#home-paths-title" className="inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-4 transition-colors hover:text-[var(--cpsar-cyan)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none">
+              <ArrowDown aria-hidden="true" className="size-4" />Explore CPSAR
+            </a>
+          </div>
         </div>
       </div>
 

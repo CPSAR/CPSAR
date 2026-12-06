@@ -56,10 +56,10 @@ function parseBody(body: string): Block[] {
 export function ProgrammeOverview({ body }: { body: string }) {
   const blocks = parseBody(body);
   return (
-    <div className="mt-5 max-w-3xl space-y-5 text-base leading-8 text-slate-700 sm:text-lg sm:leading-9">
+    <div className="mt-5 max-w-3xl space-y-6 text-base leading-8 text-slate-700 sm:text-[1.0625rem] sm:leading-[1.85]">
       {blocks.map((block, index) => {
-        if (block.type === "h2") return <h3 key={index} className="border-l-4 border-[#5BC0DE] pl-4 pt-2 text-2xl font-bold leading-tight tracking-[-0.03em] text-[#14365F] sm:text-3xl">{block.text}</h3>;
-        if (block.type === "h3") return <h4 key={index} className="pt-1 text-xl font-bold leading-snug text-[#173a60]">{block.text}</h4>;
+        if (block.type === "h2") return <h3 key={index} className="border-l-4 border-[#5BC0DE] py-1 pl-4 text-2xl font-bold leading-tight tracking-[-0.03em] text-[#14365F] sm:text-3xl">{block.text}</h3>;
+        if (block.type === "h3") return <h4 key={index} className="pt-1 text-xl font-bold leading-snug tracking-[-0.02em] text-[#173a60]">{block.text}</h4>;
         if (block.type === "list") return <ul key={index} className="space-y-3 pl-1">{block.items.map((item, itemIndex) => <li key={`${index}-${itemIndex}`} className="flex gap-3"><span aria-hidden="true" className="mt-[0.85em] size-2 shrink-0 rounded-full bg-[#2d8dbb]" /><span>{item}</span></li>)}</ul>;
         if (block.type === "audience") return <aside key={index} className="border-l-2 border-[#5BC0DE] bg-[#f4f8fb] px-5 py-4"><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24578E]">Designed for</p><p className="mt-2 text-base leading-7 text-[#173a60]">{block.text}</p></aside>;
         return <p key={index} className="whitespace-pre-wrap">{block.text}</p>;
