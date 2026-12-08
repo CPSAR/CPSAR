@@ -113,12 +113,11 @@ function isCurrentLink(pathname: string, link: NavLink) {
 export function Navigation() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const isHomePage = pathname === "/";
-  const homeAtTop = pathname === "/" && !isScrolled;
+  const homeAtTop = isHomePage;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -128,8 +127,6 @@ export function Navigation() {
     let previousY = window.scrollY;
     const updateScrollState = () => {
       const currentY = window.scrollY;
-      setIsScrolled(currentY > 24);
-
       if (isHomePage || isMobileOpen || currentY <= 96) {
         setIsHidden(false);
       } else if (currentY > previousY + 4) {
@@ -194,7 +191,7 @@ export function Navigation() {
       </div>
 
       <div className={isHomePage || !isHidden || isMobileOpen ? "overflow-visible" : "overflow-hidden"}>
-        <div className={`transition-[transform,background-color,box-shadow,border-color] duration-300 ease-out motion-reduce:transition-none ${!isHomePage && isHidden && !isMobileOpen ? "-translate-y-full" : "translate-y-0"} ${homeAtTop ? "border-b border-white/15 bg-[linear-gradient(180deg,rgba(15,45,74,0.78)_0%,rgba(15,45,74,0.42)_66%,rgba(15,45,74,0)_100%)] shadow-none" : "border-b border-slate-200/90 bg-white/95 shadow-[0_8px_30px_rgba(15,45,74,0.08)] backdrop-blur-lg"}`}>
+        <div className={`transition-[transform,background-color,box-shadow,border-color] duration-300 ease-out motion-reduce:transition-none ${!isHomePage && isHidden && !isMobileOpen ? "-translate-y-full" : "translate-y-0"} ${homeAtTop ? "border-b border-transparent bg-[#14365F] shadow-none" : "border-b border-slate-200/90 bg-white/95 shadow-[0_8px_30px_rgba(15,45,74,0.08)] backdrop-blur-lg"}`}>
         <nav aria-label="Main navigation" className="mx-auto max-w-[1440px] px-5 sm:px-8">
           <div className="flex h-16 items-center justify-between min-[1200px]:h-[68px]">
             <Link
@@ -208,7 +205,7 @@ export function Navigation() {
                 width={916}
                 height={210}
                 fetchPriority="high"
-                className="h-9 w-[148px] object-contain sm:h-10 sm:w-[168px] 2xl:h-11 2xl:w-[184px]"
+                className="h-9 w-[156px] object-contain sm:h-10 sm:w-[174px] 2xl:h-11 2xl:w-[190px]"
               />
             </Link>
 
@@ -345,7 +342,7 @@ export function Navigation() {
             animate={{ opacity: 1, height: "auto" }}
             exit={reduceMotion ? undefined : { opacity: 0, height: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.2 }}
-            className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-slate-200 bg-white shadow-xl min-[1200px]:hidden"
+            className={`overflow-y-auto border-b border-slate-200 bg-white shadow-xl min-[1200px]:hidden ${isHomePage ? "max-h-[calc(100dvh-4rem)]" : "max-h-[calc(100dvh-6.75rem)]"}`}
           >
             <nav aria-label="Mobile navigation" className="mx-auto max-w-2xl px-5 py-3 sm:px-8">
               <Link

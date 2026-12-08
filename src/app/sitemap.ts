@@ -10,7 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getPublishedContent("news_articles", 500),
   ]);
 
-  const staticPaths = ["", "/about", "/programs", "/events", "/news", "/resources", "/research", "/leadership", "/membership", "/partners", "/alumni", "/gallery", "/contact", "/donate", "/privacy", "/terms", "/accessibility"];
+  const staticPaths = ["", "/about", "/programs", "/events", "/news", "/resources", "/research", "/leadership", "/membership", "/partners", "/alumni", "/contact", "/donate", "/privacy", "/terms", "/accessibility"];
   const staticEntries: MetadataRoute.Sitemap = staticPaths.map((path) => ({
     url: `${siteUrl}${path}`,
     changeFrequency: path === "" ? "weekly" : "monthly",

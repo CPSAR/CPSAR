@@ -35,7 +35,7 @@ function ScrollProgress() {
 export function Layout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
-  const desktopHeaderOverlapRoutes = ["/about", "/leadership", "/membership", "/programs", "/events", "/resources", "/partners", "/gallery", "/news", "/search", "/alumni", "/contact", "/donate", "/privacy", "/terms", "/accessibility"];
+  const desktopHeaderOverlapRoutes = ["/about", "/leadership", "/membership", "/programs", "/events", "/resources", "/partners", "/news", "/search", "/alumni", "/contact", "/donate", "/privacy", "/terms", "/accessibility"];
   const needsDesktopHeaderOffset = desktopHeaderOverlapRoutes.some((route) => pathname === route || pathname.startsWith(`${route}/`));
 
   useEffect(() => {
