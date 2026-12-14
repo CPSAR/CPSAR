@@ -111,10 +111,10 @@ export function Contact() {
     <main className="text-slate-900 [--cpsar-navy:#14365F] [--cpsar-blue:#5BC0DE]">
 
       {/* Dark hero */}
-      <section className="relative isolate overflow-hidden bg-[#14365F] py-14 text-white sm:py-20 lg:py-24">
+      <section className="relative isolate overflow-hidden bg-[#14365F] cpsar-section-space text-white">
         <div aria-hidden="true" className="absolute -right-20 -top-24 -z-10 size-80 rounded-full border border-white/10 sm:size-[28rem]" />
         <div aria-hidden="true" className="absolute -right-8 -top-12 -z-10 size-56 rounded-full border border-[#5BC0DE]/25 sm:size-96" />
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.72fr)] lg:gap-14">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-[var(--cpsar-page-gutter)] lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.72fr)] lg:gap-14">
           <motion.div initial={reduceMotion ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 0.45 }} className="max-w-3xl">
             <p className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-[#5BC0DE]" style={{ fontFamily: "var(--font-display)" }}>Contact CPSAR</p>
             <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl" style={{ fontFamily: "var(--font-display)" }}>Let&apos;s start a conversation.</h1>
@@ -132,7 +132,7 @@ export function Contact() {
 
         {/* Contact details strip */}
         <div className="bg-[#edf6fa] py-8 sm:py-10">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="mx-auto max-w-7xl px-[var(--cpsar-page-gutter)]">
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {contactDetails.map((c, i) => (
                 <motion.a
@@ -166,7 +166,7 @@ export function Contact() {
         </div>
 
         {/* Form + Map */}
-        <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
+        <div className="cpsar-page-header-space mx-auto max-w-7xl px-[var(--cpsar-page-gutter)]">
           <div className="grid items-stretch gap-6 lg:grid-cols-[1.08fr_.92fr] lg:gap-8">
 
             {/* Left: Form */}
@@ -356,8 +356,8 @@ export function Contact() {
         </div>
 
         {/* FAQ */}
-        <section className="border-t border-[#d7e8f0] bg-white py-16 sm:py-20">
-          <div className="max-w-3xl mx-auto px-5 sm:px-8">
+        <section className="border-t border-[#d7e8f0] bg-white cpsar-section-space">
+          <div className="max-w-3xl mx-auto px-[var(--cpsar-page-gutter)]">
             <motion.div initial={reduceMotion ? false : { opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: reduceMotion ? 0 : 0.35 }} className="mb-8 sm:mb-10">
               <p className="mb-4 text-xs font-bold uppercase tracking-[0.15em] text-[#24578E]"
                 style={{ fontFamily: "var(--font-display)" }}>FAQ</p>
@@ -416,8 +416,8 @@ export function Contact() {
         </section>
 
         {/* Bottom CTA */}
-        <section className="bg-[#14365F] py-12 text-white sm:py-16">
-          <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 sm:px-8 md:flex-row md:items-center md:justify-between">
+        <section className="cpsar-page-header-space bg-[#14365F] text-white">
+          <div className="mx-auto flex max-w-7xl flex-col gap-6 px-[var(--cpsar-page-gutter)] md:flex-row md:items-center md:justify-between">
             <div>
               <p className="mb-1 text-lg font-bold"
                 style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.01em" }}>

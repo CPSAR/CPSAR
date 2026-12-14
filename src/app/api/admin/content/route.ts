@@ -4,6 +4,7 @@ import { getAdminSession, isSameOrigin, isSafeReadOrigin } from "@/lib/admin-aut
 import { cmsCollections, isCmsCollection } from "@/lib/admin-cms";
 import { readJsonObject } from "@/lib/read-json-object";
 import { safePublicUrl } from "@/lib/safe-public-url";
+import { getProgrammeVideoPosterPath } from "@/lib/programme-videos";
 
 export const runtime = "nodejs";
 
@@ -77,6 +78,17 @@ function normalizeRecord(collection: keyof typeof cmsCollections, input: Record<
 
   for (const field of config.required) {
     if (typeof output[field] !== "string" || !output[field]) return { error: `${field} is required.` };
+  }
+
+  if (collection === "programme_videos") {
+    if (typeof output.storage_path === "string" && !/^programme-videos\/[a-f\d-]{36}-[a-zA-Z0-9._-]{1,100}$/i.test(output.storage_path)) {
+      return { error: "Choose a valid uploaded video file." };
+    }
+    if (typeof output.poster_path === "string" && output.poster_path && (!/^programme-video-posters\/[a-f\d-]{36}\.webp$/i.test(output.poster_path) || output.poster_path !== getProgrammeVideoPosterPath(String(output.storage_path ?? "")))) {
+      return { error: "Choose a valid video preview frame." };
+    }
+    if (output.poster_path && !output.storage_path) return { error: "A video preview frame must belong to an uploaded video." };
+    if (output.poster_path === "") output.poster_path = null;
   }
 
   if (collection === "programmes") {
@@ -168,7 +180,7 @@ export async function PATCH(request: Request) {
   const normalized = normalizeRecord(collection, parsed.value.data as Record<string, unknown>);
   if ("error" in normalized) return NextResponse.json({ error: normalized.error }, { status: 400 });
   const previousVideo = collection === "programme_videos"
-    ? await auth.session.client.from("programme_video_highlights").select("storage_path").eq("id", id).maybeSingle()
+    ? await auth.session.client.from("programme_video_highlights").select("storage_path,poster_path").eq("id", id).maybeSingle()
     : null;
   const { data, error } = await auth.session.client.from(cmsCollections[collection].table).update(normalized.data).eq("id", id).select("*").single();
   if (error) {
@@ -176,9 +188,15 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ error: error.code === "23505" ? "That slug is already in use." : `Could not update this item${error.code ? ` (${error.code})` : ""}. Check that the latest CMS database migration has been applied.` }, { status: 400 });
   }
   const newVideoPath = collection === "programme_videos" && typeof normalized.data.storage_path === "string" ? normalized.data.storage_path : null;
+  const newPosterPath = collection === "programme_videos" && typeof normalized.data.poster_path === "string" ? normalized.data.poster_path : null;
   const oldVideoPath = previousVideo?.data?.storage_path;
-  if (typeof oldVideoPath === "string" && newVideoPath && oldVideoPath !== newVideoPath) {
-    const { error: cleanupError } = await auth.session.client.storage.from("cpsar-programme-videos").remove([oldVideoPath]);
+  const oldPosterPath = previousVideo?.data?.poster_path;
+  const replacedAssets = [
+    ...(typeof oldVideoPath === "string" && oldVideoPath !== newVideoPath ? [oldVideoPath] : []),
+    ...(typeof oldPosterPath === "string" && oldPosterPath !== newPosterPath ? [oldPosterPath] : []),
+  ];
+  if (replacedAssets.length) {
+    const { error: cleanupError } = await auth.session.client.storage.from("cpsar-programme-videos").remove(replacedAssets);
     if (cleanupError) console.error("Replaced programme video storage cleanup failed", { code: cleanupError.name });
   }
   revalidateCollection(collection);
@@ -194,11 +212,12 @@ export async function DELETE(request: Request) {
   const id = typeof parsed.value.id === "string" ? parsed.value.id : "";
   if (!isCmsCollection(collection) || !id) return NextResponse.json({ error: "Choose a valid item to delete." }, { status: 400 });
   if (collection === "programme_videos") {
-    const { data: video } = await auth.session.client.from("programme_video_highlights").select("storage_path").eq("id", id).maybeSingle();
+    const { data: video } = await auth.session.client.from("programme_video_highlights").select("storage_path,poster_path").eq("id", id).maybeSingle();
     const { error: deleteError } = await auth.session.client.from(cmsCollections[collection].table).delete().eq("id", id);
     if (deleteError) return NextResponse.json({ error: "Could not delete this video highlight." }, { status: 400 });
-    if (typeof video?.storage_path === "string") {
-      const { error: storageError } = await auth.session.client.storage.from("cpsar-programme-videos").remove([video.storage_path]);
+    const assets = [video?.storage_path, video?.poster_path].filter((path): path is string => typeof path === "string");
+    if (assets.length) {
+      const { error: storageError } = await auth.session.client.storage.from("cpsar-programme-videos").remove(assets);
       if (storageError) console.error("Programme video storage cleanup failed", { code: storageError.name });
     }
     revalidateCollection(collection);

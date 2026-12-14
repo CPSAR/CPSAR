@@ -29,7 +29,7 @@ export default async function Page() {
   return (
     <main className="bg-[#f3f8fb] text-[#14365F]">
       <header className="border-b border-[#c7dce9] bg-white text-[#14365F]">
-        <div className="mx-auto grid max-w-[1440px] gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:px-10 lg:py-20">
+        <div className="cpsar-page-header-space mx-auto grid max-w-[1440px] gap-8 px-[var(--cpsar-page-gutter)] lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div>
             <p className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-[#24578E]"><Newspaper aria-hidden="true" className="size-4" />CPSAR · News desk</p>
             <h1 className="mt-5 max-w-4xl text-[clamp(2.7rem,5.2vw,5.1rem)] font-bold leading-[0.98] tracking-[-0.05em] [text-wrap:balance]">News and updates.</h1>
@@ -39,7 +39,7 @@ export default async function Page() {
         </div>
       </header>
 
-      {lead ? <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16">
+      {lead ? <div className="mx-auto max-w-[1440px] px-[var(--cpsar-page-gutter)] py-10 sm:py-14 lg:py-16">
         <article className="grid overflow-hidden border border-[#c7dce9] bg-white lg:grid-cols-[minmax(0,1.22fr)_minmax(20rem,0.78fr)]">
           <Link href={`/news/${text(lead, "slug")}`} aria-label={`Read ${text(lead, "title")}`} className="group relative block aspect-[16/10] overflow-hidden bg-[#dcebf3] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-[-4px] focus-visible:outline-[#5BC0DE] lg:aspect-auto lg:min-h-[31rem]">
             {text(lead, "image_url") ? <Image src={text(lead, "image_url")} alt={text(lead, "title")} fill sizes="(max-width: 1024px) 100vw, 60vw" unoptimized priority className="object-cover transition-transform duration-500 group-hover:scale-[1.025] motion-reduce:transform-none motion-reduce:transition-none" /> : <div aria-hidden="true" className="flex size-full items-center justify-center bg-[linear-gradient(145deg,#14365F,#07558E)] text-[#b7edfb]"><Newspaper className="size-12" /></div>}
@@ -65,7 +65,7 @@ export default async function Page() {
             })}
           </ol>
         </section>}
-      </div> : <section className="mx-auto max-w-[1440px] px-5 py-12 sm:px-8 sm:py-16 lg:px-10"><div className="border-y border-[#bfd5e3] py-10"><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#2877a7]">CPSAR newsroom</p><h2 className="mt-2 text-2xl font-bold">No news stories are published yet.</h2></div></section>}
+      </div> : <section className="cpsar-page-header-space mx-auto max-w-[1440px] px-[var(--cpsar-page-gutter)]"><div className="border-y border-[#bfd5e3] py-10"><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#2877a7]">CPSAR newsroom</p><h2 className="mt-2 text-2xl font-bold">No news stories are published yet.</h2></div></section>}
     </main>
   );
 }

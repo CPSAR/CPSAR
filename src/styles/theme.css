@@ -9,6 +9,9 @@
   --cpsar-gold: #F59E0B;
   --cpsar-emerald: #10B981;
   --cpsar-rose: #F43F5E;
+  --cpsar-page-gutter: clamp(1rem, 3.5vw, 2.5rem);
+  --cpsar-space-section: clamp(3.5rem, 6vw, 5.5rem);
+  --cpsar-space-section-compact: clamp(2.5rem, 4.5vw, 3.5rem);
   --font-size: 16px;
   --background: #ffffff;
   --foreground: #0a0a0a;

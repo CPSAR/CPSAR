@@ -23,13 +23,13 @@ export function AssociationCTA({
 }: AssociationCTAProps) {
   return (
     <section className="bg-[#173a60] text-white">
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-7 px-5 py-12 sm:px-8 sm:py-14 lg:flex-row lg:items-center lg:justify-between lg:px-10">
-        <div className="max-w-3xl">
+      <div className="mx-auto grid max-w-[1440px] gap-7 px-[var(--cpsar-page-gutter)] py-12 sm:py-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-10">
+        <div className="min-w-0 max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9be0f5]">{eyebrow}</p>
           <h2 className="mt-3 text-2xl font-bold leading-tight tracking-[-0.03em] sm:text-3xl">{title}</h2>
           <p className="mt-3 max-w-2xl leading-7 text-blue-100">{description}</p>
         </div>
-        <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+        <div className="grid min-w-0 grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           <Link href={primaryHref} className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#5BC0DE] px-5 text-sm font-bold text-[#102b4b] transition hover:bg-[#8edcf2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
             {primaryLabel}<ArrowRight aria-hidden="true" className="size-4" />
           </Link>

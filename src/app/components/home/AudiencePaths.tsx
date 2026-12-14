@@ -54,10 +54,10 @@ const pathways = [
 
 export function AudiencePaths() {
   return (
-    <section aria-labelledby="home-paths-title" className="relative overflow-hidden bg-[#f5f8fb] py-14 sm:py-18 lg:py-24">
+    <section aria-labelledby="home-paths-title" className="cpsar-section-space relative overflow-hidden bg-[#f5f8fb]">
       <div aria-hidden="true" className="absolute -right-28 -top-40 size-[28rem] rounded-full border border-[#5BC0DE]/15" />
       <div aria-hidden="true" className="absolute -right-12 -top-24 size-[22rem] rounded-full border border-[#5BC0DE]/15" />
-      <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+      <div className="relative mx-auto max-w-[1440px] px-[var(--cpsar-page-gutter)]">
         <header className="mb-9 grid gap-5 border-b border-[#14365F]/15 pb-7 sm:mb-12 sm:gap-6 sm:pb-9 min-[1100px]:grid-cols-[1fr_auto] min-[1100px]:items-end">
           <div>
             <p className="mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#2877a7]">

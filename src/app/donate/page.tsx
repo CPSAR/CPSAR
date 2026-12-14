@@ -33,7 +33,7 @@ export default function DonatePage() {
       <section className="relative isolate overflow-hidden bg-[#14365F] pt-14 text-white sm:pt-16">
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-36 size-[32rem] rounded-full border border-white/10" />
         <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-20 size-80 rounded-full border border-[#5BC0DE]/20" />
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-14 sm:px-8 sm:pb-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pb-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-[var(--cpsar-page-gutter)] pb-14 sm:pb-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pb-20">
           <DonateMotion as="div" className="relative z-10" kind="hero-copy">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#5BC0DE]">Support CPSAR</p>
             <h1 className="mt-4 max-w-2xl text-4xl font-bold leading-[1.08] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
@@ -68,8 +68,8 @@ export default function DonatePage() {
         </div>
       </section>
 
-      <section className="bg-[#edf6fa] px-5 py-16 sm:px-8 sm:py-20" aria-labelledby="support-priorities">
-        <div className="mx-auto max-w-7xl">
+      <section className="cpsar-section-space bg-[#edf6fa]" aria-labelledby="support-priorities">
+        <div className="mx-auto max-w-7xl px-[var(--cpsar-page-gutter)]">
         <div className="max-w-2xl">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#24578E]">Where support helps</p>
           <h2 id="support-priorities" className="mt-3 text-3xl font-bold tracking-tight text-[#14365F] sm:text-4xl">Invest in a stronger psychology community.</h2>
@@ -90,7 +90,7 @@ export default function DonatePage() {
       </section>
 
       <section className="border-y border-[#d7e8f0] bg-white" aria-labelledby="donation-process">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div className="mx-auto grid max-w-7xl gap-10 px-[var(--cpsar-page-gutter)] py-16 sm:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#24578E]">A clear next step</p>
             <h2 id="donation-process" className="mt-3 text-3xl font-bold tracking-tight text-[#14365F] sm:text-4xl">Talk with our team before you give.</h2>
@@ -114,8 +114,8 @@ export default function DonatePage() {
         </div>
       </section>
 
-      <section className="bg-[#edf6fa] px-5 py-16 sm:px-8 sm:py-20" aria-labelledby="donation-faq">
-        <div className="mx-auto max-w-4xl">
+      <section className="cpsar-section-space bg-[#edf6fa]" aria-labelledby="donation-faq">
+        <div className="mx-auto max-w-4xl px-[var(--cpsar-page-gutter)]">
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#24578E]">Good to know</p>
         <h2 id="donation-faq" className="mt-3 text-3xl font-bold tracking-tight text-[#14365F] sm:text-4xl">Donation questions</h2>
         <div className="mt-7 divide-y divide-[#d7e8f0] overflow-hidden rounded-2xl border border-[#d7e8f0] bg-white px-5 sm:px-7">
@@ -136,7 +136,7 @@ export default function DonatePage() {
       </section>
 
       <section className="bg-[#14365F]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-12 sm:px-8 sm:py-14 md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-[var(--cpsar-page-gutter)] py-12 sm:py-14 md:flex-row md:items-center md:justify-between">
           <div className="flex gap-4">
             <ShieldCheck aria-hidden="true" className="mt-1 size-6 shrink-0 text-[#5BC0DE]" />
             <div>

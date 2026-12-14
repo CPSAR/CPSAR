@@ -3,7 +3,7 @@ import { ArrowRight, Eye, Target } from "lucide-react";
 
 export function HomeMission() {
   return (
-    <section aria-labelledby="home-mission-title" className="relative isolate overflow-hidden bg-[#14365F] px-5 py-16 text-white sm:px-8 sm:py-20 lg:py-28">
+    <section aria-labelledby="home-mission-title" className="relative isolate overflow-hidden bg-[#14365F] cpsar-section-space px-[var(--cpsar-page-gutter)] text-white">
       <div aria-hidden="true" className="absolute -left-40 -top-44 size-[30rem] rounded-full border border-[#5BC0DE]/15" />
       <div className="relative mx-auto grid max-w-7xl gap-9 lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] lg:items-end lg:gap-16">
         <div>

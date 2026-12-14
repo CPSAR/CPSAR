@@ -59,7 +59,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   return (
     <main className="min-h-[65vh] bg-white">
       <PublicPageHeader eyebrow="Find your way" title="Search CPSAR" description="Search pages, programmes, events, news, and published resources." compact />
-      <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
+      <div className="cpsar-page-header-space mx-auto max-w-5xl px-[var(--cpsar-page-gutter)]">
         <form action="/search" role="search" className="border border-slate-200 bg-white p-3 shadow-[0_10px_30px_rgba(18,44,75,0.08)] sm:flex sm:items-center sm:p-4">
           <label htmlFor="site-search" className="sr-only">Search the website</label>
           <div className="relative flex-1">

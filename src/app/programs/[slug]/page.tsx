@@ -33,7 +33,7 @@ export default async function Page({ params }: Props) {
   return (
     <main className="bg-white text-[#14365F]">
       <header className="border-b border-[#c7dce9] bg-[linear-gradient(135deg,#f2f8fb_0%,#e5f2f8_100%)]">
-        <div className="mx-auto max-w-[1440px] px-5 pb-10 pt-8 sm:px-8 sm:pb-14 lg:px-10 lg:pb-16">
+        <div className="mx-auto max-w-[1440px] px-[var(--cpsar-page-gutter)] pb-10 pt-8 sm:pb-14 lg:pb-16">
           <Link href="/programs" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#24578E] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24578E]"><ArrowLeft aria-hidden="true" className="size-4" />All programmes</Link>
           <div className="mt-7 grid gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(24rem,1.05fr)] lg:items-center lg:gap-14">
             {images.length > 0 && <figure className="relative order-1 aspect-[16/10] overflow-hidden rounded-2xl border border-white/70 bg-[#dcebf3] shadow-[0_20px_56px_rgba(20,54,95,0.16)] lg:order-2 lg:aspect-[5/3]">
@@ -57,7 +57,7 @@ export default async function Page({ params }: Props) {
           </div>
         </div>
       </header>
-      <article className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+      <article className="cpsar-page-header-space mx-auto max-w-[1280px] px-[var(--cpsar-page-gutter)]">
         {body && <section id="programme-overview" aria-labelledby="programme-overview-title" className="scroll-mt-28">
           <div className="grid gap-7 border-b border-[#c7dce9] pb-9 md:grid-cols-[minmax(14rem,0.7fr)_minmax(0,1.3fr)] md:gap-12 md:pb-12">
             <div className="md:sticky md:top-28 md:self-start"><p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2877a7]">Programme overview</p><h2 id="programme-overview-title" className="mt-3 max-w-md text-3xl font-bold leading-tight tracking-[-0.035em] text-[#14365F] sm:text-4xl">Purpose and activity</h2><p className="mt-4 max-w-xs text-sm leading-6 text-slate-600">A closer look at the programme and the activities described by CPSAR.</p></div>

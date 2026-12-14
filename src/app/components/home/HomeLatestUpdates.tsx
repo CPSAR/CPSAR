@@ -34,7 +34,7 @@ export async function HomeLatestUpdates() {
   if (!updates.length) return null;
 
   return (
-    <section aria-labelledby="home-updates-title" className="bg-[#f2f7fb] px-5 py-16 text-[#14365F] sm:px-8 sm:py-20 lg:py-24">
+    <section aria-labelledby="home-updates-title" className="cpsar-section-space bg-[#f2f7fb] px-[var(--cpsar-page-gutter)] text-[#14365F]">
       <div className="mx-auto max-w-7xl">
         <header className="mb-8 flex flex-col gap-4 border-b border-[#14365F]/15 pb-6 sm:flex-row sm:items-end sm:justify-between sm:pb-8">
           <div><p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2877a7]">From CPSAR</p><h2 id="home-updates-title" className="mt-3 text-[clamp(2rem,4vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.04em]">News and activities.</h2></div>

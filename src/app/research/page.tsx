@@ -36,7 +36,7 @@ export default async function ResearchPage() {
   return (
     <main className="bg-[#eaf4f9] text-[#173a60]">
       <header className="border-b border-[#c7dce9] bg-[#eaf4f9]">
-        <div className="mx-auto grid max-w-[1440px] gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end lg:gap-16 lg:px-10 lg:py-20">
+        <div className="cpsar-page-header-space mx-auto grid max-w-[1440px] gap-8 px-[var(--cpsar-page-gutter)] lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end lg:gap-16">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2877a7]">CPSAR · Academic record</p>
             <h1 className="mt-5 max-w-4xl text-[clamp(2.7rem,5.2vw,5.2rem)] font-bold leading-[0.98] tracking-[-0.05em] text-[#14365F] [text-wrap:balance]">Research &amp; publications</h1>
@@ -48,7 +48,7 @@ export default async function ResearchPage() {
           </div>
         </div>
       </header>
-      <section aria-label="CPSAR research publications" className="mx-auto max-w-[1200px] px-5 py-8 sm:px-8 sm:py-12 lg:py-16">
+      <section aria-label="CPSAR research publications" className="mx-auto max-w-[1200px] px-[var(--cpsar-page-gutter)] py-8 sm:py-12 lg:py-16">
         <ResearchLibrary publications={publications} />
       </section>
     </main>

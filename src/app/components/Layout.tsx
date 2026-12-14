@@ -45,7 +45,7 @@ export function Layout({ children }: { children: ReactNode }) {
   if (pathname.startsWith("/admin")) return <>{children}</>;
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="cpsar-public-shell min-h-screen flex flex-col">
       <ScrollProgress />
       <a
         href="#maincontent"

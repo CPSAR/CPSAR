@@ -17,7 +17,7 @@ export default async function Page() {
   return (
     <main className="bg-[#f4f8fb] text-[#14365F]">
       <header className="border-b border-[#c7dce9] bg-white text-[#14365F]">
-        <div className="mx-auto grid max-w-[1440px] gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:px-10 lg:py-20">
+        <div className="cpsar-page-header-space mx-auto grid max-w-[1440px] gap-8 px-[var(--cpsar-page-gutter)] lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#24578E]">CPSAR alumni · Professional journeys</p>
             <h1 className="mt-5 max-w-4xl text-[clamp(2.7rem,5.3vw,5.2rem)] font-bold leading-[0.98] tracking-[-0.05em] [text-wrap:balance]">Psychology careers, in their own words.</h1>
@@ -30,7 +30,7 @@ export default async function Page() {
         </div>
       </header>
 
-      <section aria-label="CPSAR alumni profiles" className="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16">
+      <section aria-label="CPSAR alumni profiles" className="mx-auto max-w-[1440px] px-[var(--cpsar-page-gutter)] py-10 sm:py-14 lg:py-16">
         {alumni.length ? (
           <ol className="divide-y divide-[#bfd5e3] border-y border-[#bfd5e3]">
             {alumni.map((person, index) => {
@@ -68,7 +68,7 @@ export default async function Page() {
       </section>
 
       {alumni.length > 0 && <footer className="bg-[#e1eff6]">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-5 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-5 px-[var(--cpsar-page-gutter)] py-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-2xl leading-7 text-[#355a7e]">To update a profile or share an alumni story, contact the CPSAR team.</p>
           <Link href="/contact" className="inline-flex min-h-11 items-center gap-2 self-start border-b border-[#24578E] pb-1 text-sm font-bold text-[#24578E] hover:text-[#14365F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24578E] sm:self-auto">Contact CPSAR<ArrowRight aria-hidden="true" className="size-4" /></Link>
         </div>

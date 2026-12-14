@@ -14,7 +14,7 @@ export const cmsCollections = {
   programme_videos: {
     label: "Programme video highlights",
     table: "programme_video_highlights",
-    fields: ["programme_id", "title", "storage_path", "display_order", "published"],
+    fields: ["programme_id", "title", "storage_path", "poster_path", "display_order", "published"],
     required: ["programme_id", "title", "storage_path"],
   },
   articles: {

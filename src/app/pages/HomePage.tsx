@@ -20,21 +20,21 @@ export function HomePage() {
       <HomeProgrammes />
       <HomeLeadership />
       <HomeLatestUpdates />
-      <section aria-labelledby="home-audio-title" className="relative isolate overflow-hidden bg-[#14365F] px-5 py-12 text-white sm:px-8 sm:py-16 lg:py-20">
-        <div aria-hidden="true" className="absolute -right-36 -top-48 size-[34rem] rounded-full border border-[#5BC0DE]/20" />
-        <div aria-hidden="true" className="absolute -right-16 -top-28 size-[23rem] rounded-full border border-[#5BC0DE]/15" />
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#5BC0DE]/70 to-transparent" />
+      <section aria-labelledby="home-audio-title" className="cpsar-section-space relative isolate overflow-hidden bg-[#eaf4f9] px-[var(--cpsar-page-gutter)] text-[#14365F]">
+        <div aria-hidden="true" className="absolute -right-36 -top-48 size-[34rem] rounded-full border border-[#14365F]/10" />
+        <div aria-hidden="true" className="absolute -right-16 -top-28 size-[23rem] rounded-full border border-[#14365F]/10" />
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#5BC0DE] to-transparent" />
         <div className="relative mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16">
           <div className="max-w-xl">
-            <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#83d8ed]">
+            <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#24578E]">
               <span aria-hidden="true" className="h-px w-8 bg-[#5BC0DE]" />Listen
             </p>
-            <h2 id="home-audio-title" className="m-0 text-[clamp(2rem,3.8vw,3.5rem)] font-bold leading-[1.06] tracking-[-0.045em] text-white [text-wrap:balance]">An introduction to CPSAR</h2>
-            <p className="mt-4 max-w-md text-base leading-7 text-white/80">Hear a short introduction to the association.</p>
+            <h2 id="home-audio-title" className="m-0 text-[clamp(2rem,3.8vw,3.5rem)] font-bold leading-[1.06] tracking-[-0.045em] [text-wrap:balance]">An introduction to CPSAR</h2>
+            <p className="mt-4 max-w-md text-base leading-7 text-[#425b72]">Hear a short introduction to the association.</p>
           </div>
-          <div className="min-w-0 border-l-2 border-[#5BC0DE] bg-white p-5 text-[#14365F] shadow-[0_24px_60px_rgba(4,22,44,0.2)] sm:p-7">
+          <div className="min-w-0 border-l-4 border-[#5BC0DE] bg-white p-5 text-[#14365F] shadow-[0_24px_60px_rgba(20,54,95,0.12)] sm:p-7">
             <div className="mb-5 flex items-center gap-4">
-              <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#e7f6fb] text-[#14365F]">
+              <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#14365F] text-[#5BC0DE]">
                 <Headphones className="size-5" />
               </span>
               <div className="min-w-0">

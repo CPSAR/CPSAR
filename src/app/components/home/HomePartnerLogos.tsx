@@ -17,7 +17,7 @@ export async function HomePartnerLogos() {
   if (!visiblePartners.length) return null;
 
   return (
-    <section aria-labelledby="home-partners-title" className="relative overflow-hidden border-t border-[#14365F]/10 bg-white py-12 sm:py-15 lg:py-[4.5rem]">
+    <section aria-labelledby="home-partners-title" className="cpsar-section-space-compact relative overflow-hidden border-t border-[#14365F]/10 bg-white">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-[#5BC0DE] to-transparent" />
       <div className="mx-auto flex w-full max-w-7xl min-w-0 flex-col gap-6 px-4 sm:gap-8 sm:px-6 lg:px-8">
         <div className="flex min-w-0 flex-col gap-4 border-b border-[#14365F]/12 pb-6 min-[480px]:flex-row min-[480px]:items-end min-[480px]:justify-between sm:pb-7">

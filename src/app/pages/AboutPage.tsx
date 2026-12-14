@@ -49,8 +49,8 @@ export default function AboutPage() {
         </div>
       </PublicPageHeader>
 
-      <section aria-labelledby="about-story-title" className="bg-[var(--cpsar-navy)] py-16 sm:py-22 lg:py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-9 xl:gap-12">
+      <section aria-labelledby="about-story-title" className="cpsar-section-space bg-[var(--cpsar-navy)]">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-[var(--cpsar-page-gutter)] lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-9 xl:gap-12">
           <motion.div 
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -107,8 +107,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="about-mission-title" className="bg-gradient-to-b from-[var(--cpsar-navy-light)] to-[var(--cpsar-navy)] py-16 sm:py-22 lg:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <section aria-labelledby="about-mission-title" className="cpsar-section-space bg-gradient-to-b from-[var(--cpsar-navy-light)] to-[var(--cpsar-navy)]">
+        <div className="mx-auto max-w-7xl px-[var(--cpsar-page-gutter)]">
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -146,8 +146,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="about-values-title" className="bg-[var(--cpsar-navy)] py-16 sm:py-22 lg:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <section aria-labelledby="about-values-title" className="cpsar-section-space bg-[var(--cpsar-navy)]">
+        <div className="mx-auto max-w-7xl px-[var(--cpsar-page-gutter)]">
           <div className="grid items-end gap-5 md:grid-cols-[minmax(0,1fr)_minmax(18rem,32rem)]">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--cpsar-cyan)]">Our values</p>
@@ -175,7 +175,7 @@ export default function AboutPage() {
       </section>
 
       <footer className="border-t border-white/15 bg-gradient-to-b from-[var(--cpsar-navy-light)] to-[var(--cpsar-navy)]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-[var(--cpsar-page-gutter)] py-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-2xl leading-7 text-blue-100">For information about CPSAR membership or work, contact the association.</p>
           <Link href="/membership" className="inline-flex min-h-11 items-center gap-2 self-start border-b border-[var(--cpsar-cyan)] pb-1 text-sm font-bold text-[var(--cpsar-cyan)] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:self-auto transition-colors duration-200">Membership information<ArrowRight aria-hidden="true" className="size-4" /></Link>
         </div>

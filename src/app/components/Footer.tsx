@@ -68,12 +68,12 @@ export function Footer() {
 
   return (
     <footer className="border-t border-[#5BC0DE]/40 bg-[var(--cpsar-navy)] text-white">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-[var(--cpsar-page-gutter)]">
 
         {/* Newsletter band */}
-        <div className="grid gap-7 border-b border-white/15 py-10 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,26rem)] lg:items-center lg:gap-12">
-          <div className="max-w-lg">
-              <p
+        <div className="grid min-w-0 gap-7 border-b border-white/15 py-10 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,26rem)] lg:items-center lg:gap-12">
+          <div className="min-w-0 max-w-lg">
+            <p
               className="mb-1 text-xl font-bold tracking-tight text-white"
               style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.02em" }}
             >
@@ -81,16 +81,16 @@ export function Footer() {
             </p>
             <p className="text-sm text-white/75">News, events, and resources — straight to your inbox.</p>
           </div>
-          <div className="w-full lg:justify-self-end">
+          <div className="w-full min-w-0 lg:justify-self-end">
             {done ? (
               <p role="status" className="rounded-lg border border-[var(--cpsar-cyan)]/35 bg-white/10 px-4 py-3 text-sm font-medium text-[var(--cpsar-cyan)]">You&apos;re subscribed ✓</p>
             ) : (
-              <form onSubmit={handleNewsletterSubmit} className="w-full">
+              <form onSubmit={handleNewsletterSubmit} className="w-full min-w-0">
                 <div className="absolute h-px w-px overflow-hidden" aria-hidden="true">
                   <label htmlFor="newsletter-website">Leave this field empty</label>
                   <input id="newsletter-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
                 </div>
-                <div className="flex gap-2">
+                <div className="flex min-w-0 gap-2">
                   <input
                     type="email"
                     name="email"
@@ -120,7 +120,7 @@ export function Footer() {
         {/* Main footer grid */}
         <div className="grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-12 lg:grid-cols-[minmax(0,1.7fr)_repeat(3,minmax(0,1fr))] lg:gap-12 lg:py-16">
           {/* Brand */}
-          <div className="col-span-full lg:col-span-1">
+          <div className="col-span-full min-w-0 lg:col-span-1">
             <Link href="/" aria-label="CPSAR home" className="mb-6 inline-flex rounded-lg outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cpsar-cyan)]">
               <span className="flex h-12 w-[200px] items-center justify-center rounded-md bg-white px-2 py-1">
                 <Image
@@ -153,7 +153,7 @@ export function Footer() {
 
           {/* Link columns */}
           {Object.entries(links).map(([section, items]) => (
-            <div key={section}>
+            <div key={section} className="min-w-0">
               <p
                 className="mb-5 text-xs font-semibold uppercase tracking-widest text-[var(--cpsar-cyan)]"
                 style={{ fontFamily: "var(--font-display)" }}
@@ -165,7 +165,7 @@ export function Footer() {
                   <li key={item.label}>
                     <Link
                       href={item.path}
-                    className="text-sm text-white/75 underline-offset-4 transition-colors duration-200 hover:text-white hover:underline focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cpsar-cyan)]"
+                      className="text-sm text-white/75 underline-offset-4 transition-colors duration-200 hover:text-white hover:underline focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cpsar-cyan)]"
                     >
                       {item.label}
                     </Link>
@@ -177,11 +177,11 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/15 py-6 md:flex-row">
-          <p className="text-xs text-white/65">
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-white/15 py-6 sm:items-center lg:flex-row lg:items-center">
+          <p className="max-w-full text-xs leading-5 text-white/65 lg:max-w-[34rem]">
             © {new Date().getFullYear()} CPSAR — Clinical Psychology Students Association of Rwanda
           </p>
-          <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 md:justify-end">
+          <div className="flex flex-wrap justify-start gap-x-5 gap-y-2 lg:justify-end">
             {[
               { label: "Privacy Policy", href: "/privacy" },
               { label: "Terms of Service", href: "/terms" },

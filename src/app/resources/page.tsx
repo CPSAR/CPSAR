@@ -22,7 +22,7 @@ export default async function Page() {
   return (
     <main className="bg-[#eaf4f9] text-[#173a60]">
       <header className="border-b border-[#c7dce9] bg-white text-[#14365F]">
-        <div className="mx-auto grid max-w-[1440px] gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end lg:gap-16 lg:px-10 lg:py-20">
+        <div className="cpsar-page-header-space mx-auto grid max-w-[1440px] gap-8 px-[var(--cpsar-page-gutter)] lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end lg:gap-16">
           <div>
             <p className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-[#24578E]"><BookOpenText aria-hidden="true" className="size-4" />CPSAR learning library</p>
             <h1 className="mt-5 max-w-4xl text-[clamp(2.7rem,5.2vw,5.1rem)] font-bold leading-[0.98] tracking-[-0.05em] [text-wrap:balance]">Resources for learning and reflection.</h1>
@@ -38,7 +38,7 @@ export default async function Page() {
       </header>
 
       <section id="self-check-tools" aria-labelledby="self-check-title" className="scroll-mt-24 border-b border-[#c7dce9] bg-white">
-        <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16">
+        <div className="mx-auto max-w-[1440px] px-[var(--cpsar-page-gutter)] py-10 sm:py-14 lg:py-16">
           <div className="mb-6 grid gap-4 border-b border-[#d5e3ec] pb-5 md:grid-cols-[minmax(0,1fr)_minmax(16rem,26rem)] md:items-end">
             <div><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#2877a7]">Private self-guided questionnaires</p><h2 id="self-check-title" className="mt-2 text-3xl font-bold tracking-[-0.035em] text-[#14365F] sm:text-4xl">Self-check tools</h2></div>
             <p className="leading-6 text-slate-600">These questionnaires can support personal reflection. They do not provide a diagnosis.</p>
@@ -47,7 +47,7 @@ export default async function Page() {
         </div>
       </section>
 
-      <section id="resource-library" aria-labelledby="resource-library-title" className="mx-auto max-w-[1200px] scroll-mt-24 px-5 py-10 sm:px-8 sm:py-14 lg:py-16">
+      <section id="resource-library" aria-labelledby="resource-library-title" className="mx-auto max-w-[1200px] scroll-mt-24 px-[var(--cpsar-page-gutter)] py-10 sm:py-14 lg:py-16">
         <div className="grid gap-5 border-b-2 border-[#14365F] pb-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
           <div><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#2877a7]">CPSAR publications and materials</p><h2 id="resource-library-title" className="mt-2 text-3xl font-bold tracking-[-0.035em] text-[#14365F] sm:text-4xl">Published library</h2></div>
           <Link href="/research" className="inline-flex min-h-11 items-center gap-2 self-start border-b border-[#24578E] pb-1 text-sm font-bold text-[#24578E] hover:text-[#14365F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24578E] sm:self-auto">Research catalogue<ArrowUpRight aria-hidden="true" className="size-4" /></Link>

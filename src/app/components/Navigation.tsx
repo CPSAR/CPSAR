@@ -168,7 +168,7 @@ export function Navigation() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div className={`${isHomePage ? "hidden" : "block"} border-b border-white/10 bg-[var(--cpsar-navy)]`}>
-        <div className="mx-auto flex h-11 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-8">
+        <div className="mx-auto flex h-11 max-w-[1440px] items-center justify-between gap-3 px-[var(--cpsar-page-gutter)]">
           <p className="min-w-0 flex-1 truncate text-[9px] font-medium tracking-[0.06em] text-white/80 sm:text-[11px] sm:tracking-[0.12em]">
             CLINICAL PSYCHOLOGY STUDENTS ASSOCIATION OF RWANDA
           </p>
@@ -192,7 +192,7 @@ export function Navigation() {
 
       <div className={isHomePage || !isHidden || isMobileOpen ? "overflow-visible" : "overflow-hidden"}>
         <div className={`transition-[transform,background-color,box-shadow,border-color] duration-300 ease-out motion-reduce:transition-none ${!isHomePage && isHidden && !isMobileOpen ? "-translate-y-full" : "translate-y-0"} ${homeAtTop ? "border-b border-transparent bg-[#14365F] shadow-none" : "border-b border-slate-200/90 bg-white/95 shadow-[0_8px_30px_rgba(15,45,74,0.08)] backdrop-blur-lg"}`}>
-        <nav aria-label="Main navigation" className="mx-auto max-w-[1440px] px-5 sm:px-8">
+        <nav aria-label="Main navigation" className="mx-auto max-w-[1440px] px-[var(--cpsar-page-gutter)]">
           <div className="flex h-16 items-center justify-between min-[1200px]:h-[68px]">
             <Link
               href="/"
@@ -344,7 +344,7 @@ export function Navigation() {
             transition={{ duration: reduceMotion ? 0 : 0.2 }}
             className={`overflow-y-auto border-b border-slate-200 bg-white shadow-xl min-[1200px]:hidden ${isHomePage ? "max-h-[calc(100dvh-4rem)]" : "max-h-[calc(100dvh-6.75rem)]"}`}
           >
-            <nav aria-label="Mobile navigation" className="mx-auto max-w-2xl px-5 py-3 sm:px-8">
+            <nav aria-label="Mobile navigation" className="mx-auto max-w-2xl px-[var(--cpsar-page-gutter)] py-3">
               <Link
                 href="/"
                 onClick={() => setIsMobileOpen(false)}

@@ -30,7 +30,7 @@ export function HeroSection() {
       <div aria-hidden="true" className="pointer-events-none absolute -right-56 top-28 size-[38rem] rounded-full border border-[var(--cpsar-cyan)]/15" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-36 top-44 size-[28rem] rounded-full border border-[var(--cpsar-cyan)]/15" />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-[1440px] flex-1 items-center gap-9 px-5 pb-12 pt-24 sm:gap-12 sm:px-8 sm:pt-28 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:px-12 lg:pb-14 lg:pt-28 xl:px-20">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1440px] flex-1 items-center gap-9 px-[var(--cpsar-page-gutter)] pb-12 pt-24 sm:gap-12 sm:pt-28 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:px-12 lg:pb-14 lg:pt-28 xl:px-20">
         <div className="relative mx-auto w-full max-w-[680px] lg:mx-0">
           <div aria-hidden="true" className="absolute -inset-2 rotate-2 rounded-[2rem] bg-[var(--cpsar-cyan)]/85 sm:-inset-3 sm:rounded-[2.5rem]" />
           <div className="relative aspect-[1.04/1] overflow-hidden rounded-[1.7rem] border border-white/20 bg-[#24578E] shadow-[0_28px_80px_rgba(4,22,44,0.28)] sm:rounded-[2.2rem] lg:aspect-[0.96/1]">

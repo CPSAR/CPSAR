@@ -57,11 +57,11 @@ export function PublicPageHeader({
   return (
     <header className={`relative isolate overflow-hidden border-b ${palette}`}>
       {compactLayout ? (
-        <div className="mx-auto max-w-[1440px] px-5 py-9 sm:px-8 sm:py-11 lg:px-10">
+        <div className="mx-auto max-w-[1440px] px-[var(--cpsar-page-gutter)] py-9 sm:py-11">
           {mainCopy}
         </div>
       ) : (
-        <div className={`mx-auto grid max-w-[1440px] gap-8 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,0.62fr)] lg:items-center lg:gap-14 lg:px-10 ${compact ? "py-11 sm:py-14" : "py-14 sm:py-18 lg:py-20"}`}>
+        <div className={`mx-auto grid max-w-[1440px] gap-8 px-[var(--cpsar-page-gutter)] lg:grid-cols-[minmax(0,1fr)_minmax(16rem,0.62fr)] lg:items-center lg:gap-14 ${compact ? "py-11 sm:py-14" : "py-14 sm:py-18 lg:py-20"}`}>
           {mainCopy}
           <aside className={`relative isolate overflow-hidden border ${imageSrc ? "min-h-64 border-[#c7dce9] sm:min-h-72" : `p-5 sm:p-6 ${editorial ? "border-[#c7dce9] bg-white" : "border-white/15 bg-white/[0.06]"}`}`}>
             {imageSrc && <>

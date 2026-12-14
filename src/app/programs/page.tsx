@@ -5,7 +5,7 @@ import { PublicPageHeader } from "@/app/components/PublicPageHeader";
 import { getPublishedContent, type PublicContentRecord } from "@/lib/public-content";
 import { getContentGalleryImages } from "@/lib/programme-images";
 import { getProgrammeFacts } from "@/lib/programme-metadata";
-import { getProgrammeVideoEmbedUrl, getProgrammeVideoStorageUrl } from "@/lib/programme-videos";
+import { getProgrammeVideoEmbedPosterUrl, getProgrammeVideoEmbedUrl, getProgrammeVideoPosterStorageUrl, getProgrammeVideoStorageUrl } from "@/lib/programme-videos";
 
 export const metadata: Metadata = { title: "Programmes" };
 export const dynamic = "force-dynamic";
@@ -33,21 +33,30 @@ export default async function Page() {
       images: getContentGalleryImages(program),
     };
   });
-  const videoGroups = (await Promise.all(programs.map(async (program) => ({
-    programmeTitle: text(program, "title"),
-    programmeSlug: text(program, "slug"),
-    videos: (await Promise.all(videos
+  const videoGroups = (await Promise.all(programs.map(async (program) => {
+    const fallbackPoster = getContentGalleryImages(program)[0] || "/images/cpsar-workshop-audience.webp";
+    const programmeVideos = (await Promise.all(videos
       .filter((video) => video.programme_id === program.id)
       .sort((a, b) => Number(a.display_order ?? 0) - Number(b.display_order ?? 0))
       .map(async (video) => {
         const title = text(video, "title");
         const storagePath = text(video, "storage_path");
         const fileUrl = storagePath ? await getProgrammeVideoStorageUrl(storagePath) : null;
-        if (title && fileUrl) return [{ title, url: fileUrl, kind: "file" as const }];
+        const posterPath = text(video, "poster_path");
+        const uploadedPoster = posterPath ? await getProgrammeVideoPosterStorageUrl(posterPath) : null;
+        if (title && fileUrl) return [{ title, url: fileUrl, kind: "file" as const, poster: uploadedPoster || fallbackPoster }];
         const embedUrl = getProgrammeVideoEmbedUrl(text(video, "video_url"));
-        return title && embedUrl ? [{ title, url: embedUrl, kind: "embed" as const }] : [];
-      }))).flat(),
-  })))).filter((group) => group.videos.length > 0);
+        if (!title || !embedUrl) return [];
+        const embedPoster = await getProgrammeVideoEmbedPosterUrl(embedUrl);
+        return [{ title, url: embedUrl, kind: "embed" as const, poster: embedPoster || fallbackPoster }];
+      }))).flat();
+
+    return {
+      programmeTitle: text(program, "title"),
+      programmeSlug: text(program, "slug"),
+      videos: programmeVideos,
+    };
+  }))).filter((group) => group.videos.length > 0);
 
   return (
     <main className="bg-[var(--cpsar-navy)] text-white">
@@ -65,7 +74,7 @@ export default async function Page() {
       />
 
       <section aria-label="CPSAR programmes" className="bg-gradient-to-b from-[#f0f9ff] to-[#e0f2fe] text-[var(--cpsar-navy)]">
-        <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-22 lg:px-10 lg:py-28">
+        <div className="mx-auto max-w-[1440px] cpsar-section-space px-[var(--cpsar-page-gutter)]">
         {programs.length ? (
           <>
             <ProgrammesExplorer programmes={programmeCards} />

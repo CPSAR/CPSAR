@@ -17,13 +17,13 @@ export default async function Page() {
   return (
     <main className="bg-[#f4f8fb] text-[#14365F]">
       <header className="border-b border-[#c7dce9] bg-white text-[#14365F]">
-        <div className="mx-auto grid max-w-[1440px] gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:px-10 lg:py-20">
+        <div className="cpsar-page-header-space mx-auto grid max-w-[1440px] gap-8 px-[var(--cpsar-page-gutter)] lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div><p className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-[#24578E]"><Handshake aria-hidden="true" className="size-4" />CPSAR · Collaboration</p><h1 className="mt-5 max-w-4xl text-[clamp(2.8rem,5.5vw,5.2rem)] font-bold leading-[0.98] tracking-[-0.05em]">Working together.</h1><p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">Organizations listed by CPSAR.</p></div>
           <div className="border-l-2 border-[#5BC0DE] pl-5"><p className="text-4xl font-semibold tracking-tight text-[#14365F]">{items.length.toString().padStart(2, "0")}</p><p className="mt-1 text-sm text-slate-600">published {items.length === 1 ? "partner" : "partners"}</p></div>
         </div>
       </header>
 
-      <section aria-label="Published CPSAR partners" className="mx-auto max-w-[1280px] px-5 py-8 sm:px-8 sm:py-12 lg:py-16">
+      <section aria-label="Published CPSAR partners" className="mx-auto max-w-[1280px] px-[var(--cpsar-page-gutter)] py-8 sm:py-12 lg:py-16">
         {items.length ? <ol className="divide-y divide-[#bfd5e3] border-y border-[#bfd5e3]">
           {items.map((item, index) => {
             const name = text(item, "name");
@@ -40,7 +40,7 @@ export default async function Page() {
       </section>
 
       <section aria-labelledby="partner-benefits-title" className="bg-[#14365F] text-white">
-        <div className="mx-auto grid max-w-[1280px] gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 lg:py-20">
+        <div className="cpsar-page-header-space mx-auto grid max-w-[1280px] gap-10 px-[var(--cpsar-page-gutter)] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#5BC0DE]">For prospective collaborators</p>
             <h2 id="partner-benefits-title" className="mt-4 max-w-xl text-3xl font-bold leading-tight tracking-[-0.035em] sm:text-4xl">What a partnership can make possible.</h2>
@@ -67,7 +67,7 @@ export default async function Page() {
       </section>
 
       <footer className="border-t border-[#bfd5e3] bg-[#e5f0f6]">
-        <div className="mx-auto flex max-w-[1280px] flex-col gap-4 px-5 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div className="mx-auto flex max-w-[1280px] flex-col gap-4 px-[var(--cpsar-page-gutter)] py-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-2xl leading-7 text-[#355a7e]">For questions about CPSAR partnerships, contact the association directly.</p>
           <Link href="/contact" className="inline-flex min-h-11 items-center gap-2 self-start border-b border-[#24578E] pb-1 text-sm font-bold text-[#24578E] hover:text-[#14365F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24578E] sm:self-auto">Contact CPSAR<ArrowUpRight aria-hidden="true" className="size-4" /></Link>
         </div>
