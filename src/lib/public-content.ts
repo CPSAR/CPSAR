@@ -11,12 +11,11 @@ export async function getPublishedContent(table: string, limit = 50): Promise<Pu
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_PUBLISHABLE_KEY) return [];
   try {
     const supabase = createSupabaseServerClient();
-    const { data, error } = await supabase
-      .from(table)
-      .select("*")
-      .eq("published", true)
-      .order("created_at", { ascending: false })
-      .limit(limit);
+    let query = supabase.from(table).select("*").eq("published", true);
+    query = table === "leadership_members"
+      ? query.order("display_order", { ascending: true, nullsFirst: true })
+      : query.order("created_at", { ascending: false });
+    const { data, error } = await query.limit(limit);
     if (error || !data) return [];
     return data as PublicContentRecord[];
   } catch {

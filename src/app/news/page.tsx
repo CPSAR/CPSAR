@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Newspaper } from "lucide-react";
 import { getPublishedContent, type PublicContentRecord } from "@/lib/public-content";
+import { shouldOptimizePublicImage } from "@/lib/public-image";
 
 export const metadata: Metadata = { title: "Latest news and updates" };
 
@@ -42,7 +43,7 @@ export default async function Page() {
       {lead ? <div className="mx-auto max-w-[1440px] px-[var(--cpsar-page-gutter)] py-10 sm:py-14 lg:py-16">
         <article className="grid overflow-hidden border border-[#c7dce9] bg-white lg:grid-cols-[minmax(0,1.22fr)_minmax(20rem,0.78fr)]">
           <Link href={`/news/${text(lead, "slug")}`} aria-label={`Read ${text(lead, "title")}`} className="group relative block aspect-[16/10] overflow-hidden bg-[#dcebf3] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-[-4px] focus-visible:outline-[#5BC0DE] lg:aspect-auto lg:min-h-[31rem]">
-            {text(lead, "image_url") ? <Image src={text(lead, "image_url")} alt={text(lead, "title")} fill sizes="(max-width: 1024px) 100vw, 60vw" unoptimized priority className="object-cover transition-transform duration-500 group-hover:scale-[1.025] motion-reduce:transform-none motion-reduce:transition-none" /> : <div aria-hidden="true" className="flex size-full items-center justify-center bg-[linear-gradient(145deg,#14365F,#07558E)] text-[#b7edfb]"><Newspaper className="size-12" /></div>}
+            {text(lead, "image_url") ? <Image src={text(lead, "image_url")} alt={text(lead, "title")} fill sizes="(max-width: 1024px) 100vw, 60vw" preload unoptimized={!shouldOptimizePublicImage(text(lead, "image_url"))} className="object-cover transition-transform duration-500 group-hover:scale-[1.025] motion-reduce:transform-none motion-reduce:transition-none" /> : <div aria-hidden="true" className="flex size-full items-center justify-center bg-[linear-gradient(145deg,#14365F,#07558E)] text-[#b7edfb]"><Newspaper className="size-12" /></div>}
           </Link>
           <div className="flex flex-col justify-center p-6 sm:p-9 lg:p-11">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#2877a7]">{[formatDate(text(lead, "published_at")), text(lead, "category")].filter(Boolean).join(" · ") || "Latest story"}</p>
@@ -60,7 +61,7 @@ export default async function Page() {
               const image = text(article, "image_url");
               return <li key={article.id} className="grid gap-5 py-6 sm:grid-cols-[minmax(0,1fr)_9rem] sm:items-center sm:gap-8">
                 <div className="min-w-0"><p className="text-xs font-bold uppercase tracking-[0.12em] text-[#2877a7]">{[formatDate(text(article, "published_at")), text(article, "category")].filter(Boolean).join(" · ")}</p><h3 className="mt-2 text-xl font-bold leading-snug sm:text-2xl"><Link href={href} className="underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24578E]">{text(article, "title")}</Link></h3>{text(article, "summary") && <p className="mt-2 max-w-3xl line-clamp-2 leading-6 text-slate-600">{text(article, "summary")}</p>}</div>
-                {image && <Link href={href} aria-label={`Read ${text(article, "title")}`} className="relative hidden aspect-[4/3] overflow-hidden bg-[#dcebf3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24578E] sm:block"><Image src={image} alt="" fill sizes="144px" unoptimized className="object-cover" /></Link>}
+                {image && <Link href={href} aria-label={`Read ${text(article, "title")}`} className="relative hidden aspect-[4/3] overflow-hidden bg-[#dcebf3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24578E] sm:block"><Image src={image} alt="" fill sizes="144px" unoptimized={!shouldOptimizePublicImage(image)} loading="lazy" className="object-cover" /></Link>}
               </li>;
             })}
           </ol>

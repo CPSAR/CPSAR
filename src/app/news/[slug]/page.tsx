@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getPublishedBySlug } from "@/lib/public-content";
+import { shouldOptimizePublicImage } from "@/lib/public-image";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -35,7 +36,7 @@ export default async function NewsArticlePage({ params }: Props) {
         </div>
       </header>
       <article className="mx-auto max-w-[1120px] px-[var(--cpsar-page-gutter)] py-10 sm:py-14 lg:py-16">
-        {image && <figure className="mb-10 sm:mb-14"><div className="relative aspect-[16/9] overflow-hidden bg-[#dcebf3]"><Image src={image} alt={text("title")} fill sizes="(max-width: 1152px) 100vw, 1056px" unoptimized priority className="object-cover" /></div></figure>}
+        {image && <figure className="mb-10 sm:mb-14"><div className="relative aspect-[16/9] overflow-hidden bg-[#dcebf3]"><Image src={image} alt={text("title")} fill sizes="(max-width: 1152px) 100vw, 1056px" preload unoptimized={!shouldOptimizePublicImage(image)} className="object-cover" /></div></figure>}
         {text("body") && <div className="mx-auto max-w-3xl whitespace-pre-wrap text-base leading-8 text-slate-700 sm:text-lg sm:leading-9">{text("body")}</div>}
         <footer className="mx-auto mt-12 max-w-3xl border-t border-[#d5e3ec] pt-5 sm:mt-16"><Link href="/news" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#24578E] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24578E]"><ArrowLeft aria-hidden="true" className="size-4" />Return to CPSAR news</Link></footer>
       </article>

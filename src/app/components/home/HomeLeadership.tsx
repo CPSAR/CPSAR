@@ -3,13 +3,14 @@ import Link from "next/link";
 import { ArrowRight, UsersRound } from "lucide-react";
 import { getPublishedContent, type PublicContentRecord } from "@/lib/public-content";
 import styles from "./HomeLeadership.module.css";
+import { shouldOptimizePublicImage } from "@/lib/public-image";
 
 function text(member: PublicContentRecord, field: string) {
   return typeof member[field] === "string" ? member[field] as string : "";
 }
 
 export async function HomeLeadership() {
-  const members = (await getPublishedContent("leadership_members", 100))
+  const members = (await getPublishedContent("leadership_members", 6))
     .sort((a, b) => Number(a.display_order ?? 0) - Number(b.display_order ?? 0))
     .filter((member) => text(member, "name"))
     .slice(0, 6);
@@ -42,7 +43,7 @@ export async function HomeLeadership() {
                           alt={`Portrait of ${name}`}
                           fill
                           sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                          unoptimized
+                          unoptimized={!shouldOptimizePublicImage(image)}
                           className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.025] motion-reduce:transform-none motion-reduce:transition-none"
                         />
                       ) : (

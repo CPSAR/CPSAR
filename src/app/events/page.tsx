@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
 import { getPublishedContent, type PublicContentRecord } from "@/lib/public-content";
 import { getContentGalleryImages } from "@/lib/programme-images";
+import { shouldOptimizePublicImage } from "@/lib/public-image";
 
 export const metadata: Metadata = { title: "Events" };
 
@@ -73,7 +74,7 @@ function FeaturedEvent({ event }: { event: PublicContentRecord }) {
   return (
     <article className="grid overflow-hidden border border-[#bfd5e3] bg-white lg:grid-cols-[minmax(0,1.1fr)_minmax(20rem,0.9fr)]">
       <Link href={href} aria-label={`View ${title}`} className="group relative block aspect-[16/10] min-h-64 overflow-hidden bg-[#dcebf3] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-[-4px] focus-visible:outline-[#5BC0DE] lg:aspect-auto lg:min-h-[26rem]">
-        {image ? <Image src={image} alt={title} fill sizes="(max-width: 1024px) 100vw, 58vw" unoptimized priority className="object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transform-none motion-reduce:transition-none" /> : <div className="flex size-full items-center justify-center text-[#24578E]"><CalendarDays aria-hidden="true" className="size-12" /></div>}
+        {image ? <Image src={image} alt={title} fill sizes="(max-width: 1024px) 100vw, 58vw" preload unoptimized={!shouldOptimizePublicImage(image)} className="object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transform-none motion-reduce:transition-none" /> : <div className="flex size-full items-center justify-center text-[#24578E]"><CalendarDays aria-hidden="true" className="size-12" /></div>}
       </Link>
       <div className="flex flex-col justify-center p-6 sm:p-9 lg:p-11">
         <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#2877a7]">Upcoming event</p>
@@ -100,7 +101,7 @@ function EventRows({ id, title, events, past = false }: { id: string; title: str
           return <li key={event.id} className="grid gap-4 py-5 sm:grid-cols-[5.5rem_minmax(0,1fr)_8rem] sm:items-center sm:gap-6 sm:py-6">
             <div className="flex items-baseline gap-2 text-[#24578E] sm:block sm:text-center">{date ? <><span className="text-3xl font-semibold leading-none tracking-tight">{date.day}</span><span className="text-xs font-bold uppercase tracking-[0.14em] sm:mt-1 sm:block">{date.month}</span></> : <CalendarDays aria-hidden="true" className="size-5" />}</div>
             <div className="min-w-0"><h3 className="text-xl font-bold leading-tight text-[#14365F]"><Link href={href} className="underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24578E]">{eventTitle}</Link></h3><div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600">{date && <time dateTime={text(event, "starts_at")}>{date.full}</time>}{text(event, "location") && <span className="inline-flex items-center gap-1.5"><MapPin aria-hidden="true" className="size-3.5" />{text(event, "location")}</span>}</div>{text(event, "summary") && <p className="mt-2 line-clamp-2 max-w-3xl text-sm leading-6 text-slate-600">{text(event, "summary")}</p>}</div>
-            {image && <Link href={href} aria-label={`View ${eventTitle}`} className={`relative hidden aspect-[4/3] overflow-hidden bg-[#dcebf3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24578E] sm:block ${past ? "opacity-90" : ""}`}><Image src={image} alt="" fill sizes="128px" unoptimized className="object-cover" /></Link>}
+            {image && <Link href={href} aria-label={`View ${eventTitle}`} className={`relative hidden aspect-[4/3] overflow-hidden bg-[#dcebf3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24578E] sm:block ${past ? "opacity-90" : ""}`}><Image src={image} alt="" fill sizes="128px" unoptimized={!shouldOptimizePublicImage(image)} loading="lazy" className="object-cover" /></Link>}
           </li>;
         })}
       </ol>

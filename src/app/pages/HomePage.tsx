@@ -42,7 +42,7 @@ export function HomePage() {
                 <p className="mt-1 text-xs text-[#597287]">Audio overview</p>
               </div>
             </div>
-            <audio aria-label="Listen to an introduction to CPSAR" controls preload="metadata" className="w-full min-w-0">
+            <audio aria-label="Listen to an introduction to CPSAR" controls preload="none" className="w-full min-w-0">
               <source src="/audio/cpsar-introduction.mp4" type="audio/mp4" />
               Your browser does not support audio playback.
             </audio>

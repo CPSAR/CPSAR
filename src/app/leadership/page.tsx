@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowRight, UsersRound } from "lucide-react";
 import Link from "next/link";
 import { getPublishedContent, type PublicContentRecord } from "@/lib/public-content";
+import { shouldOptimizePublicImage } from "@/lib/public-image";
 
 export const metadata: Metadata = { title: "Leadership" };
 
@@ -28,9 +29,10 @@ function Portrait({ member, priority = false, featured = false }: { member: Publ
         src={image}
         alt={name ? `Portrait of ${name}` : "CPSAR leadership team member"}
         fill
-        priority={priority}
+        preload={priority}
         sizes={priority ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"}
-        unoptimized
+        loading={priority ? "eager" : "lazy"}
+        unoptimized={!shouldOptimizePublicImage(image)}
         className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none"
       />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#102b4b]/45 to-transparent" />

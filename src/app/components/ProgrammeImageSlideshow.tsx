@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { Images, Pause, Play } from "lucide-react";
+import { shouldOptimizePublicImage } from "@/lib/public-image";
 
 type Props = {
   images: string[];
@@ -31,21 +32,19 @@ export function ProgrammeImageSlideshow({ images, title, href, heightClassName =
 
   if (images.length === 0) return null;
 
+  const activeImage = images[activeIndex];
   const content = <>
-      {images.map((image, index) => (
-        <Image
-          key={`${image}-${index}`}
-          src={image}
-          alt={`${title} — photo ${index + 1} of ${images.length}`}
-          fill
-          sizes="(max-width: 768px) 100vw, 50vw"
-          unoptimized
-          style={{ objectPosition: imagePosition }}
-          className={`object-cover transition-[opacity,transform] duration-700 ease-in-out group-hover:scale-[1.025] motion-reduce:transition-none ${index === activeIndex ? "opacity-100" : "opacity-0"}`}
-          aria-hidden={index !== activeIndex}
-          priority={showPauseControl && index === 0}
-        />
-      ))}
+      <Image
+        key={`${activeImage}-${activeIndex}`}
+        src={activeImage}
+        alt={`${title} — photo ${activeIndex + 1} of ${images.length}`}
+        fill
+        sizes="(max-width: 768px) 100vw, 50vw"
+        unoptimized={!shouldOptimizePublicImage(activeImage)}
+        style={{ objectPosition: imagePosition }}
+        className="cpsar-photo-swap object-cover transition-transform duration-700 ease-in-out group-hover:scale-[1.025] motion-reduce:animate-none motion-reduce:transition-none"
+        preload={showPauseControl && activeIndex === 0}
+      />
       <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#102d50]/65 via-transparent to-[#102d50]/15 opacity-80 transition-opacity duration-300 group-hover:opacity-100" />
       <span className="pointer-events-none absolute left-4 top-4 inline-flex max-w-[calc(100%-3.5rem)] items-center gap-2 truncate rounded-full border border-white/35 bg-[#102d50]/60 px-3 py-2 text-[0.68rem] font-bold uppercase tracking-[0.13em] text-white shadow-sm backdrop-blur-sm">
         <Images aria-hidden="true" className="size-3.5" />{label}

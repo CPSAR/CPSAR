@@ -5,6 +5,7 @@ import { ArrowLeft, CalendarDays, Images, MapPin } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getPublishedBySlug } from "@/lib/public-content";
 import { getContentGalleryImages } from "@/lib/programme-images";
+import { shouldOptimizePublicImage } from "@/lib/public-image";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -50,7 +51,7 @@ export default async function EventPage({ params }: Props) {
           <div className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#2877a7]"><Images aria-hidden="true" className="size-4 text-[#24578E]" />Event photographs</div>
           <h2 id="event-gallery-title" className="sr-only">Photographs from {text("title")}</h2>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {images.map((image, index) => <li key={`${image}-${index}`} className={`relative overflow-hidden bg-[#dcebf3] ${index === 0 ? "aspect-[16/10] sm:col-span-2 sm:row-span-2 sm:aspect-auto sm:min-h-[26rem]" : "aspect-[4/3]"}`}><Image src={image} alt={`${text("title")} — photo ${index + 1}`} fill sizes={index === 0 ? "(max-width: 640px) 100vw, 66vw" : "(max-width: 640px) 100vw, 33vw"} unoptimized className="object-cover" /></li>)}
+            {images.map((image, index) => <li key={`${image}-${index}`} className={`relative overflow-hidden bg-[#dcebf3] ${index === 0 ? "aspect-[16/10] sm:col-span-2 sm:row-span-2 sm:aspect-auto sm:min-h-[26rem]" : "aspect-[4/3]"}`}><Image src={image} alt={`${text("title")} — photo ${index + 1}`} fill sizes={index === 0 ? "(max-width: 640px) 100vw, 66vw" : "(max-width: 640px) 100vw, 33vw"} unoptimized={!shouldOptimizePublicImage(image)} loading={index === 0 ? "eager" : "lazy"} className="object-cover" /></li>)}
           </ul>
         </section>}
 

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Handshake } from "lucide-react";
 import { getPublishedContent, type PublicContentRecord } from "@/lib/public-content";
+import { shouldOptimizePublicImage } from "@/lib/public-image";
 
 export const metadata: Metadata = { title: "Partners" };
 
@@ -31,7 +32,7 @@ export default async function Page() {
             const logo = text(item, "logo_url");
             return <li key={item.id} className="grid gap-5 py-7 sm:grid-cols-[4rem_12rem_minmax(0,1fr)_auto] sm:items-center sm:gap-7 sm:py-9">
               <span className="text-sm font-semibold tracking-[0.14em] text-[#6a8ba6]">{String(index + 1).padStart(2, "0")}</span>
-              <div className="flex h-20 items-center sm:h-24">{logo ? <Image src={logo} alt={`${name} logo`} width={240} height={96} unoptimized className="max-h-full max-w-full object-contain object-left" /> : <span aria-hidden="true" className="flex size-14 items-center justify-center border border-[#c7dce9] bg-white text-[#24578E]"><Handshake className="size-6" /></span>}</div>
+              <div className="flex h-20 items-center sm:h-24">{logo ? <Image src={logo} alt={`${name} logo`} width={240} height={96} unoptimized={!shouldOptimizePublicImage(logo)} className="max-h-full max-w-full object-contain object-left" /> : <span aria-hidden="true" className="flex size-14 items-center justify-center border border-[#c7dce9] bg-white text-[#24578E]"><Handshake className="size-6" /></span>}</div>
               <div className="min-w-0"><h2 className="text-2xl font-bold leading-tight tracking-[-0.03em] text-[#14365F] sm:text-3xl">{name}</h2>{text(item, "summary") && <p className="mt-2 max-w-2xl leading-7 text-slate-600">{text(item, "summary")}</p>}</div>
               {website && <a href={website} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 self-start text-sm font-bold text-[#24578E] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24578E] sm:self-auto">Website<ArrowUpRight aria-hidden="true" className="size-4" /></a>}
             </li>;

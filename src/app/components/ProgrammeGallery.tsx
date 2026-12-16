@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Expand, Images, X } from "lucide-react";
+import { shouldOptimizePublicImage } from "@/lib/public-image";
 
 type Props = { images: string[]; title: string };
 
@@ -61,7 +62,7 @@ export function ProgrammeGallery({ images, title }: Props) {
             className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-xl bg-[#dceaf2] text-left shadow-[0_4px_16px_rgba(20,54,95,0.08)] outline-offset-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_rgba(20,54,95,0.16)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#24578E] motion-reduce:transform-none motion-reduce:transition-none sm:mb-4"
           >
             <span className={`relative block w-full ${tileRatios[index % tileRatios.length]}`}>
-              <Image src={image} alt="" fill sizes="(max-width: 640px) 48vw, (max-width: 1024px) 31vw, 24vw" unoptimized loading="lazy" className="object-cover transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none" />
+              <Image src={image} alt="" fill sizes="(max-width: 640px) 48vw, (max-width: 1024px) 31vw, 24vw" unoptimized={!shouldOptimizePublicImage(image)} loading="lazy" className="object-cover transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none" />
               <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#102d50]/65 via-transparent to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none" />
               <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 px-3 pb-3 pt-8 text-xs font-semibold text-white sm:px-4 sm:pb-4">
                 <span>Photo {String(index + 1).padStart(2, "0")}</span>
@@ -87,7 +88,7 @@ export function ProgrammeGallery({ images, title }: Props) {
           </header>
           <div className="relative flex min-h-0 flex-1 items-center justify-center bg-[#07182a] p-2 sm:p-5">
             <div className="relative h-[min(72svh,48rem)] w-full">
-              <Image src={images[activeIndex]} alt={`${title} activity photograph ${activeIndex + 1} of ${images.length}`} fill sizes="96vw" unoptimized className="object-contain" />
+              <Image src={images[activeIndex]} alt={`${title} activity photograph ${activeIndex + 1} of ${images.length}`} fill sizes="96vw" unoptimized={!shouldOptimizePublicImage(images[activeIndex])} className="object-contain" />
             </div>
             {images.length > 1 && <>
               <button type="button" onClick={() => move(-1)} aria-label="Previous photo" className="absolute left-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#07182a]/75 text-white shadow-lg transition-colors hover:bg-[#14365F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:left-6 sm:size-12"><ArrowLeft aria-hidden="true" className="size-5" /></button>

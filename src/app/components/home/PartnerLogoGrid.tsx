@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
+import { shouldOptimizePublicImage } from "@/lib/public-image";
 
 type PartnerLogo = {
   id: string;
@@ -23,7 +24,7 @@ export function PartnerLogoGrid({ partners }: { partners: PartnerLogo[] }) {
               alt={`${partner.name} logo`}
               width={220}
               height={100}
-              unoptimized
+              unoptimized={!shouldOptimizePublicImage(partner.logo)}
               loading="lazy"
               decoding="async"
               sizes="(max-width: 640px) 45vw, (max-width: 1200px) 28vw, 16vw"

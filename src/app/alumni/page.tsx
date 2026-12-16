@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, GraduationCap } from "lucide-react";
 import { getPublishedContent, type PublicContentRecord } from "@/lib/public-content";
+import { shouldOptimizePublicImage } from "@/lib/public-image";
 
 export const metadata: Metadata = { title: "CPSAR Alumni" };
 
@@ -44,7 +45,7 @@ export default async function Page() {
                 <li key={person.id} className="py-7 sm:py-9 lg:py-11">
                   <article className={`grid gap-6 sm:grid-cols-[minmax(12rem,0.7fr)_minmax(0,1.3fr)] sm:items-center sm:gap-9 lg:gap-14 ${index % 2 ? "lg:grid-cols-[minmax(0,1.3fr)_minmax(12rem,0.7fr)]" : ""}`}>
                     <div className={`relative aspect-[5/3] overflow-hidden bg-[#dcebf3] sm:aspect-[4/3] ${index % 2 ? "lg:order-2" : ""}`}>
-                      {image ? <Image src={image} alt={`Portrait of ${name}`} fill sizes="(max-width: 640px) 100vw, 38vw" unoptimized className="object-cover" /> : <div aria-hidden="true" className="flex size-full items-center justify-center text-[#24578E]"><GraduationCap className="size-10" /></div>}
+                      {image ? <Image src={image} alt={`Portrait of ${name}`} fill sizes="(max-width: 640px) 100vw, 38vw" unoptimized={!shouldOptimizePublicImage(image)} loading="lazy" className="object-cover" /> : <div aria-hidden="true" className="flex size-full items-center justify-center text-[#24578E]"><GraduationCap className="size-10" /></div>}
                     </div>
                     <div className="max-w-3xl py-1">
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-bold uppercase tracking-[0.13em] text-[#2877a7]">
