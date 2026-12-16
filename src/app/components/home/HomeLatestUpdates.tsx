@@ -46,7 +46,7 @@ export async function HomeLatestUpdates() {
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {updates.map((item) => {
             const Icon = item.kind === "event" ? CalendarDays : Newspaper;
-            return <article key={`${item.kind}-${item.id}`} className="group min-w-0 border-t-2 border-[#5BC0DE] bg-white shadow-[0_12px_34px_rgba(20,54,95,0.07)]">
+            return <article key={`${item.kind}-${item.id}`} className="group min-w-0 border-t-2 border-[#5BC0DE] bg-white shadow-[0_12px_34px_rgba(20,54,95,0.07)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(20,54,95,0.14)] motion-reduce:transform-none motion-reduce:transition-none">
               <Link href={item.href} className="flex h-full flex-col focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-[-4px] focus-visible:outline-[#5BC0DE]">
                 {item.image ? <div className="relative aspect-[16/9] overflow-hidden bg-[#e4f2f8]"><Image src={item.image} alt="" fill sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw" unoptimized className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transform-none motion-reduce:transition-none" /></div> : <div aria-hidden="true" className="flex aspect-[16/9] items-center justify-center bg-[#e6f3f8] text-[#24578E]"><Icon className="size-8" /></div>}
                 <div className="flex flex-1 flex-col p-5 sm:p-6">

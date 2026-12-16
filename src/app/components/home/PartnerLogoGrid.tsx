@@ -39,6 +39,7 @@ export function PartnerLogoGrid({ partners }: { partners: PartnerLogo[] }) {
         return (
           <motion.li
             key={partner.id}
+            data-motion-owned="true"
             initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.12 }}

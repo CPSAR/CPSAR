@@ -27,7 +27,7 @@ export async function HomeProgrammes() {
           {programmes.map((programme, index) => {
             const image = getContentGalleryImages(programme)[0];
             const href = `/programs/${encodeURIComponent(text(programme, "slug"))}`;
-            return <article key={programme.id} className={`group min-w-0 border border-[#14365F]/12 bg-[#f7fafc] ${index === 0 ? "md:row-span-2 md:flex md:flex-col lg:row-span-1" : ""}`}>
+            return <article key={programme.id} className={`group min-w-0 border border-[#14365F]/12 bg-[#f7fafc] shadow-[0_10px_28px_rgba(20,54,95,0.05)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#5BC0DE]/70 hover:shadow-[0_20px_42px_rgba(20,54,95,0.13)] motion-reduce:transform-none motion-reduce:transition-none ${index === 0 ? "md:row-span-2 md:flex md:flex-col lg:row-span-1" : ""}`}>
               <Link href={href} className="flex h-full flex-col focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-[-4px] focus-visible:outline-[#5BC0DE]">
                 <div className={`relative shrink-0 overflow-hidden bg-[#e4f2f8] ${index === 0 ? "aspect-[16/9] md:aspect-[4/3] lg:aspect-[16/10]" : "aspect-[16/10]"}`}>
                   {image ? <Image src={image} alt="" fill sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw" unoptimized className="object-cover transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none" /> : <div className="flex size-full items-center justify-center bg-[linear-gradient(145deg,#14365F,#07558E)] text-[#a9e9fa]"><BookOpenText aria-hidden="true" className="size-10" /></div>}

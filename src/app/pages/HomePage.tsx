@@ -24,15 +24,15 @@ export function HomePage() {
         <div aria-hidden="true" className="absolute -right-36 -top-48 size-[34rem] rounded-full border border-[#14365F]/10" />
         <div aria-hidden="true" className="absolute -right-16 -top-28 size-[23rem] rounded-full border border-[#14365F]/10" />
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#5BC0DE] to-transparent" />
-        <div className="relative mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16">
-          <div className="max-w-xl">
-            <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#24578E]">
+        <div className="relative mx-auto grid min-w-0 max-w-7xl gap-7 sm:gap-9 lg:grid-cols-[minmax(0,0.9fr)_minmax(20rem,1.1fr)] lg:items-center lg:gap-12 xl:gap-16">
+          <div className="min-w-0 max-w-xl">
+            <p className="mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#24578E] sm:mb-4">
               <span aria-hidden="true" className="h-px w-8 bg-[#5BC0DE]" />Listen
             </p>
-            <h2 id="home-audio-title" className="m-0 text-[clamp(2rem,3.8vw,3.5rem)] font-bold leading-[1.06] tracking-[-0.045em] [text-wrap:balance]">An introduction to CPSAR</h2>
+            <h2 id="home-audio-title" className="m-0 max-w-[14ch] text-[clamp(1.9rem,5vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.045em] [text-wrap:balance]">An introduction to CPSAR</h2>
             <p className="mt-4 max-w-md text-base leading-7 text-[#425b72]">Hear a short introduction to the association.</p>
           </div>
-          <div className="min-w-0 border-l-4 border-[#5BC0DE] bg-white p-5 text-[#14365F] shadow-[0_24px_60px_rgba(20,54,95,0.12)] sm:p-7">
+          <div className="min-w-0 rounded-xl border border-[#d4e7f0] border-l-4 border-l-[#5BC0DE] bg-white p-4 text-[#14365F] shadow-[0_24px_60px_rgba(20,54,95,0.12)] sm:rounded-2xl sm:p-6 lg:p-7">
             <div className="mb-5 flex items-center gap-4">
               <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#14365F] text-[#5BC0DE]">
                 <Headphones className="size-5" />

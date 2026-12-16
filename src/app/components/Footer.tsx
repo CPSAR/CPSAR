@@ -118,9 +118,9 @@ export function Footer() {
         </div>
 
         {/* Main footer grid */}
-        <div className="grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-12 lg:grid-cols-[minmax(0,1.7fr)_repeat(3,minmax(0,1fr))] lg:gap-12 lg:py-16">
+        <div className="grid min-w-0 gap-10 py-10 sm:gap-12 sm:py-12 lg:grid-cols-[minmax(15rem,0.9fr)_minmax(0,2.1fr)] lg:items-start lg:gap-12 lg:py-16">
           {/* Brand */}
-          <div className="col-span-full min-w-0 lg:col-span-1">
+          <div className="min-w-0">
             <Link href="/" aria-label="CPSAR home" className="mb-6 inline-flex rounded-lg outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cpsar-cyan)]">
               <span className="flex h-12 w-[200px] items-center justify-center rounded-md bg-white px-2 py-1">
                 <Image
@@ -152,32 +152,34 @@ export function Footer() {
           </div>
 
           {/* Link columns */}
-          {Object.entries(links).map(([section, items]) => (
-            <div key={section} className="min-w-0">
-              <p
-                className="mb-5 text-xs font-semibold uppercase tracking-widest text-[var(--cpsar-cyan)]"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                {section}
-              </p>
-              <ul className="space-y-3">
-                {items.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      href={item.path}
-                      className="text-sm text-white/75 underline-offset-4 transition-colors duration-200 hover:text-white hover:underline focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cpsar-cyan)]"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <nav aria-label="Footer" className="grid min-w-0 grid-cols-1 gap-8 min-[480px]:grid-cols-2 md:grid-cols-3 md:gap-6 lg:gap-8">
+            {Object.entries(links).map(([section, items]) => (
+              <div key={section} className="min-w-0">
+                <p
+                  className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--cpsar-cyan)] sm:mb-5 sm:tracking-widest"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {section}
+                </p>
+                <ul className="space-y-3">
+                  {items.map((item) => (
+                    <li key={item.label} className="min-w-0">
+                      <Link
+                        href={item.path}
+                        className="break-words text-sm text-white/75 underline-offset-4 transition-colors duration-200 hover:text-white hover:underline focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cpsar-cyan)]"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col items-start justify-between gap-4 border-t border-white/15 py-6 sm:items-center lg:flex-row lg:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-white/15 py-6 lg:flex-row lg:items-center">
           <p className="max-w-full text-xs leading-5 text-white/65 lg:max-w-[34rem]">
             © {new Date().getFullYear()} CPSAR — Clinical Psychology Students Association of Rwanda
           </p>

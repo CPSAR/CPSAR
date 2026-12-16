@@ -37,7 +37,7 @@ export function PublicScrollReveals() {
         const articles = Array.from(section.querySelectorAll<HTMLElement>("article"))
           .filter((article) => article.closest("section") === section);
         const listCards = Array.from(section.querySelectorAll<HTMLElement>("ul > li, ol > li"))
-          .filter((item) => item.closest("section") === section);
+          .filter((item) => item.closest("section") === section && !item.hasAttribute("data-motion-owned"));
         const cards = Array.from(new Set([...articles, ...listCards]));
         const aboutPage = pathname === "/about";
         const leadershipCards = pathname === "/leadership" && section.getAttribute("aria-label") === "CPSAR leadership team";
@@ -142,6 +142,12 @@ export function PublicScrollReveals() {
       observer = activeObserver;
 
       targets.forEach((element) => {
+        if (pathname === "/") {
+          const isCard = element.matches("article, li");
+          const isHeading = element.matches("h2, header");
+          const hasSideDirection = element.dataset.revealDirection === "left" || element.dataset.revealDirection === "right";
+          element.dataset.homeMotion = isCard ? "card" : isHeading ? "heading" : hasSideDirection ? "column" : "section";
+        }
         element.classList.add(REVEAL_CLASS);
         observer?.observe(element);
       });
@@ -154,6 +160,7 @@ export function PublicScrollReveals() {
         element.classList.remove(REVEAL_CLASS, VISIBLE_CLASS);
         element.style.removeProperty("--cpsar-reveal-delay");
         delete element.dataset.revealDirection;
+        delete element.dataset.homeMotion;
       });
     };
   }, [pathname]);

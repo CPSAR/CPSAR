@@ -13,7 +13,7 @@ export function HomeWorkAreas() {
           <p className="max-w-xl leading-7 text-[#425b72] lg:justify-self-end">These priorities are set out in CPSAR’s mission and guide the association’s work.</p>
         </header>
         <ol className="divide-y divide-[#14365F]/15">
-          {areas.map((area) => <li key={area.number} className="group grid gap-3 border-l-2 border-transparent py-6 pl-4 transition-[border-color,background-color,padding] duration-300 hover:border-[#5BC0DE] hover:bg-white/70 sm:grid-cols-[4rem_minmax(12rem,0.7fr)_minmax(0,1fr)] sm:items-baseline sm:gap-6 sm:pl-5 lg:py-8 motion-reduce:transition-none">
+          {areas.map((area) => <li key={area.number} className="group grid gap-3 border-l-2 border-transparent py-6 pl-4 transition-[border-color,background-color,padding,transform] duration-300 hover:translate-x-1 hover:border-[#5BC0DE] hover:bg-white/70 sm:grid-cols-[4rem_minmax(12rem,0.7fr)_minmax(0,1fr)] sm:items-baseline sm:gap-6 sm:pl-5 lg:py-8 motion-reduce:transform-none motion-reduce:transition-none">
             <span className="text-2xl font-semibold tracking-[-0.04em] text-[#2877a7] transition-colors group-hover:text-[#14365F] sm:text-3xl">{area.number}</span>
             <h3 className="text-xl font-bold leading-snug sm:text-2xl">{area.title}</h3>
             <p className="max-w-2xl leading-7 text-[#425b72]">{area.text}</p>

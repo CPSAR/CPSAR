@@ -161,6 +161,26 @@
     transform: translate3d(0, 36px, 0) scale(0.97);
   }
 
+  /* Homepage motion is slightly more deliberate; the hero is never a reveal target. */
+  .cpsar-scroll-reveal[data-home-motion="heading"] {
+    transform: translate3d(0, 16px, 0);
+    transition-duration: 560ms;
+  }
+
+  .cpsar-scroll-reveal[data-home-motion="section"] {
+    transform: translate3d(0, 22px, 0);
+    transition-duration: 680ms;
+  }
+
+  .cpsar-scroll-reveal[data-home-motion="column"] {
+    transition-duration: 720ms;
+  }
+
+  .cpsar-scroll-reveal[data-home-motion="card"] {
+    transform: translate3d(0, 28px, 0) scale(0.985);
+    transition-duration: 680ms;
+  }
+
   .cpsar-scroll-reveal-visible {
     opacity: 1;
     transform: translate3d(0, 0, 0);
