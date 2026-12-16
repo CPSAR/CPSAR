@@ -73,21 +73,13 @@ export default async function Page() {
         <div className="mx-auto max-w-[1440px] px-[var(--cpsar-page-gutter)] py-14 sm:py-20 lg:py-24">
         {lead ? (
           <>
-            <div className="mb-9 grid gap-5 border-b border-[#c7dce9] pb-8 sm:mb-12 sm:pb-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:items-end lg:gap-10">
-              <div>
-                <p className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-[#24578E]"><span aria-hidden="true" className="h-px w-8 bg-[#5BC0DE]" />Leadership profile</p>
-                <h2 className="mt-3 max-w-xl text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-[#173a60] sm:text-4xl" style={{ fontFamily: "var(--font-display)" }}>{text(lead, "name")}</h2>
-              </div>
-              <p className="max-w-2xl leading-7 text-slate-600 sm:justify-self-end">{members.length} leadership {members.length === 1 ? "profile" : "profiles"} published.</p>
-            </div>
-
-            <article className="group grid overflow-hidden rounded-[1.5rem] border border-[#c6e2ed] bg-white shadow-[0_18px_48px_rgba(18,44,75,0.12)] lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+            <article aria-label={`Featured leadership profile: ${text(lead, "name")}`} className="group grid overflow-hidden rounded-[1.5rem] border border-[#c6e2ed] bg-white shadow-[0_18px_48px_rgba(18,44,75,0.12)] transition-[border-color,box-shadow] duration-300 hover:border-[#5BC0DE] hover:shadow-[0_24px_58px_rgba(18,44,75,0.17)] motion-reduce:transition-none lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
               <Portrait member={lead} priority featured />
               <div className="relative flex flex-col justify-center p-7 sm:p-10 lg:p-12 xl:p-14">
                 <div aria-hidden="true" className="absolute right-0 top-0 h-full w-1.5 bg-[linear-gradient(180deg,#5BC0DE,#24578E)]" />
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#2877a7]">Profile 01</p>
+                <p className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-[#2877a7]"><span aria-hidden="true" className="h-px w-8 bg-[#5BC0DE]" />Featured profile</p>
                 {text(lead, "role") && <p className="mt-6 text-sm font-bold uppercase tracking-[0.09em] text-[#2877a7]">{text(lead, "role")}</p>}
-                <h3 className="mt-3 text-3xl font-bold leading-[1.12] tracking-[-0.025em] text-[#173a60] sm:text-4xl" style={{ fontFamily: "var(--font-display)" }}>{text(lead, "name")}</h3>
+                <h2 className="mt-3 max-w-xl text-3xl font-bold leading-[1.12] tracking-[-0.025em] text-[#173a60] sm:text-4xl" style={{ fontFamily: "var(--font-display)" }}>{text(lead, "name")}</h2>
                 {text(lead, "bio") && <p className="mt-5 max-w-xl whitespace-pre-wrap text-base leading-8 text-slate-600 sm:text-lg">{text(lead, "bio")}</p>}
               </div>
             </article>
