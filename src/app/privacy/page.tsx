@@ -5,7 +5,7 @@ import { LegalPage, LegalSection } from "@/app/legal/LegalPage";
 export const metadata: Metadata = { title: "Privacy Policy" };
 
 export default function PrivacyPage() {
-  return <LegalPage title="Privacy Policy" lead="How CPSAR handles information when you visit this website, contact us, subscribe, or use a self-check questionnaire.">
+  return <LegalPage updated="24 December 2026" title="Privacy Policy" lead="How CPSAR handles information when you visit this website, contact us, subscribe, or use a self-check questionnaire.">
     <LegalSection title="Information you choose to share">
       <p><strong>Contact messages:</strong> If you use the contact form, we receive your name, email address, subject, and message so we can respond.</p>
       <p><strong>Newsletter:</strong> If you subscribe, we receive your email address to send CPSAR updates. You can ask us to remove it using the contact page.</p>
@@ -21,8 +21,12 @@ export default function PrivacyPage() {
     <LegalSection title="Your choices and requests">
       <p>You may ask CPSAR to access, correct, or delete information you submitted, or to stop newsletter emails. Use the <Link href="/contact" className="font-semibold text-[#1c6795] underline underline-offset-4">contact page</Link> and tell us how to reach you. We may need to verify a request before acting on it.</p>
     </LegalSection>
-    <LegalSection title="Cookies and external links">
-      <p>This website may use essential browser storage or similar technology to operate features such as secure administrator sessions. Links to external websites are governed by those websites’ own privacy practices. Do not include sensitive health details in a message unless you are comfortable sharing them with CPSAR.</p>
+    <LegalSection id="cookies" title="Cookies and external links">
+      <p><strong>Essential:</strong> We store your cookie choice for six months, and remember event announcements you have closed. Signed-in CPSAR administrators also need secure session cookies. We do not use advertising or tracking cookies.</p>
+      <p><strong>With your permission:</strong> The map on our contact page comes from Google Maps, which may set its own cookies. It loads only if you choose “Accept all” or “Show the map”.</p>
+      <p><strong>Videos:</strong> Some programme videos may be hosted by YouTube or Vimeo. The player loads only when you press play, and that service may then store information in your browser. A preview picture may come from the same service.</p>
+      <p>You can change your choice at any time with “Cookie settings” at the bottom of every page. Cookies that Google has already set can be removed in your browser’s settings.</p>
+      <p>Links to external websites are governed by those websites’ own privacy practices. Do not include sensitive health details in a message unless you are comfortable sharing them with CPSAR.</p>
     </LegalSection>
     <LegalSection title="Updates and contact">
       <p>We may update this notice when website features or information practices change. The date above shows when this page was last updated. For privacy questions or requests, contact CPSAR through the <Link href="/contact" className="font-semibold text-[#1c6795] underline underline-offset-4">contact page</Link>.</p>

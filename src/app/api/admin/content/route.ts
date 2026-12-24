@@ -70,6 +70,13 @@ function normalizeRecord(collection: keyof typeof cmsCollections, input: Record<
       output[field] = safeUrl;
       continue;
     }
+    if (collection === "impact" && field === "value" && (text.length > 20 || !/\d/.test(text))) {
+      return { error: "Enter a figure of up to 20 characters, such as 1,200+." };
+    }
+    if (collection === "impact" && ((field === "label" && text.length > 80) || (field === "note" && text.length > 160))) {
+      return { error: `${field} is too long.` };
+    }
+    if (field === "short_summary" && text.length > 160) return { error: "Keep the one-sentence text under 160 characters." };
     if (field === "slug" && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(text)) {
       return { error: "Slug must use lowercase letters, numbers, and hyphens." };
     }
@@ -78,6 +85,10 @@ function normalizeRecord(collection: keyof typeof cmsCollections, input: Record<
 
   for (const field of config.required) {
     if (typeof output[field] !== "string" || !output[field]) return { error: `${field} is required.` };
+  }
+
+  if (collection === "events" && typeof output.ends_at === "string" && typeof output.starts_at === "string" && Date.parse(output.ends_at) <= Date.parse(output.starts_at)) {
+    return { error: "The event must end after it starts." };
   }
 
   if (collection === "programme_videos") {
@@ -107,17 +118,25 @@ function normalizeRecord(collection: keyof typeof cmsCollections, input: Record<
   return { data: output };
 }
 
+/** Programmes stay editable before the migration that adds short_summary has been run. */
+function dropMissingShortSummary(error: { code?: string } | null, data: Record<string, unknown>) {
+  if (error?.code !== "PGRST204" || data.short_summary !== "") return false;
+  return delete data.short_summary;
+}
+
 function revalidateCollection(collection: keyof typeof cmsCollections) {
   const paths: Partial<Record<keyof typeof cmsCollections, string[]>> = {
-    programmes: ["/programs", "/programs/[slug]", "/"],
+    programmes: ["/programs", "/"],
     programme_videos: ["/programs"],
-    events: ["/events", "/events/[slug]", "/"],
+    events: ["/events", "/"],
     articles: ["/news", "/"],
-    resources: ["/resources", "/"],
-    team: ["/leadership", "/about"],
+    resources: ["/resources", "/research"],
+    team: ["/leadership", "/"],
     partners: ["/partners", "/"],
-    testimonials: ["/", "/alumni"],
+    testimonials: ["/"],
     alumni: ["/alumni"],
+    gallery: ["/gallery"],
+    impact: ["/"],
   };
   for (const path of paths[collection] ?? []) revalidatePath(path);
 }
@@ -136,7 +155,7 @@ export async function GET(request: Request) {
   if (!isCmsCollection(collection)) return NextResponse.json({ error: "Unknown content type." }, { status: 400 });
 
   const config = cmsCollections[collection];
-  const orderColumn = collection === "team" || collection === "partners" || collection === "programme_videos" ? "display_order" : "created_at";
+  const orderColumn = collection === "impact" || collection === "team" || collection === "partners" || collection === "programme_videos" ? "display_order" : "created_at";
   const { data, error } = await auth.session.client.from(config.table).select("*").order(orderColumn, { ascending: orderColumn === "display_order" }).limit(200);
   if (error) return NextResponse.json({ error: "Could not load content. Check that the CMS migration has been applied." }, { status: 503 });
   if (collection === "programme_videos") {
@@ -158,7 +177,9 @@ export async function POST(request: Request) {
   }
   const normalized = normalizeRecord(collection, parsed.value.data as Record<string, unknown>);
   if ("error" in normalized) return NextResponse.json({ error: normalized.error }, { status: 400 });
-  const { data, error } = await auth.session.client.from(cmsCollections[collection].table).insert(normalized.data).select("*").single();
+  const insert = () => auth.session.client.from(cmsCollections[collection].table).insert(normalized.data).select("*").single();
+  let { data, error } = await insert();
+  if (dropMissingShortSummary(error, normalized.data)) ({ data, error } = await insert());
   if (error) {
     console.error("Admin content insert failed", { collection, code: error.code, message: error.message });
     return NextResponse.json({ error: error.code === "23505" ? "That slug is already in use." : `Could not save this item${error.code ? ` (${error.code})` : ""}. Check that the latest CMS database migration has been applied.` }, { status: 400 });
@@ -182,7 +203,9 @@ export async function PATCH(request: Request) {
   const previousVideo = collection === "programme_videos"
     ? await auth.session.client.from("programme_video_highlights").select("storage_path,poster_path").eq("id", id).maybeSingle()
     : null;
-  const { data, error } = await auth.session.client.from(cmsCollections[collection].table).update(normalized.data).eq("id", id).select("*").single();
+  const update = () => auth.session.client.from(cmsCollections[collection].table).update(normalized.data).eq("id", id).select("*").single();
+  let { data, error } = await update();
+  if (dropMissingShortSummary(error, normalized.data)) ({ data, error } = await update());
   if (error) {
     console.error("Admin content update failed", { collection, code: error.code, message: error.message });
     return NextResponse.json({ error: error.code === "23505" ? "That slug is already in use." : `Could not update this item${error.code ? ` (${error.code})` : ""}. Check that the latest CMS database migration has been applied.` }, { status: 400 });

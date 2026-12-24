@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PublicPageHeader } from "@/app/components/PublicPageHeader";
 import { ResearchLibrary } from "@/app/components/ResearchLibrary";
 import { getPublishedContent, type PublicContentRecord } from "@/lib/public-content";
 
@@ -35,21 +36,9 @@ export default async function ResearchPage() {
 
   return (
     <main className="bg-[#eaf4f9] text-[#173a60]">
-      <header className="border-b border-[#c7dce9] bg-[#eaf4f9]">
-        <div className="cpsar-page-header-space mx-auto grid max-w-[1440px] gap-8 px-[var(--cpsar-page-gutter)] lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end lg:gap-16">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2877a7]">CPSAR · Academic record</p>
-            <h1 className="mt-5 max-w-4xl text-[clamp(2.7rem,5.2vw,5.2rem)] font-bold leading-[0.98] tracking-[-0.05em] text-[#14365F] [text-wrap:balance]">Research &amp; publications</h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">Published research, academic resources, and conference contributions listed by CPSAR.</p>
-          </div>
-          <div className="border-l-2 border-[#5BC0DE] pl-5">
-            <p className="text-3xl font-semibold tracking-tight text-[#14365F]">{publications.length.toString().padStart(2, "0")}</p>
-            <p className="mt-1 text-sm leading-6 text-slate-600">published {publications.length === 1 ? "record" : "records"}</p>
-          </div>
-        </div>
-      </header>
-      <section aria-label="CPSAR research publications" className="mx-auto max-w-[1200px] px-[var(--cpsar-page-gutter)] py-8 sm:py-12 lg:py-16">
-        <ResearchLibrary publications={publications} />
+      <PublicPageHeader title="Research and publications" description="Student research, academic publications and conference contributions from CPSAR." />
+      <section aria-label="CPSAR research publications" className="cpsar-container cpsar-section-space">
+        {publications.length ? <ResearchLibrary publications={publications} /> : <div className="py-4 sm:py-8"><h2 className="cpsar-type-section font-bold text-[#14365F]">No publications yet</h2><p className="mt-2 leading-7 text-[#425b72]">CPSAR research will be listed here as it is published.</p></div>}
       </section>
     </main>
   );

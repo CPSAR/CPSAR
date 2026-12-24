@@ -18,7 +18,7 @@ export function AdminDashboard() {
   }, []);
 
   return <>
-    <header className="mb-8"><p className="text-sm font-semibold uppercase tracking-wider text-[#24578E]">Website management</p><h1 className="mt-1 text-3xl font-bold">Overview</h1><p className="mt-2 text-slate-600">A live snapshot of published content and visitor enquiries.</p></header>
+    <header className="mb-8"><p className="text-sm font-semibold uppercase tracking-wider text-[#24578E]">Website management</p><h1 className="cpsar-type-page mt-1 font-bold">Overview</h1><p className="mt-2 text-slate-600">A live snapshot of published content and visitor enquiries.</p></header>
     {error && <p role="alert" className="mb-5 rounded-lg bg-red-50 p-4 text-red-800">{error}</p>}
     {!stats && !error && <p role="status" className="mb-5 text-slate-600">Loading website activity…</p>}
     <section aria-label="Website statistics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -26,7 +26,7 @@ export function AdminDashboard() {
       <Stat title="Newsletter subscribers" count={stats?.subscribers} href="/admin/subscribers" />
       {Object.entries(cmsCollections).map(([key, item]) => <Stat key={key} title={`Published ${item.label.toLowerCase()}`} count={stats?.content[key]} href={`/admin/${key}`} />)}
     </section>
-    <section className="mt-8 rounded-xl bg-white p-6 shadow-sm"><h2 className="text-lg font-bold">Quick actions</h2><div className="mt-4 flex flex-wrap gap-3"><Link className="rounded-lg bg-[#24578E] px-4 py-2 text-white" href="/admin/events">Manage events</Link><Link className="rounded-lg border border-slate-300 px-4 py-2" href="/admin/articles">Write an article</Link><Link className="rounded-lg border border-slate-300 px-4 py-2" href="/admin/resources">Add a resource</Link></div></section>
+    <section className="mt-8 rounded-xl bg-white p-6 shadow-sm"><h2 className="cpsar-type-section font-bold">Quick actions</h2><div className="mt-4 flex flex-wrap gap-3"><Link className="rounded-lg bg-[#24578E] px-4 py-2 text-white" href="/admin/events">Manage events</Link><Link className="rounded-lg border border-slate-300 px-4 py-2" href="/admin/articles">Write an article</Link><Link className="rounded-lg border border-slate-300 px-4 py-2" href="/admin/resources">Add a resource</Link></div></section>
   </>;
 }
 

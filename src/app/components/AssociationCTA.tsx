@@ -23,10 +23,10 @@ export function AssociationCTA({
 }: AssociationCTAProps) {
   return (
     <section className="bg-[#173a60] text-white">
-      <div className="mx-auto grid max-w-[1440px] gap-7 px-[var(--cpsar-page-gutter)] py-12 sm:py-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-10">
+      <div className="cpsar-container grid gap-7 py-12 sm:py-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-10">
         <div className="min-w-0 max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9be0f5]">{eyebrow}</p>
-          <h2 className="mt-3 text-2xl font-bold leading-tight tracking-[-0.03em] sm:text-3xl">{title}</h2>
+          <p className="text-sm font-semibold text-[#9be0f5]">{eyebrow}</p>
+          <h2 className="cpsar-type-section mt-3 font-bold ">{title}</h2>
           <p className="mt-3 max-w-2xl leading-7 text-blue-100">{description}</p>
         </div>
         <div className="grid min-w-0 grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">

@@ -1,8 +1,14 @@
 export const cmsCollections = {
+  impact: {
+    label: "Impact numbers",
+    table: "impact_stats",
+    fields: ["value", "label", "note", "display_order", "published"],
+    required: ["value", "label"],
+  },
   programmes: {
     label: "Programmes",
     table: "programmes",
-    fields: ["title", "slug", "summary", "body", "gallery_images", "published"],
+    fields: ["title", "slug", "short_summary", "summary", "body", "gallery_images", "published"],
     required: ["title", "slug"],
   },
   events: {

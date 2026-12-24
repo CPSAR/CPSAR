@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/site";
 import { getPublishedContent } from "@/lib/public-content";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://cpsar.vercel.app";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [programmes, events, articles] = await Promise.all([
@@ -10,7 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getPublishedContent("news_articles", 500),
   ]);
 
-  const staticPaths = ["", "/about", "/programs", "/events", "/news", "/resources", "/research", "/leadership", "/membership", "/partners", "/alumni", "/contact", "/donate", "/privacy", "/terms", "/accessibility"];
+  const staticPaths = ["", "/about", "/programs", "/events", "/gallery", "/news", "/resources", "/self-check", "/research", "/leadership", "/membership", "/partners", "/alumni", "/contact", "/donate", "/privacy", "/terms", "/accessibility"];
   const staticEntries: MetadataRoute.Sitemap = staticPaths.map((path) => ({
     url: `${siteUrl}${path}`,
     changeFrequency: path === "" ? "weekly" : "monthly",

@@ -1,48 +1,54 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpenText } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { getPublishedContent, type PublicContentRecord } from "@/lib/public-content";
 import { getContentGalleryImages } from "@/lib/programme-images";
 import { shouldOptimizePublicImage } from "@/lib/public-image";
+import { BrandMark } from "../BrandMark";
 
 function text(item: PublicContentRecord, field: string) {
   return typeof item[field] === "string" ? item[field] as string : "";
+}
+
+/** The one-line text from the admin area, or the first full sentence of the summary. */
+function oneSentence(item: PublicContentRecord) {
+  const summary = text(item, "summary").trim();
+  return text(item, "short_summary").trim() || (summary.match(/^[\s\S]+?[.!?](?=\s|$)/)?.[0] ?? summary);
 }
 
 export async function HomeProgrammes() {
   const programmes = (await getPublishedContent("programmes", 100))
     .sort((a, b) => Number(a.display_order ?? 0) - Number(b.display_order ?? 0))
     .filter((item) => text(item, "title") && text(item, "slug"))
-    .slice(0, 3);
+    .slice(0, 4);
 
   if (!programmes.length) return null;
 
   return (
-    <section aria-labelledby="home-programmes-title" className="cpsar-section-space bg-white px-[var(--cpsar-page-gutter)] text-[#14365F]">
-      <div className="mx-auto max-w-7xl">
-        <header className="mb-8 flex flex-col gap-4 border-b border-[#14365F]/15 pb-6 sm:mb-10 sm:flex-row sm:items-end sm:justify-between sm:pb-8">
-          <div><p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-[#2877a7]"><span aria-hidden="true" className="h-px w-8 bg-[#5BC0DE]" />CPSAR in practice</p><h2 id="home-programmes-title" className="mt-3 text-[clamp(2rem,4vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.04em]">Programmes in action.</h2></div>
-          <Link href="/programs" className="inline-flex min-h-11 items-center gap-2 self-start font-semibold text-[#24578E] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14365F] sm:self-auto">All programmes <ArrowRight aria-hidden="true" className="size-4" /></Link>
+    <section aria-labelledby="home-programmes-title" className="cpsar-section-space overflow-x-clip bg-white text-[#14365F]">
+      <div className="cpsar-container">
+        <header className="mb-[var(--cpsar-space-stack)] flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div><h2 id="home-programmes-title" className="cpsar-type-section font-bold">What we do</h2><p className="mt-3 max-w-2xl leading-7 text-[#425b72]">Our programmes run through the year, on campuses and in communities.</p></div>
+          <Link href="/programs" className="inline-flex min-h-11 shrink-0 whitespace-nowrap items-center gap-2 self-start font-semibold text-[#24578E] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14365F] sm:self-auto">All programmes <ArrowRight aria-hidden="true" className="size-4" /></Link>
         </header>
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {/* Phones swipe sideways. From tablets up, the first programme leads and the rest sit beside it. */}
+        <ul className="cpsar-swipe md:grid md:grid-cols-2 md:gap-x-[var(--cpsar-space-split)] md:gap-y-[var(--cpsar-space-grid)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
           {programmes.map((programme, index) => {
             const image = getContentGalleryImages(programme)[0];
-            const href = `/programs/${encodeURIComponent(text(programme, "slug"))}`;
-            return <article key={programme.id} className={`group min-w-0 border border-[#14365F]/12 bg-[#f7fafc] shadow-[0_10px_28px_rgba(20,54,95,0.05)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#5BC0DE]/70 hover:shadow-[0_20px_42px_rgba(20,54,95,0.13)] motion-reduce:transform-none motion-reduce:transition-none ${index === 0 ? "md:row-span-2 md:flex md:flex-col lg:row-span-1" : ""}`}>
-              <Link href={href} className="flex h-full flex-col focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-[-4px] focus-visible:outline-[#5BC0DE]">
-                <div className={`relative shrink-0 overflow-hidden bg-[#e4f2f8] ${index === 0 ? "aspect-[16/9] md:aspect-[4/3] lg:aspect-[16/10]" : "aspect-[16/10]"}`}>
-                  {image ? <Image src={image} alt="" fill sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw" unoptimized={!shouldOptimizePublicImage(image)} className="object-cover transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none" /> : <div className="flex size-full items-center justify-center bg-[linear-gradient(145deg,#14365F,#07558E)] text-[#a9e9fa]"><BookOpenText aria-hidden="true" className="size-10" /></div>}
+            const lead = index === 0;
+            return <li key={programme.id} className={`min-w-0 ${lead ? "md:row-span-3" : "md:border-b md:border-[#c7dce9] md:pb-[var(--cpsar-space-grid)] md:last:border-b-0 md:last:pb-0"}`}>
+              <Link href={`/programs/${encodeURIComponent(text(programme, "slug"))}`} className={`group flex h-full flex-col rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14365F] ${lead ? "" : "md:flex-row md:items-center md:gap-5 lg:gap-7"}`}>
+                <div className={`relative w-full shrink-0 overflow-hidden rounded-2xl bg-[#eaf4f9] aspect-[4/3] ${lead ? "md:aspect-auto md:min-h-[20rem] md:flex-1" : "md:aspect-square md:w-32 lg:aspect-[4/3] lg:w-44"}`}>
+                  {image ? <Image src={image} alt="" fill sizes={lead ? "(max-width: 767px) 82vw, 55vw" : "(max-width: 767px) 82vw, 12rem"} unoptimized={!shouldOptimizePublicImage(image)} className="cpsar-photo-zoom object-cover" /> : <BrandMark className="absolute inset-0 m-auto w-1/2 text-[#24578E]" />}
                 </div>
-                <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#2877a7]">Programme {String(index + 1).padStart(2, "0")}</p>
-                  <h3 className="mt-3 text-xl font-bold leading-snug sm:text-2xl">{text(programme, "title")}</h3>
-                  {text(programme, "summary") && <p className="mt-3 line-clamp-3 leading-7 text-[#425b72]">{text(programme, "summary")}</p>}
-                  <span className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-[#24578E]">Explore programme <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transform-none" /></span>
+                <div className={`mt-5 min-w-0 ${lead ? "" : "md:mt-0"}`}>
+                  <h3 className={`font-bold underline-offset-4 group-hover:underline ${lead ? "cpsar-type-card md:text-[length:var(--cpsar-type-section)] md:leading-tight" : "cpsar-type-card"}`}>{text(programme, "title")}</h3>
+                  {oneSentence(programme) && <p className={`mt-2 leading-7 text-[#425b72] ${lead ? "md:text-lg" : ""}`}>{oneSentence(programme)}</p>}
                 </div>
               </Link>
-            </article>;
+            </li>;
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );

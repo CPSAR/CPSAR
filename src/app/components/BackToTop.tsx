@@ -22,10 +22,10 @@ export function BackToTop() {
           exit={{ opacity: 0, scale: 0.8 }}
           transition={{ duration: 0.2 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-6 right-6 z-40 w-10 h-10 bg-[#24578E] text-white flex items-center justify-center hover:bg-[#71C0DF] transition-colors shadow-lg"
+          className="fixed bottom-5 right-4 z-40 flex size-12 items-center justify-center rounded-full bg-[#24578E] text-white shadow-lg ring-2 ring-white/70 transition-colors hover:bg-[#14365F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24578E] sm:bottom-6 sm:right-6"
           aria-label="Back to top"
         >
-          <ArrowUp className="w-4 h-4" />
+          <ArrowUp aria-hidden="true" className="size-5" />
         </motion.button>
       )}
     </AnimatePresence>

@@ -13,7 +13,9 @@ export async function GET(request: Request) {
   const counts = await Promise.all([
     ...Object.entries(tables).map(async ([key, table]) => {
       const { count, error } = await session.client.from(table).select("id", { count: "exact", head: true }).eq("published", true);
-      return [key, error ? null : count] as const;
+      // Impact numbers arrived later, so the overview still works before that migration is run.
+      const value = error ? null : count;
+      return [key, key === "impact" ? value ?? 0 : value] as const;
     }),
     session.client.from("contact_messages").select("id", { count: "exact", head: true }).is("read_at", null),
     session.client.from("newsletter_subscribers").select("email", { count: "exact", head: true }),

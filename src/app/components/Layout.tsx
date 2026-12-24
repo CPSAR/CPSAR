@@ -3,10 +3,12 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useCookieConsent } from "@/lib/cookie-consent";
 import { Navigation } from "./Navigation";
 import { Footer } from "./Footer";
 import { BackToTop } from "./BackToTop";
-import { PublicScrollReveals } from "./PublicScrollReveals";
+import { CookieBanner } from "./CookieBanner";
+import { EventAnnouncement } from "./EventAnnouncement";
 
 function ScrollProgress() {
   const [progress, setProgress] = useState(0);
@@ -35,8 +37,10 @@ function ScrollProgress() {
 export function Layout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
-  const desktopHeaderOverlapRoutes = ["/about", "/leadership", "/membership", "/programs", "/events", "/resources", "/partners", "/news", "/search", "/alumni", "/contact", "/donate", "/privacy", "/terms", "/accessibility"];
-  const needsDesktopHeaderOffset = desktopHeaderOverlapRoutes.some((route) => pathname === route || pathname.startsWith(`${route}/`));
+  const consent = useCookieConsent();
+  /** One floating message at a time: announcements wait until the cookie choice is made. */
+  const cookieChoiceMade = consent === "all" || consent === "essential";
+  const needsHeaderOffset = pathname !== "/";
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -54,13 +58,12 @@ export function Layout({ children }: { children: ReactNode }) {
         Skip to main content
       </a>
       <Navigation />
-      <PublicScrollReveals />
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={pathname}
           id="maincontent"
           tabIndex={-1}
-          className={`flex-1 scroll-mt-24 overflow-x-clip outline-none ${needsDesktopHeaderOffset ? "pt-[6.75rem] min-[1200px]:pt-28" : ""}`}
+          className={`min-w-0 flex-1 outline-none ${needsHeaderOffset ? "pt-[var(--cpsar-header-height)]" : ""}`}
           initial={reduceMotion ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
@@ -70,7 +73,9 @@ export function Layout({ children }: { children: ReactNode }) {
         </motion.div>
       </AnimatePresence>
       <Footer />
-      <BackToTop />
+      {cookieChoiceMade && <EventAnnouncement />}
+      {cookieChoiceMade && <BackToTop />}
+      <CookieBanner />
     </div>
   );
 }

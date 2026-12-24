@@ -1,6 +1,22 @@
 @custom-variant dark (&:is(.dark *));
 
+@theme {
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.6;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+}
+
 :root {
+  /* Type scale: each step grows smoothly from a 320px phone to a desktop. */
+  --cpsar-type-hero: clamp(2.125rem, 0.555rem + 3.27vw, 3.5rem);
+  --cpsar-type-page: clamp(2rem, 1.6rem + 1.8vw, 3.125rem);
+  --cpsar-type-section: clamp(1.625rem, 1.4rem + 1.05vw, 2.375rem);
+  --cpsar-type-card: clamp(1.1875rem, 1.13rem + 0.3vw, 1.375rem);
+  --cpsar-type-subheading: clamp(1.0625rem, 1.03rem + 0.18vw, 1.1875rem);
+  --cpsar-type-metric: clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem);
   --cpsar-navy: #14365F;
   --cpsar-navy-light: #24578E;
   --cpsar-light-blue: #5BC0DE;
@@ -9,10 +25,18 @@
   --cpsar-gold: #F59E0B;
   --cpsar-emerald: #10B981;
   --cpsar-rose: #F43F5E;
-  --cpsar-page-gutter: clamp(1rem, 3.5vw, 2.5rem);
-  --cpsar-space-section: clamp(3.5rem, 6vw, 5.5rem);
-  --cpsar-space-section-compact: clamp(2.5rem, 4.5vw, 3.5rem);
-  --font-size: 16px;
+  /* Spacing scale: section > split > stack > grid > card. Use these instead of one-off values. */
+  --cpsar-page-gutter: clamp(1.125rem, 0.5rem + 2.8vw, 3rem);
+  --cpsar-page-width: 86rem;
+  --cpsar-space-section: clamp(3.25rem, 2.3rem + 4.2vw, 6.5rem);
+  --cpsar-space-section-compact: clamp(2.5rem, 2rem + 2.2vw, 4rem);
+  --cpsar-space-split: clamp(2rem, 1rem + 4vw, 5rem);
+  --cpsar-space-stack: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
+  --cpsar-space-grid: clamp(1rem, 0.8rem + 0.8vw, 1.75rem);
+  --cpsar-space-card: clamp(1.25rem, 1.05rem + 0.8vw, 2rem);
+  --cpsar-nav-height: 4rem;
+  --cpsar-topbar-height: 2.75rem;
+  --cpsar-header-height: calc(var(--cpsar-nav-height) + var(--cpsar-topbar-height));
   --background: #ffffff;
   --foreground: #0a0a0a;
   --card: #ffffff;
@@ -52,6 +76,18 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+}
+
+@media (max-width: 374px) {
+  :root {
+    --cpsar-type-hero: 1.875rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --cpsar-nav-height: 4.5rem;
+  }
 }
 
 .dark {
@@ -146,8 +182,19 @@
   * These are in @layer base, so Tailwind utility classes (like text-sm, text-lg) automatically override them.
   */
 
+  /* A percentage keeps the visitor's own browser text size. Everything is in rem, so type,
+     spacing and page width grow together on large monitors instead of staying laptop-sized. */
   html {
-    font-size: var(--font-size);
+    font-size: 100%;
+    scroll-padding-top: calc(var(--cpsar-nav-height) + 1.5rem);
+  }
+
+  @media (min-width: 1800px) {
+    html { font-size: 112.5%; }
+  }
+
+  @media (min-width: 2300px) {
+    html { font-size: 131.25%; }
   }
 
   h1,

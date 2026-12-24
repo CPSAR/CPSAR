@@ -1,9 +1,21 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { siteUrl } from "@/lib/site";
 import { Layout } from "./components/Layout";
 import "../styles/index.css";
 
+const montserrat = localFont({
+  src: "./fonts/montserrat-latin-wght-normal.woff2",
+  weight: "100 900",
+  variable: "--font-montserrat",
+  display: "swap",
+});
+
+/** Rebuild cached pages at most once a minute, so events and scheduled news change on time. */
+export const revalidate = 60;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.cpsarwanda.org"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "CPSAR | Clinical Psychology Students Association of Rwanda",
     template: "%s | CPSAR",
@@ -29,7 +41,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={montserrat.variable}>
       <body>
         <Layout>{children}</Layout>
       </body>

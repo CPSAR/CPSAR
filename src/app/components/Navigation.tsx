@@ -26,31 +26,34 @@ type NavLink = {
 const navLinks: NavLink[] = [
   { name: "Home", path: "/" },
   {
-    name: "About Us",
+    name: "About",
     path: "/about",
     children: [
-      { name: "Our Story", path: "/about" },
+      { name: "Our story", path: "/about" },
       { name: "Leadership", path: "/leadership" },
-      { name: "Membership", path: "/membership" },
+      { name: "Partners", path: "/partners" },
+      { name: "Alumni", path: "/alumni" },
     ],
   },
   {
-    name: "Our Work & Services",
+    name: "Our work",
     path: "/programs",
     children: [
       { name: "Programmes", path: "/programs" },
       { name: "Events", path: "/events" },
-      { name: "Research & Publications", path: "/research" },
-      { name: "Resources", path: "/resources" },
-      { name: "Partners", path: "/partners" },
+      { name: "Research & publications", path: "/research" },
+      { name: "Gallery", path: "/gallery" },
     ],
   },
   {
-    name: "News & Updates",
-    path: "/news",
-    children: [{ name: "Latest News", path: "/news" }],
+    name: "Resources",
+    path: "/resources",
+    children: [
+      { name: "Self-check tools", path: "/self-check" },
+      { name: "Study materials", path: "/resources" },
+    ],
   },
-  { name: "Alumni", path: "/alumni" },
+  { name: "News", path: "/news" },
   { name: "Contact", path: "/contact" },
 ];
 
@@ -113,7 +116,7 @@ function isCurrentLink(pathname: string, link: NavLink) {
 export function Navigation() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const [isHidden, setIsHidden] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const isHomePage = pathname === "/";
@@ -124,24 +127,30 @@ export function Navigation() {
   }, [pathname]);
 
   useEffect(() => {
-    let previousY = window.scrollY;
-    const updateScrollState = () => {
-      const currentY = window.scrollY;
-      if (isHomePage || isMobileOpen || currentY <= 96) {
-        setIsHidden(false);
-      } else if (currentY > previousY + 4) {
-        setIsHidden(true);
-      } else if (currentY < previousY - 4) {
-        setIsHidden(false);
-      }
-
-      previousY = currentY;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeMobileMenu = () => {
+      if (desktop.matches) setIsMobileOpen(false);
+    };
+    const onHistoryNavigation = () => {
+      setIsMobileOpen(false);
+      setActiveDropdown(null);
     };
 
+    desktop.addEventListener("change", closeMobileMenu);
+    window.addEventListener("popstate", onHistoryNavigation);
+    return () => {
+      desktop.removeEventListener("change", closeMobileMenu);
+      window.removeEventListener("popstate", onHistoryNavigation);
+    };
+  }, []);
+
+  // The menu is always visible. Only the slim bar above it tucks away once the page scrolls.
+  useEffect(() => {
+    const updateScrollState = () => setIsScrolled(window.scrollY > 24);
     updateScrollState();
     window.addEventListener("scroll", updateScrollState, { passive: true });
     return () => window.removeEventListener("scroll", updateScrollState);
-  }, [isHomePage, isMobileOpen]);
+  }, []);
 
   useEffect(() => {
     if (!isMobileOpen) return;
@@ -159,6 +168,15 @@ export function Navigation() {
     };
   }, [isMobileOpen]);
 
+  useEffect(() => {
+    if (!activeDropdown) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!(event.target as Element).closest("[data-nav-dropdown]")) setActiveDropdown(null);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [activeDropdown]);
+
   function closeDropdownOnBlur(event: FocusEvent<HTMLDivElement>) {
     if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
       setActiveDropdown(null);
@@ -166,11 +184,12 @@ export function Navigation() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      <div className={`${isHomePage ? "hidden" : "block"} border-b border-white/10 bg-[var(--cpsar-navy)]`}>
-        <div className="mx-auto flex h-11 max-w-[1440px] items-center justify-between gap-3 px-[var(--cpsar-page-gutter)]">
-          <p className="min-w-0 flex-1 truncate text-[9px] font-medium tracking-[0.06em] text-white/80 sm:text-[11px] sm:tracking-[0.12em]">
-            CLINICAL PSYCHOLOGY STUDENTS ASSOCIATION OF RWANDA
+    <header className={`fixed inset-x-0 top-0 z-50 transition-transform duration-300 ease-out motion-reduce:transition-none ${!isHomePage && isScrolled ? "-translate-y-[var(--cpsar-topbar-height)]" : ""}`}>
+      <div inert={!isHomePage && isScrolled ? true : undefined} className={`${isHomePage ? "hidden" : "block"} border-b border-white/10 bg-[var(--cpsar-navy)]`}>
+        <div className="cpsar-container flex h-[var(--cpsar-topbar-height)] items-center justify-between gap-3">
+          <p className="min-w-0 flex-1 text-sm font-medium text-white/85">
+            <span className="md:hidden">CPSAR Rwanda</span>
+            <span className="hidden md:inline">Clinical Psychology Students Association of Rwanda</span>
           </p>
           <div className="flex shrink-0 items-center gap-0 sm:gap-0.5" role="group" aria-label="Search and social media">
             <SearchToggle variant="dark" />
@@ -181,7 +200,7 @@ export function Navigation() {
                 aria-label={label}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex size-11 items-center justify-center rounded-full text-[var(--cpsar-cyan)] transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cpsar-cyan)]"
+                className="hidden size-11 items-center justify-center rounded-full text-[var(--cpsar-cyan)] transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cpsar-cyan)] md:inline-flex"
               >
                 <Icon aria-hidden="true" className="size-[21px]" />
               </a>
@@ -190,13 +209,13 @@ export function Navigation() {
         </div>
       </div>
 
-      <div className={isHomePage || !isHidden || isMobileOpen ? "overflow-visible" : "overflow-hidden"}>
-        <div className={`transition-[transform,background-color,box-shadow,border-color] duration-300 ease-out motion-reduce:transition-none ${!isHomePage && isHidden && !isMobileOpen ? "-translate-y-full" : "translate-y-0"} ${homeAtTop ? "border-b border-transparent bg-[#14365F] shadow-none" : "border-b border-slate-200/90 bg-white/95 shadow-[0_8px_30px_rgba(15,45,74,0.08)] backdrop-blur-lg"}`}>
-        <nav aria-label="Main navigation" className="mx-auto max-w-[1440px] px-[var(--cpsar-page-gutter)]">
-          <div className="flex h-16 items-center justify-between min-[1200px]:h-[68px]">
+      <div>
+        <div className={`${homeAtTop ? `border-b bg-[#14365F] transition-[border-color,box-shadow] duration-300 ${isScrolled ? "border-white/15 shadow-[0_8px_30px_rgba(5,20,38,0.35)]" : "border-transparent"}` : "border-b border-slate-200/90 bg-white/95 shadow-[0_8px_30px_rgba(15,45,74,0.08)] backdrop-blur-lg"}`}>
+        <nav aria-label="Main navigation" className="cpsar-container">
+          <div className="flex h-[var(--cpsar-nav-height)] items-center justify-between gap-3">
             <Link
               href="/"
-              className={`flex shrink-0 items-center rounded-lg outline-offset-4 focus-visible:outline focus-visible:outline-2 ${homeAtTop ? "bg-white/95 px-2 py-1.5 shadow-md focus-visible:outline-white" : "focus-visible:outline-[var(--cpsar-navy)]"}`}
+              className={`flex min-h-11 shrink-0 items-center rounded-lg outline-offset-4 focus-visible:outline focus-visible:outline-2 ${homeAtTop ? "bg-white/95 px-2 py-1.5 shadow-md focus-visible:outline-white" : "focus-visible:outline-[var(--cpsar-navy)]"}`}
               aria-label="CPSAR home"
             >
               <Image
@@ -205,11 +224,11 @@ export function Navigation() {
                 width={916}
                 height={210}
                 fetchPriority="high"
-                className="h-9 w-[156px] object-contain sm:h-10 sm:w-[174px] 2xl:h-11 2xl:w-[190px]"
+                className="h-9 w-[9.75rem] object-contain xl:h-10 xl:w-[10.875rem]"
               />
             </Link>
 
-            <div className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 px-3 min-[1200px]:flex 2xl:gap-1">
+            <div className="hidden min-w-0 flex-1 items-center justify-center px-4 lg:flex xl:gap-2">
               {navLinks.map((link) => {
                 const active = isCurrentLink(pathname, link);
                 const open = activeDropdown === link.name;
@@ -217,25 +236,27 @@ export function Navigation() {
                 return (
                   <div
                     key={link.name}
-                    className="relative shrink-0"
-                    onMouseEnter={() => link.children && setActiveDropdown(link.name)}
-                    onMouseLeave={() => link.children && setActiveDropdown(null)}
+                    className={`relative shrink-0 ${link.path === "/" ? "hidden xl:block" : ""}`}
+                    data-nav-dropdown
+                    onKeyDown={(event) => {
+                      if (event.key !== "Escape" || !open) return;
+                      setActiveDropdown(null);
+                      event.currentTarget.querySelector("button")?.focus();
+                    }}
                     onBlur={closeDropdownOnBlur}
                   >
                     {link.children ? (
                       <button
                         type="button"
-                        aria-haspopup="true"
                         aria-expanded={open}
                         aria-controls={menuId(link.name)}
                         aria-current={active ? "page" : undefined}
-                        onFocus={() => setActiveDropdown(link.name)}
                         onClick={() => setActiveDropdown(open ? null : link.name)}
-                        className={`group relative flex min-h-11 items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-[13px] font-semibold uppercase tracking-[0.015em] transition-colors after:absolute after:bottom-0 after:left-2 after:right-2 after:h-0.5 after:rounded-full after:transition-transform after:content-[''] 2xl:px-2.5 2xl:text-[14px] ${homeAtTop ? "after:bg-[var(--cpsar-cyan)] focus-visible:outline-white" : "after:bg-[var(--cpsar-navy)] focus-visible:outline-[var(--cpsar-navy)]"} ${
-                          active
-                            ? homeAtTop ? "text-white after:scale-x-100" : "text-[var(--cpsar-navy)] after:scale-x-100"
-                            : homeAtTop ? "text-white/90 after:scale-x-0 hover:bg-white/10 hover:text-white hover:after:scale-x-100" : "text-slate-700 after:scale-x-0 hover:bg-[#f2f7fa] hover:text-[var(--cpsar-navy)] hover:after:scale-x-100"
-                        } focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2`}
+                        className={`group relative flex min-h-11 items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-[0.9375rem] xl:px-3 xl:text-base font-semibold transition-colors after:absolute after:bottom-0 after:left-2 after:right-2 after:h-0.5 after:rounded-full after:transition-transform after:content-[''] ${homeAtTop ? "after:bg-[var(--cpsar-cyan)] focus-visible:outline-white" : "after:bg-[var(--cpsar-navy)] focus-visible:outline-[var(--cpsar-navy)]"} ${
+ active
+ ? homeAtTop ? "text-white after:scale-x-100" : "text-[var(--cpsar-navy)] after:scale-x-100"
+ : homeAtTop ? "text-white/90 after:scale-x-0 hover:bg-white/10 hover:text-white hover:after:scale-x-100" : "text-slate-700 after:scale-x-0 hover:bg-[#f2f7fa] hover:text-[var(--cpsar-navy)] hover:after:scale-x-100"
+ } focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2`}
                       >
                         {link.name}
                         <ChevronDown aria-hidden="true" className={`size-3.5 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
@@ -244,11 +265,11 @@ export function Navigation() {
                       <Link
                         href={link.path}
                         aria-current={active ? "page" : undefined}
-                        className={`relative flex min-h-11 items-center whitespace-nowrap rounded-lg px-2 py-2 text-[13px] font-semibold uppercase tracking-[0.015em] transition-colors after:absolute after:bottom-0 after:left-2 after:right-2 after:h-0.5 after:rounded-full after:transition-transform after:content-[''] 2xl:px-2.5 2xl:text-[14px] ${homeAtTop ? "after:bg-[var(--cpsar-cyan)] focus-visible:outline-white" : "after:bg-[var(--cpsar-navy)] focus-visible:outline-[var(--cpsar-navy)]"} ${
-                          active
-                            ? homeAtTop ? "text-white after:scale-x-100" : "text-[var(--cpsar-navy)] after:scale-x-100"
-                            : homeAtTop ? "text-white/90 after:scale-x-0 hover:bg-white/10 hover:text-white hover:after:scale-x-100" : "text-slate-700 after:scale-x-0 hover:bg-[#f2f7fa] hover:text-[var(--cpsar-navy)] hover:after:scale-x-100"
-                        } focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2`}
+                        className={`relative flex min-h-11 items-center whitespace-nowrap rounded-lg px-2.5 py-2 text-[0.9375rem] xl:px-3 xl:text-base font-semibold transition-colors after:absolute after:bottom-0 after:left-2 after:right-2 after:h-0.5 after:rounded-full after:transition-transform after:content-[''] ${homeAtTop ? "after:bg-[var(--cpsar-cyan)] focus-visible:outline-white" : "after:bg-[var(--cpsar-navy)] focus-visible:outline-[var(--cpsar-navy)]"} ${
+ active
+ ? homeAtTop ? "text-white after:scale-x-100" : "text-[var(--cpsar-navy)] after:scale-x-100"
+ : homeAtTop ? "text-white/90 after:scale-x-0 hover:bg-white/10 hover:text-white hover:after:scale-x-100" : "text-slate-700 after:scale-x-0 hover:bg-[#f2f7fa] hover:text-[var(--cpsar-navy)] hover:after:scale-x-100"
+ } focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2`}
                       >
                         {link.name}
                       </Link>
@@ -273,11 +294,11 @@ export function Navigation() {
                                   href={child.path}
                                   aria-current={childActive ? "page" : undefined}
                                   onClick={() => setActiveDropdown(null)}
-                                  className={`block rounded-lg px-3.5 py-3 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#24578E] ${
-                                    childActive
-                                      ? "bg-[#edf6fb] font-semibold text-[#14365F]"
-                                      : "text-slate-700 hover:bg-[#f2f7fa] hover:text-[#173a60]"
-                                  }`}
+                                  className={`block rounded-lg px-3.5 py-3 text-base transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#24578E] ${
+ childActive
+ ? "bg-[#edf6fb] font-semibold text-[#14365F]"
+ : "text-slate-700 hover:bg-[#f2f7fa] hover:text-[#173a60]"
+ }`}
                                 >
                                   {child.name}
                                 </Link>
@@ -292,37 +313,22 @@ export function Navigation() {
               })}
             </div>
 
-            {pathname === "/" && (
-              <div className="hidden shrink-0 items-center gap-0.5 min-[1200px]:flex" role="group" aria-label="Search and social media">
-                <SearchToggle variant={homeAtTop ? "dark" : "light"} />
-                {socialLinks.map(({ label, href, icon: Icon }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    aria-label={label}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`inline-flex size-10 items-center justify-center rounded-full transition-colors focus-visible:outline focus-visible:outline-2 2xl:size-11 ${homeAtTop ? "text-white hover:bg-white/15 hover:text-white focus-visible:outline-white" : "text-[#24578E] hover:bg-[#edf6fb] hover:text-[#14365F] focus-visible:outline-[#24578E]"}`}
-                  >
-                    <Icon aria-hidden="true" className="size-5" />
-                  </a>
-                ))}
-              </div>
-            )}
+            {isHomePage && <div className="hidden shrink-0 lg:block"><SearchToggle variant="dark" /></div>}
 
-            <div className="hidden shrink-0 items-center min-[1200px]:flex">
+            <div className="hidden shrink-0 items-center gap-1 lg:flex xl:gap-2">
+              <Link href="/donate" className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-3 text-[0.9375rem] font-semibold underline-offset-4 xl:px-4 xl:text-base hover:underline focus-visible:outline focus-visible:outline-2 ${homeAtTop ? "text-white focus-visible:outline-white" : "text-[#14365F] focus-visible:outline-[#14365F]"}`}>Donate</Link>
               <Link
-                href="/donate"
-                className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#5BC0DE] px-5 text-sm font-bold text-[#102b4b] transition duration-200 hover:-translate-y-0.5 hover:bg-[#8edcf2] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24578E] motion-reduce:transform-none motion-reduce:transition-none"
+                href="/membership"
+                className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-[#5BC0DE] px-5 text-[0.9375rem] font-bold text-[#102b4b] transition duration-200 xl:px-6 xl:text-base hover:bg-[#8edcf2] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24578E] motion-reduce:transform-none motion-reduce:transition-none"
               >
-                Donate
+                Join CPSAR
               </Link>
             </div>
 
             <button
               type="button"
               onClick={() => setIsMobileOpen((open) => !open)}
-              className={`inline-flex size-11 items-center justify-center rounded-lg transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 min-[1200px]:hidden ${homeAtTop ? "bg-[#102b4b]/35 text-white hover:bg-[#102b4b]/60 focus-visible:outline-white" : "text-[#173a60] hover:bg-[#f2f7fa] focus-visible:outline-[#14365F]"}`}
+              className={`inline-flex size-11 items-center justify-center rounded-lg transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 lg:hidden ${homeAtTop ? "bg-[#102b4b]/35 text-white hover:bg-[#102b4b]/60 focus-visible:outline-white" : "text-[#173a60] hover:bg-[#f2f7fa] focus-visible:outline-[#14365F]"}`}
               aria-label={isMobileOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={isMobileOpen}
               aria-controls="mobile-navigation"
@@ -342,14 +348,14 @@ export function Navigation() {
             animate={{ opacity: 1, height: "auto" }}
             exit={reduceMotion ? undefined : { opacity: 0, height: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.2 }}
-            className={`overflow-y-auto border-b border-slate-200 bg-white shadow-xl min-[1200px]:hidden ${isHomePage ? "max-h-[calc(100dvh-4rem)]" : "max-h-[calc(100dvh-6.75rem)]"}`}
+            className={`overscroll-contain overflow-y-auto border-b border-slate-200 bg-white shadow-xl lg:hidden ${isHomePage ? "max-h-[calc(100dvh-var(--cpsar-nav-height))]" : isScrolled ? "max-h-[calc(100dvh-var(--cpsar-nav-height))]" : "max-h-[calc(100dvh-var(--cpsar-header-height))]"}`}
           >
-            <nav aria-label="Mobile navigation" className="mx-auto max-w-2xl px-[var(--cpsar-page-gutter)] py-3">
+            <nav aria-label="Mobile navigation" className="cpsar-container py-3">
               <Link
                 href="/"
                 onClick={() => setIsMobileOpen(false)}
                 aria-current={pathname === "/" ? "page" : undefined}
-                className={`block rounded-lg px-3 py-3 text-sm font-semibold ${pathname === "/" ? "bg-[#edf6fb] text-[#14365F]" : "text-slate-800 hover:bg-slate-50"}`}
+                className={`block rounded-lg px-3 py-3 text-base font-semibold ${pathname === "/" ? "bg-[#edf6fb] text-[#14365F]" : "text-slate-800 hover:bg-slate-50"}`}
               >
                 Home
               </Link>
@@ -358,7 +364,7 @@ export function Navigation() {
                 const active = isCurrentLink(pathname, link);
                 return link.children ? (
                   <details key={link.name} className="group border-b border-slate-100" open={active || undefined}>
-                    <summary className={`flex min-h-12 cursor-pointer list-none items-center justify-between rounded-lg px-3 py-3 text-sm font-semibold [&::-webkit-details-marker]:hidden ${active ? "text-[#14365F]" : "text-slate-800 hover:bg-slate-50"}`}>
+                    <summary className={`flex min-h-12 cursor-pointer list-none items-center justify-between rounded-lg px-3 py-3 text-base font-semibold [&::-webkit-details-marker]:hidden ${active ? "text-[#14365F]" : "text-slate-800 hover:bg-slate-50"}`}>
                       {link.name}
                       <ChevronDown aria-hidden="true" className="size-4 text-slate-500 transition-transform group-open:rotate-180" />
                     </summary>
@@ -371,7 +377,7 @@ export function Navigation() {
                             href={child.path}
                             aria-current={childActive ? "page" : undefined}
                             onClick={() => setIsMobileOpen(false)}
-                            className={`block min-h-11 rounded-lg px-3 py-3 text-sm ${childActive ? "bg-[#edf6fb] font-semibold text-[#14365F]" : "text-slate-600 hover:bg-slate-50 hover:text-[#14365F]"}`}
+                            className={`block min-h-12 rounded-lg px-3 py-3 text-base ${childActive ? "bg-[#edf6fb] font-semibold text-[#14365F]" : "text-slate-600 hover:bg-slate-50 hover:text-[#14365F]"}`}
                           >
                             {child.name}
                           </Link>
@@ -385,7 +391,7 @@ export function Navigation() {
                     href={link.path}
                     aria-current={active ? "page" : undefined}
                     onClick={() => setIsMobileOpen(false)}
-                    className={`block min-h-12 rounded-lg px-3 py-3 text-sm font-semibold ${active ? "bg-[#edf6fb] text-[#14365F]" : "text-slate-800 hover:bg-slate-50"}`}
+                    className={`block min-h-12 rounded-lg px-3 py-3 text-base font-semibold ${active ? "bg-[#edf6fb] text-[#14365F]" : "text-slate-800 hover:bg-slate-50"}`}
                   >
                     {link.name}
                   </Link>
@@ -408,10 +414,11 @@ export function Navigation() {
                     </a>
                   ))}
                 </div>
+                <Link href="/membership" onClick={() => setIsMobileOpen(false)} className="mt-2 flex min-h-12 items-center justify-center rounded-full bg-[#5BC0DE] px-4 text-sm font-bold text-[#102b4b] transition-colors hover:bg-[#8edcf2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24578E]">Join CPSAR</Link>
                 <Link
                   href="/donate"
                   onClick={() => setIsMobileOpen(false)}
-                  className="mt-2 flex min-h-11 items-center justify-center rounded-full bg-[#5BC0DE] px-4 text-sm font-bold text-[#102b4b] transition-colors hover:bg-[#8edcf2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24578E]"
+                  className="mt-2 flex min-h-11 items-center justify-center rounded-full border border-[#24578E] px-4 text-sm font-bold text-[#24578E] transition-colors hover:bg-[#edf6fb] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24578E]"
                 >
                   Donate
                 </Link>

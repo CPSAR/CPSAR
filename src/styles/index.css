@@ -2,40 +2,169 @@
 @import './tailwind.css';
 @import './theme.css';
 
+/* A shared type scale keeps each page's hierarchy readable at every width. */
+@layer components {
+  /* Shared outer edges for navigation, page sections, and the footer. */
+  .cpsar-container {
+    width: 100%;
+    max-width: var(--cpsar-page-width);
+    margin-inline: auto;
+    padding-inline: var(--cpsar-page-gutter);
+  }
+
+  .cpsar-admin {
+    --cpsar-type-page: clamp(1.75rem, 3vw, 2.25rem);
+    --cpsar-type-section: clamp(1.375rem, 2.2vw, 1.75rem);
+    --cpsar-type-card: clamp(1.125rem, 1.6vw, 1.375rem);
+    --cpsar-type-subheading: clamp(1rem, 1.3vw, 1.125rem);
+  }
+
+  .cpsar-type-hero {
+    font-size: var(--cpsar-type-hero);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .cpsar-type-page {
+    font-size: var(--cpsar-type-page);
+    line-height: 1.14;
+    letter-spacing: -0.028em;
+  }
+
+  .cpsar-type-section {
+    font-size: var(--cpsar-type-section);
+    line-height: 1.2;
+    letter-spacing: -0.024em;
+  }
+
+  .cpsar-type-card {
+    font-size: var(--cpsar-type-card);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  .cpsar-type-subheading {
+    font-size: var(--cpsar-type-subheading);
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+
+  /* One or two statements per page: above section headings, but always below the main title. */
+  .cpsar-type-display {
+    font-size: clamp(1.8rem, 1.1rem + 2.1vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+
+  .cpsar-type-quote {
+    font-size: clamp(1.25rem, 1.05rem + 1vw, 1.875rem);
+    line-height: 1.45;
+    letter-spacing: -0.015em;
+  }
+
+  /* A row that phones swipe sideways. It runs to the screen edge so the next card shows. */
+  .cpsar-swipe {
+    display: flex;
+    gap: var(--cpsar-space-grid);
+  }
+
+  @media (max-width: 767px) {
+    .cpsar-swipe {
+      margin-inline: calc(var(--cpsar-page-gutter) * -1);
+      padding: 0.375rem var(--cpsar-page-gutter) 0.75rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--cpsar-page-gutter);
+      scrollbar-width: thin;
+      scrollbar-color: #9fc3d6 transparent;
+    }
+
+    .cpsar-swipe > * { flex: 0 0 min(80%, 22rem); scroll-snap-align: start; }
+    .cpsar-swipe-narrow > * { flex-basis: min(44%, 13rem); }
+  }
+
+  .cpsar-lead {
+    font-size: clamp(1.0625rem, 1.02rem + 0.22vw, 1.1875rem);
+    line-height: 1.7;
+  }
+
+  .cpsar-stack { margin-top: var(--cpsar-space-stack); }
+  .cpsar-grid { gap: var(--cpsar-space-grid); }
+  .cpsar-split { gap: var(--cpsar-space-split); }
+  .cpsar-pad { padding: var(--cpsar-space-card); }
+
+  .cpsar-btn {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 0.75rem 1.625rem;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 120ms ease;
+  }
+
+  .cpsar-btn:active { transform: scale(0.97); }
+  @media (prefers-reduced-motion: reduce) { .cpsar-btn:active { transform: none; } }
+
+  .cpsar-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .cpsar-btn-primary { background: var(--cpsar-navy); color: #fff; }
+  .cpsar-btn-primary:hover { background: var(--cpsar-navy-light); }
+  .cpsar-btn-primary:focus-visible { outline-color: var(--cpsar-navy); }
+  .cpsar-btn-accent { background: var(--cpsar-cyan); color: #102b4b; }
+  .cpsar-btn-accent:hover { background: #8edcf2; }
+  .cpsar-btn-accent:focus-visible { outline-color: #fff; }
+  .cpsar-btn-outline { border-color: var(--cpsar-navy-light); color: var(--cpsar-navy-light); }
+  .cpsar-btn-outline:hover { background: #fff; color: var(--cpsar-navy); }
+  .cpsar-btn-on-dark { border-color: rgb(255 255 255 / 0.6); color: #fff; }
+  .cpsar-btn-on-dark:hover { border-color: #fff; background: rgb(255 255 255 / 0.12); }
+
+  .cpsar-type-metric {
+    font-size: var(--cpsar-type-metric);
+    line-height: 1.1;
+  }
+}
+
 /* Shared reading rhythm for all public pages. Layouts remain page-specific. */
 .cpsar-public-shell main {
   min-width: 0;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Grid tracks can shrink around long names, titles, and uploaded content. */
+@layer base {
+  .cpsar-public-shell :where(.grid) > * {
+    min-width: 0;
+  }
 }
 
 .cpsar-public-shell main :is(h1, h2, h3) {
   text-wrap: balance;
 }
 
-.cpsar-public-shell main p:not([class*="leading-"]) {
-  line-height: 1.7;
-  text-wrap: pretty;
+@layer base {
+  /* Comfortable reading: no paragraph runs wider than about 75 characters. */
+  .cpsar-public-shell main p {
+    max-width: 44rem;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
 }
 
-.cpsar-public-shell main :is(section, header, footer) {
-  scroll-margin-top: 7rem;
-}
+@layer components {
+  .cpsar-section-space,
+  .cpsar-page-header-space {
+    padding-block: var(--cpsar-space-section);
+  }
 
-.cpsar-page-header-space {
-  padding-block: clamp(3rem, 5.5vw, 5rem);
-}
-
-.cpsar-section-space {
-  padding-block: var(--cpsar-space-section);
-}
-
-.cpsar-section-space-compact {
-  padding-block: var(--cpsar-space-section-compact);
-}
-
-@keyframes cpsar-photo-marquee {
-  to {
-    transform: translateX(-50%);
+  .cpsar-section-space-compact {
+    padding-block: var(--cpsar-space-section-compact);
   }
 }
 
@@ -50,37 +179,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cpsar-photo-swap { animation: none; }
-}
-
-@keyframes cpsar-story-crossfade {
-  0% { opacity: 0; }
-  6%, 24% { opacity: 1; }
-  30%, 100% { opacity: 0; }
-}
-
-.about-story-slide {
-  opacity: 0;
-  animation: cpsar-story-crossfade 24s ease-in-out infinite;
-}
-
-.about-story-slide:nth-child(1) { animation-delay: 0s; }
-.about-story-slide:nth-child(2) { animation-delay: 6s; }
-.about-story-slide:nth-child(3) { animation-delay: 12s; }
-.about-story-slide:nth-child(4) { animation-delay: 18s; }
-
-@media (prefers-reduced-motion: reduce) {
-  .about-story-slide {
-    animation: none;
-  }
-
-  .about-story-slide:first-child {
-    opacity: 1;
-  }
-}
-
-.cpsar-photo-marquee {
-  animation: cpsar-photo-marquee 48s linear infinite;
-  will-change: transform;
 }
 
 @keyframes cpsar-fade-in-up {
@@ -132,81 +230,70 @@
   }
 }
 
-.cpsar-photo-marquee:hover {
-  animation-play-state: paused;
+.cpsar-gallery-viewer {
+  background: radial-gradient(ellipse at 50% 38%, #173957 0%, #091a2c 72%);
 }
 
-.cpsar-photo-marquee:focus-within {
-  animation-play-state: paused;
+.cpsar-gallery-viewer header {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cpsar-photo-marquee {
-    animation: none;
-    will-change: auto;
-  }
+.cpsar-gallery-viewer footer {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.cpsar-gallery-filmstrip {
+  scrollbar-width: thin;
+  scrollbar-color: #557b98 transparent;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .cpsar-scroll-reveal {
-    opacity: 0;
-    transform: translate3d(0, 30px, 0) scale(0.985);
-    transition:
-      opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: var(--cpsar-reveal-delay, 0ms);
-    will-change: opacity, transform;
-  }
-
-  .cpsar-scroll-reveal[data-reveal-direction="left"] {
-    transform: translate3d(-38px, 0, 0) scale(0.985);
-  }
-
-  .cpsar-scroll-reveal[data-reveal-direction="right"] {
-    transform: translate3d(38px, 0, 0) scale(0.985);
-  }
-
-  .cpsar-scroll-reveal[data-reveal-direction="down"] {
-    transform: translate3d(0, -20px, 0) scale(0.99);
-  }
-
-  .cpsar-scroll-reveal[data-reveal-direction="pathway"] {
-    transform: translate3d(0, 36px, 0) scale(0.97);
-  }
-
-  /* Homepage motion is slightly more deliberate; the hero is never a reveal target. */
-  .cpsar-scroll-reveal[data-home-motion="heading"] {
-    transform: translate3d(0, 16px, 0);
-    transition-duration: 560ms;
-  }
-
-  .cpsar-scroll-reveal[data-home-motion="section"] {
-    transform: translate3d(0, 22px, 0);
-    transition-duration: 680ms;
-  }
-
-  .cpsar-scroll-reveal[data-home-motion="column"] {
-    transition-duration: 720ms;
-  }
-
-  .cpsar-scroll-reveal[data-home-motion="card"] {
-    transform: translate3d(0, 28px, 0) scale(0.985);
-    transition-duration: 680ms;
-  }
-
-  .cpsar-scroll-reveal-visible {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-    will-change: auto;
+  .cpsar-gallery-viewer[open] {
+    animation: cpsar-fade-in 180ms ease-out;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cpsar-scroll-reveal,
-  .cpsar-scroll-reveal-visible {
-    opacity: 1;
-    transform: none;
-    transition: none;
-    will-change: auto;
+@media (max-height: 480px) {
+  .cpsar-gallery-filmstrip {
+    display: none;
   }
 }
+
+/* Motion. Each entrance runs once and ends in the normal state, and "reduce motion" switches all of it off. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes cpsar-draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes cpsar-settle {
+    from { opacity: 0; transform: translateY(0.75rem); }
+  }
+
+  @keyframes cpsar-photo-rise {
+    from { transform: translateY(9%); }
+  }
+
+  .cpsar-draw > * {
+    stroke-dasharray: 1;
+    animation: cpsar-draw 1.7s cubic-bezier(0.45, 0.05, 0.35, 1) backwards;
+  }
+
+  .cpsar-draw-quick > * { animation-duration: 420ms; }
+
+  .cpsar-hero-copy > * { animation: cpsar-settle 480ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  .cpsar-hero-copy > :nth-child(3) { animation-delay: 70ms; }
+  .cpsar-hero-copy > :nth-child(n + 4) { animation-delay: 140ms; }
+  .cpsar-hero-photo { animation: cpsar-photo-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+
+  @media (hover: hover) {
+    .cpsar-photo-zoom { transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .group:hover .cpsar-photo-zoom { transform: scale(1.04); }
+
+    .cpsar-public-shell :is(a, button) > .lucide-arrow-right { transition: transform 200ms ease; }
+    .cpsar-public-shell :is(a, button):not(.group):hover > .lucide-arrow-right { transform: translateX(0.25rem); }
+  }
+}
+
+/* Keep keyboard focus and in-page links clear of the cookie banner while it is open. */
+html:has(.cpsar-cookie-banner) { scroll-padding-bottom: 15rem; }

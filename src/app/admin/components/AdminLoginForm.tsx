@@ -35,7 +35,7 @@ export function AdminLoginForm() {
       <form onSubmit={submit} className="w-full max-w-md space-y-6 rounded-2xl bg-white p-7 shadow-lg sm:p-10">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#24578E]">CPSAR staff</p>
-          <h1 className="mt-2 text-3xl font-bold text-slate-950">Admin sign in</h1>
+          <h1 className="cpsar-type-page mt-2 font-bold text-slate-950">Admin sign in</h1>
           <p className="mt-2 text-slate-600">Use your authorized staff account to manage the website.</p>
         </div>
         <label className="block text-sm font-medium text-slate-800">Email

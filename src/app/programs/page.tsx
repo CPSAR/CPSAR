@@ -61,20 +61,14 @@ export default async function Page() {
   return (
     <main className="bg-[var(--cpsar-navy)] text-white">
       <PublicPageHeader
-        tone="dark"
-        layout="editorial"
-        asideLabel="Explore CPSAR programmes"
-        asideTitle="Learning, research, and community activity."
-        asideDetails={["Student development", "Shared knowledge", "Community service"]}
+        title="Programmes"
+        description="Learning, research and community service through the year. Open a programme to see its purpose, photos and how to take part."
         imageSrc="/images/cpsar-workshop-audience.webp"
-        imageAlt="Participants gathered for a CPSAR learning workshop"
-        eyebrow="What we do"
-        title="Programmes in action."
-        description="Explore CPSAR programmes in learning, research, and community service. Open a programme to understand its purpose, browse activity photos, and find ways to take part."
+        imageAlt="Participants seated at a CPSAR workshop"
       />
 
       <section aria-label="CPSAR programmes" className="bg-gradient-to-b from-[#f0f9ff] to-[#e0f2fe] text-[var(--cpsar-navy)]">
-        <div className="mx-auto max-w-[1440px] cpsar-section-space px-[var(--cpsar-page-gutter)]">
+        <div className="cpsar-container cpsar-section-space">
         {programs.length ? (
           <>
             <ProgrammesExplorer programmes={programmeCards} />

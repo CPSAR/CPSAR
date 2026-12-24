@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, BookOpenText, Search } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
 
 export type PublicationItem = {
   id: string;
@@ -40,18 +40,17 @@ export function ResearchLibrary({ publications }: { publications: PublicationIte
       {filtered.length ? <ul className="mt-4 divide-y divide-[#d5e3ec] border-b border-[#d5e3ec]">
         {filtered.map((item) => <li key={item.id} className="grid gap-4 py-7 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-8">
           <article className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#2877a7]">{item.category && <span>{item.category}</span>}{item.publicationDate && <><span aria-hidden="true" className="size-1 rounded-full bg-[#5BC0DE]" /><time dateTime={item.publicationDate}>{item.publicationDate}</time></>}</div>
-            <h2 className="mt-2 break-words text-xl font-bold leading-snug text-[#14365F] sm:text-2xl">{item.title}</h2>
+            <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#2877a7]">{item.category && <span>{item.category}</span>}{item.publicationDate && <><span aria-hidden="true" className="size-1 rounded-full bg-[#5BC0DE]" /><time dateTime={item.publicationDate}>{item.publicationDate}</time></>}</div>
+            <h2 className="cpsar-type-card mt-2 break-words font-bold text-[#14365F] ">{item.title}</h2>
             {item.authors && <p className="mt-2 text-sm font-medium leading-6 text-[#355a7e]">{item.authors}</p>}
             {item.journal && <p className="mt-1 text-sm italic text-slate-600">{item.journal}</p>}
             {item.summary && <p className="mt-3 max-w-3xl leading-7 text-slate-600">{item.summary}</p>}
-            {item.body && <p className="mt-3 max-w-3xl whitespace-pre-wrap text-sm leading-6 text-slate-600">{item.body}</p>}
+            {item.body && <p className="mt-3 max-w-3xl whitespace-pre-wrap text-base leading-7 text-slate-600">{item.body}</p>}
             {item.doi && <p className="mt-3 break-all text-sm text-slate-600">DOI: {item.doi}</p>}
           </article>
-          {item.url && <Link href={item.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 justify-self-start rounded-full border border-[#24578E] px-4 text-sm font-bold text-[#24578E] transition-colors hover:bg-[#14365F] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24578E]">Read publication <ArrowUpRight aria-hidden="true" className="size-4" /></Link>}
+          {item.url && <Link href={item.url} target="_blank" rel="noopener noreferrer" className="cpsar-btn cpsar-btn-outline">Read publication <ArrowUpRight aria-hidden="true" className="size-4" /></Link>}
         </li>)}
       </ul> : <div className="mt-6 border-l-4 border-[#5BC0DE] bg-white px-5 py-4 text-slate-600">No publications match those filters.</div>}
-      {!publications.length && <div className="mt-6 rounded-xl border border-dashed border-[#9db9cc] bg-white p-6"><BookOpenText aria-hidden="true" className="size-6 text-[#24578E]" /><p className="mt-3 font-semibold text-[#173a60]">The research catalogue is ready for CPSAR publications.</p><p className="mt-1 text-sm leading-6 text-slate-600">Published resources categorized as Research will appear here with their authors, publication details, and links.</p></div>}
     </>
   );
 }
