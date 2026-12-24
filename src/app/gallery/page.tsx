@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { PublicPageHeader } from "@/app/components/PublicPageHeader";
 import { getPublishedContent } from "@/lib/public-content";
 import { homeGalleryPhotos, type GalleryPhoto } from "@/lib/home-gallery";
 import { GalleryBrowser } from "./GalleryBrowser";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Gallery",
-  description: "Explore photographs from CPSAR activities and gatherings.",
-};
+  description: "Photographs from CPSAR workshops, conferences, campaigns and student gatherings in Rwanda.",
+  path: "/gallery",
+});
 
 export default async function GalleryPage() {
   const uploaded: GalleryPhoto[] = (await getPublishedContent("gallery_items", 200)).flatMap((item) =>

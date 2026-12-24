@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { EmptyState } from "@/app/components/EmptyState";
 import { PublicPageHeader } from "@/app/components/PublicPageHeader";
 import Image from "next/image";
@@ -7,7 +7,11 @@ import { ArrowRight, GraduationCap } from "lucide-react";
 import { getPublishedContent, type PublicContentRecord } from "@/lib/public-content";
 import { shouldOptimizePublicImage } from "@/lib/public-image";
 
-export const metadata: Metadata = { title: "CPSAR Alumni" };
+export const metadata = pageMetadata({
+  title: "Alumni",
+  description: "Meet former CPSAR members and see where clinical psychology has taken them.",
+  path: "/alumni",
+});
 
 function text(item: PublicContentRecord, field: string) {
   const value = item[field];

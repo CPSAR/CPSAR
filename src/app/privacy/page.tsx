@@ -1,8 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { LegalPage, LegalSection } from "@/app/legal/LegalPage";
 
-export const metadata: Metadata = { title: "Privacy Policy" };
+export const metadata = pageMetadata({
+  title: "Privacy Policy",
+  description: "What information CPSAR receives through this website, how it is used, and your choices about cookies and your data.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return <LegalPage updated="24 December 2026" title="Privacy Policy" lead="How CPSAR handles information when you visit this website, contact us, subscribe, or use a self-check questionnaire.">

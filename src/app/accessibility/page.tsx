@@ -1,8 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { LegalPage, LegalSection } from "@/app/legal/LegalPage";
 
-export const metadata: Metadata = { title: "Accessibility" };
+export const metadata = pageMetadata({
+  title: "Accessibility",
+  description: "How CPSAR makes this website easier to use for everyone, and how to tell us about a problem.",
+  path: "/accessibility",
+});
 
 export default function AccessibilityPage() {
   return <LegalPage title="Accessibility" lead="CPSAR wants this website to be useful and welcoming to everyone. We are working to improve access across devices and assistive technologies.">

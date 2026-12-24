@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
+import { pageMetadata, shortDescription } from "@/lib/page-metadata";
 import { getPublishedBySlug } from "@/lib/public-content";
 import { shouldOptimizePublicImage } from "@/lib/public-image";
 
@@ -11,7 +12,9 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = await getPublishedBySlug("news_articles", slug);
-  return { title: article && typeof article.title === "string" ? `${article.title} | CPSAR News` : "News | CPSAR" };
+  if (!article) return { title: "Article not found", robots: { index: false } };
+  const text = (key: string) => typeof article[key] === "string" ? article[key] as string : "";
+  return pageMetadata({ title: text("title"), description: shortDescription(text("summary") || text("body"), "News from CPSAR."), path: `/news/${encodeURIComponent(slug)}`, type: "article", ownPreview: true });
 }
 
 export default async function NewsArticlePage({ params }: Props) {

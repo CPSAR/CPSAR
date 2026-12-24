@@ -12,9 +12,9 @@ import {
   Linkedin,
   Menu,
   Search,
-  Twitter,
   X,
 } from "lucide-react";
+import { XIcon } from "./BrandIcons";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 type NavLink = {
@@ -59,7 +59,7 @@ const navLinks: NavLink[] = [
 
 const socialLinks = [
   { label: "Instagram", href: "https://instagram.com/cpsar_rwanda", icon: Instagram },
-  { label: "X / Twitter", href: "https://x.com/cpsarwanda", icon: Twitter },
+  { label: "X", href: "https://x.com/cpsarwanda", icon: XIcon },
   { label: "Facebook", href: "https://www.facebook.com/cpsarwanda", icon: Facebook },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/cpsarwanda", icon: Linkedin },
 ];

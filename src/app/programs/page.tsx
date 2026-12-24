@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { ProgrammesExplorer } from "@/app/components/ProgrammesExplorer";
 import { ProgrammeVideoHighlights } from "@/app/components/ProgrammeVideoHighlights";
 import { PublicPageHeader } from "@/app/components/PublicPageHeader";
@@ -7,7 +7,11 @@ import { getContentGalleryImages } from "@/lib/programme-images";
 import { getProgrammeFacts } from "@/lib/programme-metadata";
 import { getProgrammeVideoEmbedPosterUrl, getProgrammeVideoEmbedUrl, getProgrammeVideoPosterStorageUrl, getProgrammeVideoStorageUrl } from "@/lib/programme-videos";
 
-export const metadata: Metadata = { title: "Programmes" };
+export const metadata = pageMetadata({
+  title: "Programmes",
+  description: "CPSAR workshops, campaigns, peer support gatherings, conferences and seminars for students, professionals and communities in Rwanda.",
+  path: "/programs",
+});
 export const dynamic = "force-dynamic";
 
 function text(item: PublicContentRecord, field: string) {

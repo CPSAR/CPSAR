@@ -1,7 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { Contact } from "../pages/Contact";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata = pageMetadata({
+  title: "Contact",
+  description: "Contact CPSAR about membership, programmes, research or partnership. Send a message, call us or find our office in Huye.",
+  path: "/contact",
+});
 
 const subjectByLink: Record<string, string> = {
   membership: "Membership",

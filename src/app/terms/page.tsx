@@ -1,8 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { LegalPage, LegalSection } from "@/app/legal/LegalPage";
 
-export const metadata: Metadata = { title: "Terms of Service" };
+export const metadata = pageMetadata({
+  title: "Terms of Service",
+  description: "The conditions for using the CPSAR website, its information and its self-check tools.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return <LegalPage title="Terms of Service" lead="These terms explain the basic conditions for using the CPSAR website and its information and self-check tools.">

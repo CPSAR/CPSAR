@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     description:
       "Building Rwanda’s next generation of mental health professionals through community, research, and advocacy.",
   },
+  twitter: { card: "summary_large_image", site: "@cpsarwanda" },
   robots: { index: true, follow: true },
 };
 

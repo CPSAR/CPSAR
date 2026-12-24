@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { EmptyState } from "@/app/components/EmptyState";
 import { PublicPageHeader } from "@/app/components/PublicPageHeader";
 import Image from "next/image";
@@ -7,7 +7,11 @@ import { ArrowUpRight, Handshake } from "lucide-react";
 import { getPublishedContent, type PublicContentRecord } from "@/lib/public-content";
 import { shouldOptimizePublicImage } from "@/lib/public-image";
 
-export const metadata: Metadata = { title: "Partners" };
+export const metadata = pageMetadata({
+  title: "Partners",
+  description: "The organisations that work with CPSAR on student training, research and community mental health, and how to join them.",
+  path: "/partners",
+});
 
 function text(item: PublicContentRecord, field: string) {
   return typeof item[field] === "string" ? item[field] as string : "";

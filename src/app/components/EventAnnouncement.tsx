@@ -99,8 +99,8 @@ export function EventAnnouncement() {
 
   if (!event) return null;
   const href = `/events/${encodeURIComponent(event.slug)}`;
-  // The home page has its own, larger event advert.
-  if (pathname === "/" || pathname === href) return null;
+  // The home page has its own event advert, and on an event page this would cover the calendar menu.
+  if (pathname === "/" || pathname.startsWith("/events/")) return null;
   const date = event.startsAt ? formatDate(event.startsAt) : "";
 
   return (

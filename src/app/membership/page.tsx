@@ -1,8 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { ArrowRight, BookOpen, CalendarDays, Users } from "lucide-react";
 import { PublicPageHeader } from "@/app/components/PublicPageHeader";
-export const metadata: Metadata = { title: "Membership" };
+export const metadata = pageMetadata({
+  title: "Membership",
+  description: "How to join CPSAR, and the programmes, events and resources that members can take part in.",
+  path: "/membership",
+});
 const steps = [
   ["Send us a message", "Tell us your name, university and year of study."],
   ["Get the details", "The team replies with current eligibility, fees and application steps."],

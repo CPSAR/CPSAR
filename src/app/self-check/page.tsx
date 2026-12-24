@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { PublicPageHeader } from "@/app/components/PublicPageHeader";
 import { CrisisSupport } from "@/app/components/CrisisSupport";
 import ScreeningAssessments from "./ScreeningAssessments";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Self-check tools",
-  description: "Private anxiety, mood and alcohol use questionnaires. Answers stay in your browser.",
-};
+  description: "Private questionnaires on anxiety, mood and alcohol use. Each takes a few minutes, and your answers never leave your browser.",
+  path: "/self-check",
+});
 
 export default function SelfCheckPage() {
   return (

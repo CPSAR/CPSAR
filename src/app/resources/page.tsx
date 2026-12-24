@@ -1,11 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { EmptyState } from "@/app/components/EmptyState";
 import { PublicPageHeader } from "@/app/components/PublicPageHeader";
 import { ArrowUpRight, FileText } from "lucide-react";
 import Link from "next/link";
 import { getPublishedContent, type PublicContentRecord } from "@/lib/public-content";
 
-export const metadata: Metadata = { title: "Resources" };
+export const metadata = pageMetadata({
+  title: "Resources",
+  description: "Study materials and documents shared by CPSAR for clinical psychology students.",
+  path: "/resources",
+});
 
 function text(item: PublicContentRecord, field: string) {
   return typeof item[field] === "string" ? item[field] as string : "";

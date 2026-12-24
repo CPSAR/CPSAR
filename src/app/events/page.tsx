@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { EmptyState } from "@/app/components/EmptyState";
 import { PublicPageHeader } from "@/app/components/PublicPageHeader";
 import Link from "next/link";
@@ -9,7 +9,11 @@ import { getPublishedContent, type PublicContentRecord } from "@/lib/public-cont
 import { getContentGalleryImages } from "@/lib/programme-images";
 import { shouldOptimizePublicImage } from "@/lib/public-image";
 
-export const metadata: Metadata = { title: "Events" };
+export const metadata = pageMetadata({
+  title: "Events",
+  description: "Upcoming CPSAR events for psychology students and the community in Rwanda, with dates, places and a record of past gatherings.",
+  path: "/events",
+});
 
 function text(item: PublicContentRecord, field: string) {
   return typeof item[field] === "string" ? item[field] as string : "";

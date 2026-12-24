@@ -1,20 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import { XIcon } from "@/app/components/BrandIcons";
 import { DrawnCheck } from "@/app/components/DrawnCheck";
 import { OfficeMap } from "@/app/components/OfficeMap";
 import { PublicPageHeader } from "@/app/components/PublicPageHeader";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import { Phone, Instagram, Twitter, Facebook, Linkedin, Send, ChevronDown, ArrowRight, MapPin } from "lucide-react";
+import { Phone, Instagram, Facebook, Linkedin, Send, ChevronDown, ArrowRight, MapPin } from "lucide-react";
 
 const contactDetails = [
   { icon: Phone, label: "Phone", value: "+250 791 507 709", href: "tel:+250791507709" },
   { icon: Instagram, label: "Instagram", value: "@cpsar_rwanda", href: "https://instagram.com/cpsar_rwanda" },
-  { icon: Twitter, label: "X / Twitter", value: "@cpsarwanda", href: "https://x.com/cpsarwanda" },
+  { icon: XIcon, label: "X", value: "@cpsarwanda", href: "https://x.com/cpsarwanda" },
 ];
 
 const socials = [
-  { icon: Twitter, href: "https://x.com/cpsarwanda", label: "X / Twitter" },
+  { icon: XIcon, href: "https://x.com/cpsarwanda", label: "X" },
   { icon: Instagram, href: "https://instagram.com/cpsar_rwanda", label: "Instagram" },
   { icon: Facebook, href: "https://www.facebook.com/cpsarwanda", label: "Facebook" },
   { icon: Linkedin, href: "https://www.linkedin.com/company/cpsarwanda", label: "LinkedIn" },

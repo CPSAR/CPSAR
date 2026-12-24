@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { PublicPageHeader } from "@/app/components/PublicPageHeader";
 import { ResearchLibrary } from "@/app/components/ResearchLibrary";
 import { getPublishedContent, type PublicContentRecord } from "@/lib/public-content";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Research and Publications",
-  description: "Explore research and publications shared by the Clinical Psychology Students Association of Rwanda.",
-};
+  description: "Research and publications by and for clinical psychology students in Rwanda, shared by CPSAR.",
+  path: "/research",
+});
 
 function text(item: PublicContentRecord, field: string) {
   return typeof item[field] === "string" ? item[field] as string : "";

@@ -4,8 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { reviewCookieChoice } from "@/lib/cookie-consent";
+import { XIcon } from "./BrandIcons";
 import { DrawnCheck } from "./DrawnCheck";
-import { Twitter, Instagram, Facebook, Linkedin } from "lucide-react";
+import { Instagram, Facebook, Linkedin } from "lucide-react";
 
 const links = {
   Organisation: [
@@ -29,12 +30,12 @@ const links = {
     { label: "Send a message", path: "/contact" },
     { label: "Partner with us", path: "/contact?subject=partnership" },
     { label: "+250 791 507 709", path: "tel:+250791507709" },
-    { label: "Kigali, Rwanda", path: "/contact" },
+    { label: "Huye, Rwanda", path: "/contact" },
   ],
 };
 
 const socials = [
-  { icon: Twitter, href: "https://x.com/cpsarwanda", label: "X / Twitter" },
+  { icon: XIcon, href: "https://x.com/cpsarwanda", label: "X" },
   { icon: Instagram, href: "https://instagram.com/cpsar_rwanda", label: "Instagram" },
   { icon: Facebook, href: "https://www.facebook.com/cpsarwanda", label: "Facebook" },
   { icon: Linkedin, href: "https://www.linkedin.com/company/cpsarwanda", label: "LinkedIn" },

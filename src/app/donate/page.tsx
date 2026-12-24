@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { PublicPageHeader } from "@/app/components/PublicPageHeader";
 import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Donate to CPSAR",
-  description: "Support CPSAR’s work in psychology education, research, and community engagement in Rwanda.",
-};
+export const metadata = pageMetadata({
+  title: "Donate",
+  description: "Support CPSAR’s work in psychology education, student research and community mental health in Rwanda. See how to give.",
+  path: "/donate",
+});
 
 const priorities = [
   {

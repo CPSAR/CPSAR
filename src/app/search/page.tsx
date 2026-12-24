@@ -4,7 +4,7 @@ import { ArrowRight, Search } from "lucide-react";
 import { PublicPageHeader } from "@/app/components/PublicPageHeader";
 import { getPublishedContent, type PublicContentRecord } from "@/lib/public-content";
 
-export const metadata: Metadata = { title: "Search CPSAR" };
+export const metadata: Metadata = { title: "Search", description: "Search CPSAR programmes, events, news and resources.", robots: { index: false } };
 
 const pages = [
   { title: "About CPSAR", href: "/about", description: "Our story, mission, and the association." },

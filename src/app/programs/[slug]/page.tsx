@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ProgrammeOverview } from "@/app/components/ProgrammeOverview";
 import { ProgrammeGallery } from "@/app/components/ProgrammeGallery";
 import { ProgrammeImageSlideshow } from "@/app/components/ProgrammeImageSlideshow";
+import { pageMetadata, shortDescription } from "@/lib/page-metadata";
 import { getPublishedBySlug, getPublishedContent, type PublicContentRecord } from "@/lib/public-content";
 import { getContentGalleryImages } from "@/lib/programme-images";
 import { getProgrammeFacts } from "@/lib/programme-metadata";
@@ -14,7 +15,9 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const item = await getPublishedBySlug("programmes", slug);
-  return { title: item && typeof item.title === "string" ? `${item.title} | CPSAR Programs` : "Programs | CPSAR" };
+  if (!item) return { title: "Programme not found", robots: { index: false } };
+  const title = text(item, "title");
+  return pageMetadata({ title, description: shortDescription(text(item, "short_summary") || text(item, "summary"), `${title}, a CPSAR programme.`), path: `/programs/${encodeURIComponent(slug)}` });
 }
 
 export default async function Page({ params }: Props) {

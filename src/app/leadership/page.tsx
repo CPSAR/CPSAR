@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { PublicPageHeader } from "@/app/components/PublicPageHeader";
 import Image from "next/image";
 import { ArrowRight, UsersRound } from "lucide-react";
@@ -6,7 +6,11 @@ import Link from "next/link";
 import { getPublishedContent, type PublicContentRecord } from "@/lib/public-content";
 import { shouldOptimizePublicImage } from "@/lib/public-image";
 
-export const metadata: Metadata = { title: "Leadership" };
+export const metadata = pageMetadata({
+  title: "Leadership",
+  description: "Meet the students who lead CPSAR and its research, therapeutic, ethics, public relations and peace building commissions.",
+  path: "/leadership",
+});
 
 function text(item: PublicContentRecord, field: string) {
   return typeof item[field] === "string" ? (item[field] as string) : "";
@@ -18,25 +22,25 @@ function Portrait({ member, priority = false, featured = false }: { member: Publ
 
   if (!image) {
     return (
-      <div aria-hidden="true" className={`flex items-center justify-center bg-[linear-gradient(145deg,#dff1f8,#b8e3f1)] text-[#24578E] ${featured ? "aspect-[4/3] md:aspect-auto md:min-h-[26rem]" : "aspect-[4/5]"}`}>
+      <div aria-hidden="true" className="flex aspect-[4/5] items-center justify-center bg-[linear-gradient(145deg,#dff1f8,#b8e3f1)] text-[#24578E]">
         <UsersRound className="size-9" />
       </div>
     );
   }
 
   return (
-    <div className={`relative overflow-hidden bg-[#dff1f8] ${featured ? "aspect-[4/3] md:aspect-auto md:min-h-[26rem]" : "aspect-[4/5]"}`}>
+    <div className="relative aspect-[4/5] overflow-hidden bg-[#dff1f8]">
       <Image
         src={image}
         alt={name ? `Portrait of ${name}` : "CPSAR leadership team member"}
         fill
         preload={priority}
-        sizes={priority ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"}
+        sizes={priority ? "(max-width: 767px) 100vw, 26rem" : "(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"}
         loading={priority ? "eager" : "lazy"}
         unoptimized={!shouldOptimizePublicImage(image)}
         className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none"
       />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#102b4b]/45 to-transparent" />
+      {!featured && <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#102b4b]/45 to-transparent" />}
     </div>
   );
 }
@@ -71,13 +75,11 @@ export default async function Page() {
         <div className="cpsar-container cpsar-section-space">
         {lead ? (
           <>
-            <article id={lead.id} aria-label={`Featured leadership profile: ${text(lead, "name")}`} className="group grid overflow-hidden rounded-2xl border border-[#c6e2ed] bg-white shadow-[0_18px_48px_rgba(18,44,75,0.12)] transition-[border-color,box-shadow] duration-300 hover:border-[#5BC0DE] hover:shadow-[0_24px_58px_rgba(18,44,75,0.17)] motion-reduce:transition-none md:grid-cols-2">
+            <article id={lead.id} aria-label={`Featured leadership profile: ${text(lead, "name")}`} className="group grid overflow-hidden rounded-2xl border border-[#c6e2ed] bg-white shadow-[0_18px_48px_rgba(18,44,75,0.12)] transition-[border-color,box-shadow] duration-300 hover:border-[#5BC0DE] hover:shadow-[0_24px_58px_rgba(18,44,75,0.17)] motion-reduce:transition-none md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
               <Portrait member={lead} priority featured />
-              <div className="relative flex flex-col justify-center cpsar-pad lg:p-12">
-                <div aria-hidden="true" className="absolute right-0 top-0 h-full w-1.5 bg-[linear-gradient(180deg,#5BC0DE,#24578E)]" />
-                
+              <div className="flex flex-col justify-center cpsar-pad lg:p-12">
                 {text(lead, "role") && <p className="text-base font-bold text-[#2877a7]">{text(lead, "role")}</p>}
-                <h2 className="cpsar-type-card mt-3 max-w-xl font-bold text-[#173a60] ">{text(lead, "name")}</h2>
+                <h2 className="cpsar-type-section mt-2 max-w-xl font-bold text-[#173a60]">{text(lead, "name")}</h2>
                 {text(lead, "bio") && <p className="mt-5 max-w-xl whitespace-pre-wrap text-base leading-8 text-slate-600 sm:text-lg">{text(lead, "bio")}</p>}
               </div>
             </article>

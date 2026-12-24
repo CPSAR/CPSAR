@@ -3,7 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, CalendarDays, MapPin } from "lucide-react";
 import { notFound } from "next/navigation";
+import { EventActions } from "@/app/components/EventActions";
+import { siteUrl } from "@/lib/site";
 import { eventWhen } from "@/lib/event-schedule";
+import { pageMetadata, shortDescription } from "@/lib/page-metadata";
 import { getPublishedBySlug } from "@/lib/public-content";
 import { getContentGalleryImages } from "@/lib/programme-images";
 import { shouldOptimizePublicImage } from "@/lib/public-image";
@@ -13,7 +16,10 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const event = await getPublishedBySlug("events", slug);
-  return { title: event && typeof event.title === "string" ? `${event.title} | CPSAR` : "Event | CPSAR" };
+  if (!event) return { title: "Event not found", robots: { index: false } };
+  const text = (key: string) => typeof event[key] === "string" ? event[key] as string : "";
+  const when = [eventWhen(text("starts_at"), text("ends_at")), text("location")].filter(Boolean).join(", ");
+  return pageMetadata({ title: text("title"), description: shortDescription(`${when}. ${text("summary")}`, when), path: `/events/${encodeURIComponent(slug)}`, ownPreview: true });
 }
 
 export default async function EventPage({ params }: Props) {
@@ -37,6 +43,7 @@ export default async function EventPage({ params }: Props) {
           <div className="border-y border-[#bfd5e3] py-4 lg:border-y-0 lg:border-l-2 lg:border-[#5BC0DE] lg:py-2 lg:pl-6">
             <p className="flex items-start gap-3 text-sm font-semibold leading-6 text-[#355a7e]"><CalendarDays aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#24578E]" />{date}</p>
             {text("location") && <p className="mt-3 flex items-start gap-3 text-base leading-7 text-slate-600"><MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#24578E]" />{text("location")}</p>}
+            <EventActions event={{ id: event.id, title: text("title"), location: text("location"), summary: text("summary"), startsAt: text("starts_at"), endsAt: text("ends_at"), updatedAt: text("updated_at"), url: `${siteUrl}/events/${encodeURIComponent(slug)}` }} />
           </div>
         </header>
 
